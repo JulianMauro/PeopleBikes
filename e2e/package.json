@@ -1,0 +1,19 @@
+{
+  "name": "peoplebikes-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Escenarios end-to-end de PeopleBikes con Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}
