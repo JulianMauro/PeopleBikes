@@ -18,13 +18,17 @@ RUN mvn clean package -DskipTests -B
 # Etapa 2: ejecucion
 # Imagen final chica: solo el JRE y el .jar, sin Maven ni el codigo fuente.
 # ============================================================
-FROM eclipse-temurin:17-jre-alpine
+# Ubuntu (noble) y no Alpine: eclipse-temurin:17-jre-alpine solo existe para amd64 y
+# el build fallaba en PCs con ARM (Mac con Apple Silicon). noble es multiplataforma.
+FROM eclipse-temurin:17-jre-noble
 
 # curl lo necesita el healthcheck de docker-compose.
-RUN apk add --no-cache curl
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 # Usuario sin privilegios: si alguien vulnera la app, no queda como root.
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN groupadd --system spring && useradd --system --gid spring --no-create-home spring
 
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
