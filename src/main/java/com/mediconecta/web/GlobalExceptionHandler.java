@@ -1,5 +1,7 @@
 package com.mediconecta.web;
 
+import java.net.URI;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -35,6 +37,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 	/** Copia de "detail" para los clientes anteriores a Problem Details. El RFC permite campos extra. */
 	static final String MENSAJE = "message";
+	private static final URI SIN_TIPO = URI.create("about:blank");
 
 	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
@@ -113,6 +116,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	protected ResponseEntity<Object> createResponseEntity(Object body, HttpHeaders headers, HttpStatusCode status,
 			WebRequest request) {
 		if (body instanceof ProblemDetail problema) {
+			// Spring 7 deja "type" en null y no lo escribe. La RFC 9457 lo da por "about:blank",
+			// pero se manda explicito para que todos los errores tengan la misma forma que los
+			// que arman los filtros (Problema.java).
+			if (problema.getType() == null) {
+				problema.setType(SIN_TIPO);
+			}
 			problema.setProperty(MENSAJE, problema.getDetail() != null ? problema.getDetail() : problema.getTitle());
 		}
 		return super.createResponseEntity(body, headers, status, request);
