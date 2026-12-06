@@ -18,8 +18,12 @@ import com.jayway.jsonpath.JsonPath;
 /**
  * Seguridad de /api/reportes y, de paso, que las consultas JPQL del inicio son validas contra
  * una base real: con la base vacia tienen que devolver ceros, no errores.
+ *
+ * Usa una base H2 propia ("reportes"): la del perfil h2 la comparten todos los @SpringBootTest
+ * y otros tests crean tickets, asi que "base vacia" dependia del orden de ejecucion (defecto D-10).
  */
 @SpringBootTest(properties = {
+		"spring.datasource.url=jdbc:h2:mem:reportes;DB_CLOSE_DELAY=-1",
 		"app.superadmin-inicial.email=super-reportes@ejemplo.com",
 		"app.superadmin-inicial.password=SuperClaveSegura2026" })
 @AutoConfigureMockMvc
