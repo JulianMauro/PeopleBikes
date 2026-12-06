@@ -72,16 +72,19 @@ public class MantenimientoService {
 		}
 
 		Almacen destino = bicicleta.getAlmacen();
-		if (bicicleta.getAnclaje() != null) {
-			// Sale de la calle: se libera el anclaje y va al taller (un almacen).
+		// Si no esta en un almacen (esta en la calle, o "perdida" sin dock ni almacen) va al que indique el admin.
+		if (bicicleta.getAnclaje() != null || destino == null) {
 			if (request.almacenId() == null) {
 				throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-						"la bicicleta esta en una estacion: indicá a qué almacén se lleva");
+						"la bicicleta no esta en un almacen: indicá a qué almacén se lleva");
 			}
 			destino = almacenRepository.findById(request.almacenId())
 					.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "almacen no encontrado"));
 			Anclaje anclaje = bicicleta.getAnclaje();
-			anclaje.liberar();
+			if (anclaje != null) {
+				// Sale de la calle: se libera el anclaje.
+				anclaje.liberar();
+			}
 		}
 		bicicleta.moverAAlmacen(destino, EstadoBicicleta.EN_REPARACION);
 
