@@ -1,0 +1,30 @@
+# Configuracion de gitleaks (busca secretos en TODO el historial de git).
+#
+#   docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.28.0 git /repo --config /repo/.gitleaks.toml --redact -v
+#
+# Usa las reglas que trae gitleaks y solo agrega excepciones. Cada una es un falso
+# positivo revisado a mano (06/12/2026, 52 commits); el detalle esta en
+# docs/testing/informe-seguridad.md. Si aparece un hallazgo nuevo NO se agrega aca sin
+# revisarlo: si es un secreto real, hay que cambiar esa clave y avisar al equipo.
+
+title = "PeopleBikes"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Valores de ejemplo de .env.example: dicen 'cambiar-...' y no son claves reales"
+regexTarget = "secret"
+regexes = ['''^cambiar-''']
+
+[[allowlists]]
+description = "Referencias a variables de entorno (${VAR} o $${VAR} en compose): el valor real no esta en el repo"
+regexTarget = "secret"
+regexes = ['''\$\$?\{[A-Z0-9_]+\}''']
+
+[[allowlists]]
+description = "Contrasenas de usuarios de prueba creados por los tests sobre una base H2 en memoria"
+condition = "AND"
+paths = ['''(^|/)src/test/java/''']
+regexTarget = "secret"
+regexes = ['''^ClaveSegura\d+$''']

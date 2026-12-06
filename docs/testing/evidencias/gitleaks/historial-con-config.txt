@@ -1,0 +1,10 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+11:18PM INF 52 commits scanned.
+11:18PM INF scanned ~2347195 bytes (2.35 MB) in 322ms
+11:18PM INF no leaks found
