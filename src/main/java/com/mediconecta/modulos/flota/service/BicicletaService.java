@@ -110,9 +110,10 @@ public class BicicletaService {
 			throw new ResponseStatusException(HttpStatus.CONFLICT,
 					"la bicicleta debe estar en un almacen para cambiar su estado");
 		}
+		// El pedido esta bien formado; lo que choca es la transicion desde el estado actual: 409, no 400.
 		if (!ESTADOS_EDITABLES_EN_ALMACEN.contains(nuevoEstado)) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-					"estado invalido: solo se puede pasar a EN_REPARACION o DESACTIVADA");
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "transicion invalida de " + bicicleta.getEstado()
+					+ " a " + nuevoEstado + ": en un almacen solo se puede pasar a EN_REPARACION o DESACTIVADA");
 		}
 
 		bicicleta.moverAAlmacen(bicicleta.getAlmacen(), nuevoEstado);
