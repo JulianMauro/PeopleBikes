@@ -20,6 +20,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import com.mediconecta.modulos.almacen.entity.Almacen;
@@ -64,6 +65,7 @@ import com.mediconecta.web.GlobalExceptionHandler;
  *   ninguno de los dos, hay que usar un movimiento o sacar la bici.
  * - Pedir el estado que ya tiene (DESACTIVADA -> DESACTIVADA) es idempotente: 200 y no cambia nada.
  *
+ * Con los 4 estados de hoy son 16 pares: 12 invalidos (409) y 4 validos (200).
  * Los pares invalidos se generan solos: todos los pares del enum menos los de PERMITIDAS. Si se
  * agrega un estado nuevo, entra en la tabla como invalido hasta que alguien lo agregue a PERMITIDAS
  * (y biciEn no compila hasta que se diga como se llega a ese estado).
@@ -114,25 +116,40 @@ class TransicionesBicicletaTest {
 		return todosLosPares().filter(par -> permitida((EstadoBicicleta) par.get()[0], (EstadoBicicleta) par.get()[1]));
 	}
 
-	/** Una bici en el estado pedido, en el lugar donde esa bici puede estar, como la dejan los flujos reales. */
+	private Bicicleta nueva() {
+		return Datos.conId(new Bicicleta("PB-001", almacen), ID);
+	}
+
+	/**
+	 * Una bici en el estado pedido y en el lugar donde puede estar, usando los mismos metodos que los
+	 * flujos reales. Es un switch expresion sin default: con un estado nuevo en el enum no compila.
+	 */
 	private Bicicleta biciEn(EstadoBicicleta estado) {
-		Bicicleta bici = Datos.conId(new Bicicleta("PB-001", almacen), ID);
-		switch (estado) {
-			case DESACTIVADA -> { // asi nace: en el almacen
+		Bicicleta bici = switch (estado) {
+			case DESACTIVADA -> nueva(); // asi nace toda bici: en el almacen
+			case EN_REPARACION -> {
+				Bicicleta b = nueva();
+				b.moverAAlmacen(almacen, EstadoBicicleta.EN_REPARACION);
+				yield b;
 			}
-			case EN_REPARACION -> bici.moverAAlmacen(almacen, EstadoBicicleta.EN_REPARACION);
-			case DISPONIBLE -> bici.anclarEn(anclaje);
+			case DISPONIBLE -> {
+				Bicicleta b = nueva();
+				b.anclarEn(anclaje);
+				yield b;
+			}
 			case EN_VIAJE -> {
-				bici.anclarEn(anclaje);
-				bici.retirarDeAnclaje();
+				Bicicleta b = nueva();
+				b.anclarEn(anclaje);
+				b.retirarDeAnclaje();
+				yield b;
 			}
-		}
+		};
 		assertThat(bici.getEstado()).as("preparacion del test").isEqualTo(estado);
 		when(bicicletaRepository.findById(ID)).thenReturn(Optional.of(bici));
 		return bici;
 	}
 
-	private org.springframework.test.web.servlet.ResultActions pedirEstado(EstadoBicicleta hacia) throws Exception {
+	private ResultActions pedirEstado(EstadoBicicleta hacia) throws Exception {
 		return mockMvc.perform(patch("/api/bicicletas/{id}/estado", ID)
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{\"estado\":\"" + hacia.name() + "\"}"));
