@@ -384,7 +384,6 @@ class MovimientoBicisServiceTest {
 		adminExiste();
 		movimientoSeGuarda();
 		Bicicleta b11 = biciEnAlmacen(11L, deposito);
-		b11.moverAAlmacen(deposito, EstadoBicicleta.EN_REPARACION);
 		when(almacenRepository.findById(9L)).thenReturn(Optional.of(deposito));
 		when(almacenRepository.findById(10L)).thenReturn(Optional.of(taller));
 		when(bicicletaRepository.findById(11L)).thenReturn(Optional.of(b11));
@@ -397,6 +396,94 @@ class MovimientoBicisServiceTest {
 		assertThat(response.origenAlmacenId()).isEqualTo(9L);
 		assertThat(response.destinoAlmacenId()).isEqualTo(10L);
 		verifyNoInteractions(anclajeRepository, estacionRepository);
+	}
+
+	// ---------------------------------------------------------------- bicis en reparacion y capacidad del almacen
+
+	@ParameterizedTest(name = "una bici EN_REPARACION no sale del almacen hacia {0}")
+	@CsvSource({ "estacion", "almacen" })
+	void unaBiciEnReparacionNoSeMueveHastaCerrarLaOrden(String destino) {
+		// Defecto D-22: salia DISPONIBLE (o DESACTIVADA) con la orden de mantenimiento abierta.
+		adminExiste();
+		movimientoSeGuarda();
+		Bicicleta b11 = biciEnAlmacen(11L, deposito);
+		b11.moverAAlmacen(deposito, EstadoBicicleta.EN_REPARACION);
+		when(almacenRepository.findById(9L)).thenReturn(Optional.of(deposito));
+		when(bicicletaRepository.findById(11L)).thenReturn(Optional.of(b11));
+		MovimientoBicisRequest pedido;
+		if (destino.equals("estacion")) {
+			when(estacionRepository.findById(2L)).thenReturn(Optional.of(retiro));
+			pedido = new MovimientoBicisRequest(null, 9L, 2L, null, List.of(11L));
+		} else {
+			when(almacenRepository.findById(10L)).thenReturn(Optional.of(taller));
+			pedido = new MovimientoBicisRequest(null, 9L, null, 10L, List.of(11L));
+		}
+
+		assertStatus(() -> service.registrar(ADMIN, pedido), HttpStatus.CONFLICT,
+				"la bicicleta PB-11 esta en reparacion: cerra su orden de mantenimiento");
+
+		assertThat(b11.getAlmacen()).isSameAs(deposito);
+		assertThat(b11.getEstado()).isEqualTo(EstadoBicicleta.EN_REPARACION);
+		verifyNoInteractions(anclajeRepository, movimientoBiciItemRepository);
+	}
+
+	@Test
+	void unLoteQueNoEntraEnElAlmacenDestinoNoMueveNinguna() {
+		// Defecto D-24: el almacen recibia bicis por encima de su capacidad.
+		adminExiste();
+		Almacen chico = Datos.conId(new Almacen("Chico", "Calle 3", 3), 12L);
+		when(estacionRepository.findById(1L)).thenReturn(Optional.of(constitucion));
+		when(almacenRepository.findById(12L)).thenReturn(Optional.of(chico));
+		when(bicicletaRepository.countByAlmacenId(12L)).thenReturn(2L);
+
+		assertStatus(() -> service.registrar(ADMIN, new MovimientoBicisRequest(1L, null, null, 12L, List.of(11L, 12L))),
+				HttpStatus.CONFLICT, "el almacen Chico tiene lugar para 1 bicis y el traslado lleva 2");
+
+		verifyNoInteractions(movimientoBicisRepository);
+		verify(bicicletaRepository, never()).findById(any());
+	}
+
+	@Test
+	void unLoteQueLlenaJustoElAlmacenEntra() {
+		adminExiste();
+		movimientoSeGuarda();
+		Almacen chico = Datos.conId(new Almacen("Chico", "Calle 3", 3), 12L);
+		Anclaje dock = dock(101L, constitucion);
+		Bicicleta b11 = biciEnDock(11L, dock);
+		when(estacionRepository.findById(1L)).thenReturn(Optional.of(constitucion));
+		when(almacenRepository.findById(12L)).thenReturn(Optional.of(chico));
+		when(bicicletaRepository.countByAlmacenId(12L)).thenReturn(2L);
+		when(bicicletaRepository.findById(11L)).thenReturn(Optional.of(b11));
+
+		service.registrar(ADMIN, new MovimientoBicisRequest(1L, null, null, 12L, List.of(11L)));
+
+		assertThat(b11.getAlmacen()).isSameAs(chico);
+	}
+
+	@Test
+	void unIdRepetidoEnElLoteOcupaUnSoloLugar() {
+		adminExiste();
+		Almacen chico = Datos.conId(new Almacen("Chico", "Calle 3", 3), 12L);
+		when(estacionRepository.findById(1L)).thenReturn(Optional.of(constitucion));
+		when(almacenRepository.findById(12L)).thenReturn(Optional.of(chico));
+		when(bicicletaRepository.countByAlmacenId(12L)).thenReturn(3L);
+
+		assertStatus(() -> service.registrar(ADMIN, new MovimientoBicisRequest(1L, null, null, 12L, List.of(11L, 11L))),
+				HttpStatus.CONFLICT, "tiene lugar para 0 bicis y el traslado lleva 1");
+	}
+
+	@Test
+	void dentroDelMismoAlmacenNoSeCuentaLugar() {
+		adminExiste();
+		movimientoSeGuarda();
+		Bicicleta b11 = biciEnAlmacen(11L, deposito);
+		when(almacenRepository.findById(9L)).thenReturn(Optional.of(deposito));
+		when(bicicletaRepository.findById(11L)).thenReturn(Optional.of(b11));
+
+		service.registrar(ADMIN, new MovimientoBicisRequest(null, 9L, null, 9L, List.of(11L)));
+
+		assertThat(b11.getAlmacen()).isSameAs(deposito);
+		verify(bicicletaRepository, never()).countByAlmacenId(any());
 	}
 
 	// ---------------------------------------------------------------- helpers

@@ -66,6 +66,10 @@ public class MovimientoBicisService {
 		Estacion destinoEstacion = request.destinoEstacionId() != null ? buscarEstacion(request.destinoEstacionId()) : null;
 		Almacen destinoAlmacen = request.destinoAlmacenId() != null ? buscarAlmacen(request.destinoAlmacenId()) : null;
 
+		if (destinoAlmacen != null) {
+			exigirLugarEn(destinoAlmacen, origenAlmacen, request.bicicletaIds().stream().distinct().count());
+		}
+
 		MovimientoBicis movimiento = movimientoBicisRepository.save(
 				new MovimientoBicis(admin, origenEstacion, origenAlmacen, destinoEstacion, destinoAlmacen));
 
@@ -94,7 +98,28 @@ public class MovimientoBicisService {
 		}
 	}
 
+	/**
+	 * Un almacen no recibe mas bicis que su capacidad. Si el origen es el mismo almacen no entra
+	 * ninguna nueva. Se controla antes de mover la primera, asi el lote entra entero o no entra.
+	 */
+	private void exigirLugarEn(Almacen destino, Almacen origen, long cuantas) {
+		if (origen != null && origen.getId().equals(destino.getId())) {
+			return;
+		}
+		long adentro = bicicletaRepository.countByAlmacenId(destino.getId());
+		if (adentro + cuantas > destino.getCapacidad()) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "el almacen " + destino.getNombre() + " tiene lugar para "
+					+ Math.max(0, destino.getCapacidad() - adentro) + " bicis y el traslado lleva " + cuantas);
+		}
+	}
+
 	private void validarEnOrigen(Bicicleta bicicleta, Estacion origenEstacion, Almacen origenAlmacen) {
+		// Una bici en reparacion tiene una orden abierta: si se la moviera, quedaria DISPONIBLE (o
+		// DESACTIVADA) con la orden todavia abierta. Primero se cierra la orden en Mantenimiento.
+		if (bicicleta.getEstado() == EstadoBicicleta.EN_REPARACION) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "la bicicleta " + bicicleta.getCodigo()
+					+ " esta en reparacion: cerra su orden de mantenimiento antes de moverla");
+		}
 		if (origenEstacion != null) {
 			boolean enEsaEstacion = bicicleta.getAnclaje() != null
 					&& bicicleta.getAnclaje().getEstacion().getId().equals(origenEstacion.getId());

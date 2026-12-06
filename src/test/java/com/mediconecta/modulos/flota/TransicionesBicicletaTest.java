@@ -34,6 +34,7 @@ import com.mediconecta.modulos.flota.repository.BicicletaRepository;
 import com.mediconecta.modulos.flota.service.BicicletaService;
 import com.mediconecta.modulos.viaje.repository.ViajeRepository;
 import com.mediconecta.testutil.Datos;
+import com.mediconecta.modulos.mantenimiento.repository.OrdenReparacionRepository;
 import com.mediconecta.web.GlobalExceptionHandler;
 
 /**
@@ -91,7 +92,7 @@ class TransicionesBicicletaTest {
 	void setUp() {
 		bicicletaRepository = mock(BicicletaRepository.class);
 		BicicletaService service = new BicicletaService(bicicletaRepository, mock(AlmacenRepository.class),
-				mock(ViajeRepository.class), mock(AuditoriaService.class));
+				mock(ViajeRepository.class), mock(AuditoriaService.class), mock(OrdenReparacionRepository.class));
 		mockMvc = MockMvcBuilders.standaloneSetup(new BicicletaController(service))
 				.setControllerAdvice(new GlobalExceptionHandler())
 				.build();

@@ -237,14 +237,35 @@ class UsuarioServiceTest {
 		when(usuarioRepository.existsByDni("40999888")).thenReturn(false);
 
 		UsuarioResponse editado = service.actualizar(10L,
-				new UsuarioUpdateRequest(" Juana Maria ", " Perez ", " 40999888 ", " 11-4444 ", Rol.AUDITOR));
+				new UsuarioUpdateRequest(" Juana Maria ", " Perez ", " 40999888 ", " 11-4444 ", Rol.CLIENTE));
 
 		assertThat(editado.nombre()).isEqualTo("Juana Maria");
 		assertThat(juana.getApellido()).isEqualTo("Perez");
 		assertThat(juana.getDni()).isEqualTo("40999888");
 		assertThat(juana.getTelefono()).isEqualTo("11-4444");
-		assertThat(juana.getRol()).isEqualTo(Rol.AUDITOR);
+		assertThat(juana.getRol()).isEqualTo(Rol.CLIENTE);
 		assertThat(juana.getEmail()).as("el email no se edita aca").isEqualTo("juana10@ejemplo.com");
+	}
+
+	@Test
+	void alPersonalDelPanelSeLeCambiaElRol() {
+		Usuario ana = existe(Datos.admin(12L));
+
+		service.actualizar(12L, new UsuarioUpdateRequest("Ana", "Admin", null, null, Rol.AUDITOR));
+
+		assertThat(ana.getRol()).isEqualTo(Rol.AUDITOR);
+	}
+
+	@ParameterizedTest
+	@EnumSource(value = Rol.class, names = { "OPERADOR", "FINANZAS", "AUDITOR", "ADMIN" })
+	void unClienteNoPasaAlPanelCambiandoleElRol(Rol rolDelPanel) {
+		// Defecto D-21: el cliente tiene la password de 8 caracteres del registro, mas debil
+		// que la que se le exige al personal. Pasarlo al panel asi dejaba un ADMIN debil.
+		Usuario juana = existe(Datos.cliente(10L));
+
+		assertStatus(() -> service.actualizar(10L, new UsuarioUpdateRequest("Juana", "Perez", null, null, rolDelPanel)),
+				HttpStatus.CONFLICT, "password fuerte");
+		assertThat(juana.getRol()).isEqualTo(Rol.CLIENTE);
 	}
 
 	@Test

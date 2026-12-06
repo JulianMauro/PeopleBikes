@@ -151,6 +151,14 @@ public class UsuarioService {
 		rechazarSuperadmin(request.rol());
 		Usuario usuario = buscar(id);
 		rechazarSiEsSuperadmin(usuario);
+		// Un cliente se registra con la password minima de 8 caracteres. Si pasara al panel solo
+		// cambiandole el rol, quedaria personal (incluso un ADMIN) con una password que el alta
+		// de personal no acepta. El personal se crea con crear(), que exige la password fuerte.
+		if (usuario.getRol() == Rol.CLIENTE && request.rol() != Rol.CLIENTE) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"un cliente no pasa a ser personal del panel cambiandole el rol: crea la cuenta del personal"
+							+ " con una password fuerte");
+		}
 
 		String dni = normalizar(request.dni());
 		// Si cambio el dni, hay que verificar que no lo tenga otro usuario.

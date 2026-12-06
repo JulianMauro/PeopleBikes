@@ -40,6 +40,8 @@ import com.mediconecta.modulos.flota.entity.Bicicleta;
 import com.mediconecta.modulos.flota.entity.EstadoBicicleta;
 import com.mediconecta.modulos.flota.repository.BicicletaRepository;
 import com.mediconecta.modulos.viaje.repository.ViajeRepository;
+import com.mediconecta.modulos.mantenimiento.entity.EstadoOrden;
+import com.mediconecta.modulos.mantenimiento.repository.OrdenReparacionRepository;
 import com.mediconecta.testutil.Datos;
 
 /** Alta, renombre, baja y cambio de estado de las bicis. Las transiciones de estado completas estan en TransicionesBicicletaTest. */
@@ -56,13 +58,16 @@ class BicicletaServiceTest {
 	private ViajeRepository viajeRepository;
 	@Mock
 	private AuditoriaService auditoriaService;
+	@Mock
+	private OrdenReparacionRepository ordenRepository;
 
 	private BicicletaService service;
 	private Almacen almacen;
 
 	@BeforeEach
 	void setUp() {
-		service = new BicicletaService(bicicletaRepository, almacenRepository, viajeRepository, auditoriaService);
+		service = new BicicletaService(bicicletaRepository, almacenRepository, viajeRepository, auditoriaService,
+				ordenRepository);
 		almacen = Datos.almacen(3L);
 	}
 
@@ -107,6 +112,25 @@ class BicicletaServiceTest {
 
 		assertStatus(() -> service.crear(new BicicletaRequest("PB-100", 3L)), HttpStatus.CONFLICT, "ya existe");
 		verify(bicicletaRepository, never()).save(any());
+	}
+
+	@Test
+	void enUnAlmacenLlenoNoEntraUnaBiciNueva() {
+		when(almacenRepository.findById(3L)).thenReturn(Optional.of(almacen));
+		when(bicicletaRepository.countByAlmacenId(3L)).thenReturn((long) almacen.getCapacidad());
+
+		assertStatus(() -> service.crear(new BicicletaRequest("PB-100", 3L)), HttpStatus.CONFLICT,
+				"esta lleno (" + almacen.getCapacidad() + " lugares)");
+		verify(bicicletaRepository, never()).save(any());
+	}
+
+	@Test
+	void elUltimoLugarLibreDelAlmacenSeUsa() {
+		when(almacenRepository.findById(3L)).thenReturn(Optional.of(almacen));
+		when(bicicletaRepository.countByAlmacenId(3L)).thenReturn(almacen.getCapacidad() - 1L);
+		when(bicicletaRepository.save(any(Bicicleta.class))).thenAnswer(inv -> inv.getArgument(0));
+
+		assertThat(service.crear(new BicicletaRequest("PB-100", 3L)).almacenId()).isEqualTo(3L);
 	}
 
 	@Test
@@ -274,6 +298,28 @@ class BicicletaServiceTest {
 		assertStatus(() -> service.cambiarEstadoEnAlmacen(1L, destino), HttpStatus.CONFLICT,
 				"transicion invalida de DESACTIVADA a " + destino);
 		assertThat(bici.getEstado()).isEqualTo(EstadoBicicleta.DESACTIVADA);
+	}
+
+	@Test
+	void unaBiciConSuOrdenDeReparacionAbiertaNoSeDesactivaAMano() {
+		// Defecto D-23: pasarla a DESACTIVADA a mano dejaba la orden abierta para siempre.
+		Bicicleta bici = enAlmacen(1L, "PB-1");
+		bici.moverAAlmacen(almacen, EstadoBicicleta.EN_REPARACION);
+		when(ordenRepository.existsByBicicletaIdAndEstado(1L, EstadoOrden.ABIERTA)).thenReturn(true);
+
+		assertStatus(() -> service.cambiarEstadoEnAlmacen(1L, EstadoBicicleta.DESACTIVADA), HttpStatus.CONFLICT,
+				"orden de reparacion abierta");
+		assertThat(bici.getEstado()).isEqualTo(EstadoBicicleta.EN_REPARACION);
+	}
+
+	@Test
+	void unaBiciEnReparacionSinOrdenAbiertaSeDesactivaAMano() {
+		Bicicleta bici = enAlmacen(1L, "PB-1");
+		bici.moverAAlmacen(almacen, EstadoBicicleta.EN_REPARACION);
+		when(ordenRepository.existsByBicicletaIdAndEstado(1L, EstadoOrden.ABIERTA)).thenReturn(false);
+
+		assertThat(service.cambiarEstadoEnAlmacen(1L, EstadoBicicleta.DESACTIVADA).estado())
+				.isEqualTo(EstadoBicicleta.DESACTIVADA);
 	}
 
 	@Test

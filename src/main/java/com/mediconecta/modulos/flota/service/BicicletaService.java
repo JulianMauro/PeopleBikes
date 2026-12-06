@@ -18,6 +18,8 @@ import com.mediconecta.modulos.flota.dto.BicicletaResponse;
 import com.mediconecta.modulos.flota.entity.Bicicleta;
 import com.mediconecta.modulos.flota.entity.EstadoBicicleta;
 import com.mediconecta.modulos.flota.repository.BicicletaRepository;
+import com.mediconecta.modulos.mantenimiento.entity.EstadoOrden;
+import com.mediconecta.modulos.mantenimiento.repository.OrdenReparacionRepository;
 
 
 @Service
@@ -31,9 +33,12 @@ public class BicicletaService {
 	private final AlmacenRepository almacenRepository;
 	private final ViajeRepository viajeRepository;
 	private final AuditoriaService auditoriaService;
+	private final OrdenReparacionRepository ordenRepository;
 
 	public BicicletaService(BicicletaRepository bicicletaRepository, AlmacenRepository almacenRepository,
-			ViajeRepository viajeRepository, AuditoriaService auditoriaService) {
+			ViajeRepository viajeRepository, AuditoriaService auditoriaService,
+			OrdenReparacionRepository ordenRepository) {
+		this.ordenRepository = ordenRepository;
 		this.bicicletaRepository = bicicletaRepository;
 		this.almacenRepository = almacenRepository;
 		this.viajeRepository = viajeRepository;
@@ -85,6 +90,11 @@ public class BicicletaService {
 		Almacen almacen = almacenRepository.findById(request.almacenId())
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "almacen no encontrado"));
 
+		if (bicicletaRepository.countByAlmacenId(almacen.getId()) >= almacen.getCapacidad()) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"el almacen " + almacen.getNombre() + " esta lleno (" + almacen.getCapacidad() + " lugares)");
+		}
+
 		Bicicleta bicicleta = new Bicicleta(request.codigo(), almacen);
 		return BicicletaResponse.desde(bicicletaRepository.save(bicicleta));
 	}
@@ -114,6 +124,14 @@ public class BicicletaService {
 		if (!ESTADOS_EDITABLES_EN_ALMACEN.contains(nuevoEstado)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "transicion invalida de " + bicicleta.getEstado()
 					+ " a " + nuevoEstado + ": en un almacen solo se puede pasar a EN_REPARACION o DESACTIVADA");
+		}
+
+		// Si la reparacion tiene una orden abierta, la bici sale de EN_REPARACION cerrando la orden
+		// (que registra resolucion y costo), no a mano: si no, la orden quedaba abierta para siempre.
+		if (bicicleta.getEstado() == EstadoBicicleta.EN_REPARACION && nuevoEstado != EstadoBicicleta.EN_REPARACION
+				&& ordenRepository.existsByBicicletaIdAndEstado(id, EstadoOrden.ABIERTA)) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "la bicicleta " + bicicleta.getCodigo()
+					+ " tiene una orden de reparacion abierta: cerrala en Mantenimiento");
 		}
 
 		bicicleta.moverAAlmacen(bicicleta.getAlmacen(), nuevoEstado);
