@@ -13,10 +13,11 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)" />
     <title>PeopleBikes</title>
-    <!-- Fuente display (solo logo y h1; el cuerpo sigue con la del sistema). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+    <!--
+      La fuente display (Righteous, solo logo y h1) se sirve desde la propia app: se importa
+      en main.tsx desde @fontsource/righteous. Antes venia de Google Fonts, que no admite
+      Subresource Integrity (ZAP lo marcaba) y le pasaba la IP de cada visitante a Google.
+    -->
   </head>
   <body>
     <div id="root"></div>
