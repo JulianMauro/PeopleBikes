@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { cloneElement, isValidElement, useId, type ReactNode } from 'react';
 
 interface Props {
 	label: string;
@@ -8,11 +8,29 @@ interface Props {
 	children: ReactNode;
 }
 
-/** Campo de formulario con label de verdad (no placeholder) + texto de ayuda explicando qué es. */
+type Control = { id?: string; 'aria-describedby'?: string };
+
+/**
+ * Campo de formulario con label de verdad (no placeholder) + texto de ayuda explicando qué es.
+ *
+ * El label queda asociado al control: con htmlFor si viene, y si no, con un id generado que se
+ * le pone al hijo (cuando es un único input/select/textarea sin id). Sin esa asociación el
+ * lector de pantalla no anuncia el nombre del campo (defecto D-14, lo encontró un E2E).
+ */
 export function Field({ label, helpText, required, htmlFor, children }: Props) {
+	const generado = useId();
+	const ayudaId = `${generado}-ayuda`;
+	const hijoSinId = !htmlFor && isValidElement<Control>(children) && !children.props.id;
+	const idControl = htmlFor ?? (hijoSinId ? generado : undefined);
+	const control = hijoSinId
+		? cloneElement(children, {
+				id: generado,
+				...(helpText ? { 'aria-describedby': ayudaId } : {}),
+			})
+		: children;
 	return (
 		<div className="campo">
-			<label htmlFor={htmlFor}>
+			<label htmlFor={idControl}>
 				{label}
 				{required && <span className="solo-lectores"> (obligatorio)</span>}
 				{required && (
@@ -21,8 +39,12 @@ export function Field({ label, helpText, required, htmlFor, children }: Props) {
 					</span>
 				)}
 			</label>
-			{children}
-			{helpText && <p className="campo-ayuda">{helpText}</p>}
+			{control}
+			{helpText && (
+				<p className="campo-ayuda" id={ayudaId}>
+					{helpText}
+				</p>
+			)}
 		</div>
 	);
 }
