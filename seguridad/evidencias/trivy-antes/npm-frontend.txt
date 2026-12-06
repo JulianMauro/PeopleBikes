@@ -1,0 +1,32 @@
+
+Report Summary
+
+┌───────────────────┬──────┬─────────────────┐
+│      Target       │ Type │ Vulnerabilities │
+├───────────────────┼──────┼─────────────────┤
+│ package-lock.json │ npm  │        3        │
+└───────────────────┴──────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+package-lock.json (npm)
+=======================
+Total: 3 (HIGH: 3, CRITICAL: 0)
+
+┌──────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                         Title                          │
+├──────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ react-router │ CVE-2026-139995 │ HIGH     │ fixed  │ 7.18.2            │ 7.18.5, 8.5.1 │ React Router: Unauthenticated denial of service via    │
+│              │                 │          │        │                   │               │ unbounded route-manifest path expansion during...      │
+│              │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-139995            │
+│              ├─────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────┤
+│              │ CVE-2026-139996 │          │        │                   │               │ react-router: react-router: Application disruption via │
+│              │                 │          │        │                   │               │ prototype pollution during data deserialization        │
+│              │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-139996            │
+│              ├─────────────────┤          │        │                   ├───────────────┼────────────────────────────────────────────────────────┤
+│              │ CVE-2026-139998 │          │        │                   │ 7.18.3, 8.3.1 │ React Router: Polynomial-time ReDoS in matchPath and   │
+│              │                 │          │        │                   │               │ matchRoutes trailing-slash handling                    │
+│              │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-139998            │
+└──────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────┘

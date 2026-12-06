@@ -24,7 +24,10 @@ RUN npm run build
 # ============================================================
 # Etapa 2: nginx sirve los estaticos y reenvia /api al backend
 # ============================================================
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
+
+# Parches de seguridad del sistema base (Trivy marcaba CVE altas en libssl, curl, libxml2...).
+RUN apk upgrade --no-cache
 
 # nginx.conf: PC (http en localhost).
 # nginx.prod.conf: produccion, detras de Caddy (docker-compose.prod.yml lo elige).
