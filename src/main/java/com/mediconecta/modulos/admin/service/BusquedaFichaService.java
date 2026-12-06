@@ -127,7 +127,10 @@ public class BusquedaFichaService {
 					"Viaje #" + v.getId(), v.getUsuario().getEmail() + " · bici " + v.getBicicleta().getCodigo(),
 					"/admin/datos?tab=viajes&q=" + v.getId())));
 		}
+		// El pago cuyo numero es q ya se agrego arriba: su referencia externa ("PB-" + id + "-...")
+		// tambien contiene ese numero, y sin este filtro aparecia dos veces.
 		pagoRepository.findTop5ByReferenciaPasarelaContainingIgnoreCaseOrReferenciaExternaContainingIgnoreCase(q, q)
+				.stream().filter(p -> !p.getId().equals(numero))
 				.forEach(p -> r.add(new ResultadoBusqueda("PAGO", p.getId(), "Pago #" + p.getId(),
 						"Ref. " + (p.getReferenciaPasarela() != null ? p.getReferenciaPasarela() : p.getReferenciaExterna()),
 						"/admin/pagos?q=" + p.getId())));
