@@ -1,0 +1,589 @@
+{
+  "metrics": {
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 7.669417,
+        "p(90)": 0.033375,
+        "p(95)": 0.044458,
+        "avg": 0.025875924935025312,
+        "min": 0.002583,
+        "med": 0.017792
+      }
+    },
+    "http_req_duration{endpoint:finalizar_viaje}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 8.8064458,
+        "p(95)": 11.284858049999999,
+        "avg": 5.400082569583338,
+        "min": 1.741416,
+        "med": 4.503978999999999,
+        "max": 82.2615
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 36.56579066473023,
+        "min": 0.950375,
+        "med": 4.908875,
+        "max": 687.889876,
+        "p(90)": 120.3999996,
+        "p(95)": 150.8710125
+      }
+    },
+    "http_req_blocked": {
+      "values": {
+        "avg": 0.007574494776537613,
+        "min": 0.00075,
+        "med": 0.0035,
+        "max": 6.129792,
+        "p(90)": 0.007292,
+        "p(95)": 0.009208
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 2.083583,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.0018750573306833816
+      }
+    },
+    "http_req_duration{fase:carga}": {
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 36.68357386776047,
+        "min": 0.950375,
+        "med": 4.887896,
+        "max": 687.889876,
+        "p(90)": 120.17810470000002,
+        "p(95)": 149.11105864999996
+      }
+    },
+    "http_req_tls_handshaking": {
+      "contains": "time",
+      "values": {
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 4.808167,
+        "max": 687.779583,
+        "p(90)": 120.0055834,
+        "p(95)": 150.58734139999999,
+        "avg": 36.40997399352811,
+        "min": 0.829625
+      }
+    },
+    "http_req_duration{endpoint:iniciar_viaje}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 6.5425194037500125,
+        "min": 2.197375,
+        "med": 4.8275,
+        "max": 306.296041,
+        "p(90)": 7.8028202,
+        "p(95)": 9.775938949999997
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 4800,
+        "rate": 15.179115770094727
+      }
+    },
+    "http_req_duration{endpoint:estaciones}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 356.550459,
+        "p(90)": 5.091888100000001,
+        "p(95)": 10.182327049999994,
+        "avg": 5.823913289583318,
+        "min": 0.950375,
+        "med": 2.3421665
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:login}": {
+      "contains": "time",
+      "values": {
+        "p(90)": 183.3180626,
+        "p(95)": 229.27790979999997,
+        "avg": 128.96778020812474,
+        "min": 75.305125,
+        "med": 111.851875,
+        "max": 687.889876
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 80019513,
+        "rate": 253046.96910283333
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.12994074626713503,
+        "min": 0.012958,
+        "med": 0.066417,
+        "max": 51.431584,
+        "p(90)": 0.176292,
+        "p(95)": 0.26729189999999997
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 24353.351205329483,
+        "count": 7701113
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "med": 4.908875,
+        "max": 687.889876,
+        "p(90)": 120.3999996,
+        "p(95)": 150.8710125,
+        "avg": 36.56579066473023,
+        "min": 0.950375
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 19623,
+        "rate": 62.05412265761851
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "min": 3089.858418,
+        "med": 3132.9880224999997,
+        "max": 3708.272835,
+        "p(90)": 3214.0143012999997,
+        "p(95)": 3263.8391822500002,
+        "avg": 3152.7861149962505
+      },
+      "type": "trend"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 24000,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 50,
+        "min": 50,
+        "max": 50
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 19623,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 21,
+        "min": 0,
+        "max": 50
+      }
+    }
+  },
+  "setup_data": {
+    "usuarios": [
+      {
+        "anclajeId": 44,
+        "codigo": "K6-00964410-1",
+        "email": "k6-00964410-1@carga.test"
+      },
+      {
+        "anclajeId": 45,
+        "codigo": "K6-00964410-2",
+        "email": "k6-00964410-2@carga.test"
+      },
+      {
+        "anclajeId": 46,
+        "codigo": "K6-00964410-3",
+        "email": "k6-00964410-3@carga.test"
+      },
+      {
+        "anclajeId": 47,
+        "codigo": "K6-00964410-4",
+        "email": "k6-00964410-4@carga.test"
+      },
+      {
+        "anclajeId": 48,
+        "codigo": "K6-00964410-5",
+        "email": "k6-00964410-5@carga.test"
+      },
+      {
+        "anclajeId": 49,
+        "codigo": "K6-00964410-6",
+        "email": "k6-00964410-6@carga.test"
+      },
+      {
+        "email": "k6-00964410-7@carga.test",
+        "anclajeId": 50,
+        "codigo": "K6-00964410-7"
+      },
+      {
+        "email": "k6-00964410-8@carga.test",
+        "anclajeId": 51,
+        "codigo": "K6-00964410-8"
+      },
+      {
+        "email": "k6-00964410-9@carga.test",
+        "anclajeId": 52,
+        "codigo": "K6-00964410-9"
+      },
+      {
+        "anclajeId": 53,
+        "codigo": "K6-00964410-10",
+        "email": "k6-00964410-10@carga.test"
+      },
+      {
+        "anclajeId": 56,
+        "codigo": "K6-00964410-11",
+        "email": "k6-00964410-11@carga.test"
+      },
+      {
+        "anclajeId": 57,
+        "codigo": "K6-00964410-12",
+        "email": "k6-00964410-12@carga.test"
+      },
+      {
+        "anclajeId": 58,
+        "codigo": "K6-00964410-13",
+        "email": "k6-00964410-13@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-14",
+        "email": "k6-00964410-14@carga.test",
+        "anclajeId": 59
+      },
+      {
+        "email": "k6-00964410-15@carga.test",
+        "anclajeId": 60,
+        "codigo": "K6-00964410-15"
+      },
+      {
+        "codigo": "K6-00964410-16",
+        "email": "k6-00964410-16@carga.test",
+        "anclajeId": 61
+      },
+      {
+        "codigo": "K6-00964410-17",
+        "email": "k6-00964410-17@carga.test",
+        "anclajeId": 62
+      },
+      {
+        "anclajeId": 63,
+        "codigo": "K6-00964410-18",
+        "email": "k6-00964410-18@carga.test"
+      },
+      {
+        "anclajeId": 64,
+        "codigo": "K6-00964410-19",
+        "email": "k6-00964410-19@carga.test"
+      },
+      {
+        "anclajeId": 65,
+        "codigo": "K6-00964410-20",
+        "email": "k6-00964410-20@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-21",
+        "email": "k6-00964410-21@carga.test",
+        "anclajeId": 68
+      },
+      {
+        "codigo": "K6-00964410-22",
+        "email": "k6-00964410-22@carga.test",
+        "anclajeId": 69
+      },
+      {
+        "email": "k6-00964410-23@carga.test",
+        "anclajeId": 70,
+        "codigo": "K6-00964410-23"
+      },
+      {
+        "anclajeId": 71,
+        "codigo": "K6-00964410-24",
+        "email": "k6-00964410-24@carga.test"
+      },
+      {
+        "email": "k6-00964410-25@carga.test",
+        "anclajeId": 72,
+        "codigo": "K6-00964410-25"
+      },
+      {
+        "anclajeId": 73,
+        "codigo": "K6-00964410-26",
+        "email": "k6-00964410-26@carga.test"
+      },
+      {
+        "anclajeId": 74,
+        "codigo": "K6-00964410-27",
+        "email": "k6-00964410-27@carga.test"
+      },
+      {
+        "anclajeId": 75,
+        "codigo": "K6-00964410-28",
+        "email": "k6-00964410-28@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-29",
+        "email": "k6-00964410-29@carga.test",
+        "anclajeId": 76
+      },
+      {
+        "anclajeId": 77,
+        "codigo": "K6-00964410-30",
+        "email": "k6-00964410-30@carga.test"
+      },
+      {
+        "anclajeId": 80,
+        "codigo": "K6-00964410-31",
+        "email": "k6-00964410-31@carga.test"
+      },
+      {
+        "anclajeId": 81,
+        "codigo": "K6-00964410-32",
+        "email": "k6-00964410-32@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-33",
+        "email": "k6-00964410-33@carga.test",
+        "anclajeId": 82
+      },
+      {
+        "anclajeId": 83,
+        "codigo": "K6-00964410-34",
+        "email": "k6-00964410-34@carga.test"
+      },
+      {
+        "anclajeId": 84,
+        "codigo": "K6-00964410-35",
+        "email": "k6-00964410-35@carga.test"
+      },
+      {
+        "anclajeId": 85,
+        "codigo": "K6-00964410-36",
+        "email": "k6-00964410-36@carga.test"
+      },
+      {
+        "anclajeId": 86,
+        "codigo": "K6-00964410-37",
+        "email": "k6-00964410-37@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-38",
+        "email": "k6-00964410-38@carga.test",
+        "anclajeId": 87
+      },
+      {
+        "anclajeId": 88,
+        "codigo": "K6-00964410-39",
+        "email": "k6-00964410-39@carga.test"
+      },
+      {
+        "anclajeId": 89,
+        "codigo": "K6-00964410-40",
+        "email": "k6-00964410-40@carga.test"
+      },
+      {
+        "anclajeId": 92,
+        "codigo": "K6-00964410-41",
+        "email": "k6-00964410-41@carga.test"
+      },
+      {
+        "anclajeId": 93,
+        "codigo": "K6-00964410-42",
+        "email": "k6-00964410-42@carga.test"
+      },
+      {
+        "anclajeId": 94,
+        "codigo": "K6-00964410-43",
+        "email": "k6-00964410-43@carga.test"
+      },
+      {
+        "anclajeId": 95,
+        "codigo": "K6-00964410-44",
+        "email": "k6-00964410-44@carga.test"
+      },
+      {
+        "email": "k6-00964410-45@carga.test",
+        "anclajeId": 96,
+        "codigo": "K6-00964410-45"
+      },
+      {
+        "anclajeId": 97,
+        "codigo": "K6-00964410-46",
+        "email": "k6-00964410-46@carga.test"
+      },
+      {
+        "anclajeId": 98,
+        "codigo": "K6-00964410-47",
+        "email": "k6-00964410-47@carga.test"
+      },
+      {
+        "codigo": "K6-00964410-48",
+        "email": "k6-00964410-48@carga.test",
+        "anclajeId": 99
+      },
+      {
+        "anclajeId": 100,
+        "codigo": "K6-00964410-49",
+        "email": "k6-00964410-49@carga.test"
+      },
+      {
+        "anclajeId": 101,
+        "codigo": "K6-00964410-50",
+        "email": "k6-00964410-50@carga.test"
+      }
+    ]
+  },
+  "root_group": {
+    "checks": [
+      {
+        "name": "login 200",
+        "path": "::login 200",
+        "id": "48b06dc5cde7f6ebb606ad7da726a2a5",
+        "passes": 4800,
+        "fails": 0
+      },
+      {
+        "name": "estaciones 200",
+        "path": "::estaciones 200",
+        "id": "2b2744e7b2d75271949dd40e7c11428d",
+        "passes": 4800,
+        "fails": 0
+      },
+      {
+        "name": "estaciones trae la lista",
+        "path": "::estaciones trae la lista",
+        "id": "8e5b3ec1e286ba5a0a34470c8f80e02c",
+        "passes": 4800,
+        "fails": 0
+      },
+      {
+        "passes": 4800,
+        "fails": 0,
+        "name": "iniciar viaje 201",
+        "path": "::iniciar viaje 201",
+        "id": "00b3316674e2c03354ae4b6d8f45f8b1"
+      },
+      {
+        "name": "finalizar viaje 200",
+        "path": "::finalizar viaje 200",
+        "id": "3d0227910cc3dde54155a40c2d83d23a",
+        "passes": 4800,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 316223.953536
+  }
+}
