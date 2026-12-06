@@ -1,7 +1,7 @@
 // Tests de seguridad del TP (Clase 11): ejecuta contra la app levantada en Docker
 // los criterios SEC-01 a SEC-10 de la matriz y deja la evidencia en seguridad/evidencias/.
 //
-// Pega por la misma entrada que un usuario real (nginx, https://localhost), salvo:
+// Pega por la misma entrada que un usuario real (nginx, http://localhost), salvo:
 //   - SEC-02 (fuerza bruta), que va directo al backend (127.0.0.1:8080) con una IP de
 //     documentacion (203.0.113.x) en X-Forwarded-For. Asi el bloqueo cae sobre esa IP
 //     falsa y no sobre la IP real, que con Docker Desktop es la misma para toda la clase.
@@ -15,6 +15,11 @@
 // Uso, con la app levantada (docker compose up -d), desde la carpeta del repo:
 //   node seguridad/tests-seguridad.mjs
 //
+// Por defecto pega a http://localhost (la app local ya no usa https). Contra un servidor
+// con TLS: WEB=https://el-dominio node seguridad/tests-seguridad.mjs (ahi tambien se
+// verifican HSTS y la redireccion de http a https, que en local no aplican).
+// La evidencia queda en seguridad/evidencias/final/ (la de la Clase 11 sigue en evidencias/).
+//
 // Lee ADMIN_EMAIL, ADMIN_PASSWORD, JWT_SECRET, LOGIN_MAX_INTENTOS y las credenciales
 // de ActiveMQ/Postgres del .env de la raiz, igual que docker/datos-clase.mjs.
 
@@ -22,7 +27,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHmac, randomBytes } from 'node:crypto';
 
-// El contenedor del front usa un certificado autofirmado (ver GUIA-CLASE.md).
+// Si se apunta al contenedor "red", usa un certificado autofirmado (ver GUIA-CLASE.md).
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 // ---- Configuracion ----------------------------------------------------------
@@ -46,10 +51,10 @@ function leerEnv() {
 }
 
 const env = { ...leerEnv(), ...process.env };
-const PUERTO_HTTPS = env.PUERTO_WEB_HTTPS || '443';
 const PUERTO_HTTP = env.PUERTO_WEB || '80';
-const WEB = env.WEB ?? `https://localhost${PUERTO_HTTPS === '443' ? '' : ':' + PUERTO_HTTPS}`;
 const WEB_HTTP = `http://localhost${PUERTO_HTTP === '80' ? '' : ':' + PUERTO_HTTP}`;
+const WEB = env.WEB ?? WEB_HTTP;
+const CON_TLS = WEB.startsWith('https://');
 const API_DIRECTA = env.API_DIRECTA ?? 'http://127.0.0.1:8080';
 const ACTIVEMQ = env.ACTIVEMQ_CONSOLA ?? 'http://127.0.0.1:8161';
 const ACTIVEMQ_USER = env.ACTIVEMQ_USER || 'admin';
@@ -61,7 +66,7 @@ const MAX_INTENTOS = Number(env.LOGIN_MAX_INTENTOS || 5);
 const POSTGRES_USER = env.POSTGRES_USER || 'mediconecta';
 const POSTGRES_DB = env.POSTGRES_DB || 'mediconecta_db';
 
-const DIR_EVIDENCIAS = new URL('./evidencias/', import.meta.url);
+const DIR_EVIDENCIAS = new URL(env.SALIDA_SEGURIDAD ?? './evidencias/final/', import.meta.url);
 const DOMINIO_PRUEBA = '@grupo3.test';
 
 // ---- Criterios ----------------------------------------------------------------
@@ -77,6 +82,8 @@ const CRITERIOS = {
 	'SEC-08': 'Mensajes JMS ajenos o malformados se descartan sin afectar al consumidor',
 	'SEC-09': 'Contraseñas con hash BCrypt y nunca en las respuestas',
 	'SEC-10': 'Datos personales y contraseñas no quedan en los logs',
+	'SEC-11': 'Funciones del panel solo para su rol (BFLA con OPERADOR, FINANZAS y AUDITOR)',
+	'SEC-12': 'Mass assignment al contratar y pagar: campos de más se ignoran',
 };
 
 // ---- Utilidades -----------------------------------------------------------------
@@ -93,6 +100,13 @@ function check(id, caso, esperado, obtenido, ok, nota) {
 	resultados.push({ id, caso, esperado, obtenido: String(obtenido), ok, nota: nota ?? null });
 	log(`  [${ok ? 'OK ' : 'NO '}] ${caso}`);
 	log(`        esperado: ${esperado} | obtenido: ${obtenido}${nota ? ` | ${nota}` : ''}`);
+}
+
+/** Caso que no se puede verificar en este entorno: queda registrado y no cuenta como falla. */
+function noAplica(id, caso, motivo) {
+	resultados.push({ id, caso, esperado: '-', obtenido: 'no aplica', ok: null, nota: motivo });
+	log(`  [N/A] ${caso}`);
+	log(`        ${motivo}`);
 }
 
 function titulo(id) {
@@ -257,6 +271,11 @@ async function main() {
 		const r5 = await http('GET', api('/api/auth/me'), { token: vencido });
 		check('SEC-01', 'Token con firma válida pero vencido', 401, r5.status, r5.status === 401);
 
+		const otroEmisor = firmar({ alg: 'HS512' }, { ...payload, iss: 'otro-sistema' }, JWT_SECRET);
+		const r5b = await http('GET', api('/api/auth/me'), { token: otroEmisor });
+		check('SEC-01', 'Token con firma válida pero de otro emisor (iss)', 401, r5b.status, r5b.status === 401,
+			'el backend solo acepta iss=peoplebikes');
+
 		const rolFalso = firmar({ alg: 'HS512' }, { ...payload, rol: 'ADMIN' }, JWT_SECRET);
 		const r6 = await http('GET', api('/api/usuarios'), { token: rolFalso });
 		check('SEC-01', 'Token con firma válida y claim rol=ADMIN de un CLIENTE', 403, r6.status, r6.status === 403,
@@ -362,13 +381,16 @@ async function main() {
 	// ------------------------------------------------------------------ SEC-05
 	titulo('SEC-05');
 	{
-		const REQUERIDOS = ['strict-transport-security', 'content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy'];
+		// HSTS solo tiene sentido sobre https: por http los navegadores lo ignoran.
+		const REQUERIDOS = ['content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy',
+			...(CON_TLS ? ['strict-transport-security'] : [])];
 		const revisar = async (url, caso) => {
 			const r = await http('GET', url);
 			const faltan = REQUERIDOS.filter((h) => !r.headers.get(h));
 			log(`        headers de ${url}:`);
 			for (const h of REQUERIDOS) log(`          ${h}: ${r.headers.get(h) ?? '(falta)'}`);
-			check('SEC-05', caso, 'los 5 headers presentes', faltan.length ? `faltan: ${faltan.join(', ')}` : 'los 5 presentes',
+			const n = REQUERIDOS.length;
+			check('SEC-05', caso, `los ${n} headers presentes`, faltan.length ? `faltan: ${faltan.join(', ')}` : `los ${n} presentes`,
 				faltan.length === 0);
 			return r;
 		};
@@ -379,9 +401,16 @@ async function main() {
 		const server = front.headers.get('server');
 		check('SEC-05', 'nginx no publica su versión (header Server)', 'nginx sin versión', server, server === 'nginx');
 
-		const http80 = await http('GET', `${WEB_HTTP}/`);
-		check('SEC-05', 'Por HTTP (puerto 80) se redirige a HTTPS', '301/308 a https', `${http80.status}${http80.headers.get('location') ? ' → ' + http80.headers.get('location') : ''}`,
-			[301, 302, 307, 308].includes(http80.status) && (http80.headers.get('location') ?? '').startsWith('https://'));
+		if (CON_TLS) {
+			const http80 = await http('GET', WEB.replace(/^https:/, 'http:') + '/');
+			check('SEC-05', 'Por HTTP (puerto 80) se redirige a HTTPS', '301/308 a https', `${http80.status}${http80.headers.get('location') ? ' → ' + http80.headers.get('location') : ''}`,
+				[301, 302, 307, 308].includes(http80.status) && (http80.headers.get('location') ?? '').startsWith('https://'));
+		} else {
+			noAplica('SEC-05', 'Por HTTP (puerto 80) se redirige a HTTPS',
+				'la app local se sirve solo por http en 127.0.0.1; el TLS y la redirección los pone Caddy en el servidor (docker-compose.prod.yml)');
+			noAplica('SEC-05', 'Header Strict-Transport-Security',
+				'solo se manda sobre https; verificar con WEB=https://<dominio> contra el servidor');
+		}
 	}
 
 	// ------------------------------------------------------------------ SEC-06
@@ -494,12 +523,20 @@ async function main() {
 	// ------------------------------------------------------------------ SEC-09
 	titulo('SEC-09');
 	{
-		const filas = psql(`select substr(password_hash, 1, 4), length(password_hash), count(*) from usuario where email like 'sec-%${DOMINIO_PRUEBA}' group by 1, 2`);
+		// Desde el Migration Manager el hash se guarda con el prefijo de su funcion, al estilo de
+		// DelegatingPasswordEncoder: "{bcrypt}" + el hash BCrypt de 60 caracteres ($2a$...).
+		// Los hashes viejos sin prefijo se siguen aceptando y se re-hashean al entrar.
+		const BCRYPT = String.raw`^(\{bcrypt\})?\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$`;
+		const PREFIJO = String.raw`^(\{[a-z0-9-]+\}|\$2[aby]\$)`;
+		const CON_FUNCION = String.raw`^\{[a-z0-9-]+\}.{20,}$`;
+		const filas = psql(`select substring(password_hash from '${PREFIJO}'), length(password_hash), count(*) from usuario where email like 'sec-%${DOMINIO_PRUEBA}' group by 1, 2`);
 		log(`  (hash de los usuarios de prueba, prefijo|largo|cantidad: ${filas.replace(/\n/g, ' ; ')})`);
-		const soloBcrypt = filas && filas.split('\n').every((f) => /^\$2[aby]\$\|60\|/.test(f));
-		check('SEC-09', 'Las contraseñas de los usuarios de prueba están en BCrypt', '$2a$ / 60 caracteres', filas.replace(/\n/g, ' ; '), soloBcrypt);
+		const fueraDeBcrypt = psql(`select count(*) from usuario where email like 'sec-%${DOMINIO_PRUEBA}' and password_hash !~ '${BCRYPT}'`);
+		check('SEC-09', 'Las contraseñas de los usuarios de prueba están en BCrypt', '{bcrypt} + $2a$ de 60 caracteres, 0 fuera de formato',
+			`${filas.replace(/\n/g, ' ; ')} · fuera de formato: ${fueraDeBcrypt}`, Boolean(filas) && fueraDeBcrypt === '0');
 
-		const noBcrypt = psql(`select count(*) from usuario where password_hash not like '$2_$%'`);
+		// "Sin hashear" = no tiene el formato de ninguna funcion de hash conocida ({id}hash o BCrypt pelado).
+		const noBcrypt = psql(`select count(*) from usuario where password_hash !~ '${BCRYPT}' and password_hash !~ '${CON_FUNCION}'`);
 		check('SEC-09', 'Ningún usuario de la base tiene la contraseña sin hashear', 0, noBcrypt, noBcrypt === '0');
 
 		const textoPlano = psql(`select count(*) from usuario where password_hash = '${A.password}'`);
@@ -514,6 +551,97 @@ async function main() {
 
 		check('SEC-09', 'La respuesta del registro no devuelve la contraseña', 'sin campo password/hash',
 			tieneClave(A.registro.json?.usuario)?.[0] ?? 'sin campo', !tieneClave(A.registro.json?.usuario));
+	}
+
+	// ------------------------------------------------------------------ SEC-11
+	titulo('SEC-11');
+	{
+		// Un usuario de cada rol de personal, creado por el admin como en el panel.
+		const personal = {};
+		for (const rol of ['OPERADOR', 'FINANZAS', 'AUDITOR']) {
+			const email = `sec-${rol.toLowerCase()}-${Date.now().toString(36)}${DOMINIO_PRUEBA}`;
+			const password = `${passwordAleatoria()}x9`;
+			const r = await http('POST', api('/api/usuarios'), {
+				token: adminToken,
+				body: { nombre: 'Prueba', apellido: rol, email, password, rol },
+			});
+			if (r.status !== 201) throw new Error(`no se pudo crear el ${rol}: ${r.status} ${r.text}`);
+			personal[rol] = { email, password, id: r.json.id, token: await login(email, password) };
+		}
+		log(`  (personal de prueba: OPERADOR id=${personal.OPERADOR.id}, FINANZAS id=${personal.FINANZAS.id}, AUDITOR id=${personal.AUDITOR.id})`);
+		const desde = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+		const hasta = new Date().toISOString().slice(0, 10);
+
+		// [quien, metodo, ruta, cuerpo, esperado, descripcion]
+		const casos = [
+			['cliente', 'GET', '/api/reportes/resumen', undefined, 403, 'Cliente: reportes del panel'],
+			['cliente', 'GET', `/api/reportes/comercial/csv?desde=${desde}&hasta=${hasta}&tabla=indicadores`, undefined, 403, 'Cliente: exportar CSV de reportes'],
+			['cliente', 'GET', '/api/admin/pagos', undefined, 403, 'Cliente: pagos de todos'],
+			['cliente', 'GET', '/api/admin/cupones', undefined, 403, 'Cliente: cupones'],
+			['cliente', 'GET', '/api/admin/auditoria', undefined, 403, 'Cliente: log de auditoría'],
+			['cliente', 'GET', '/api/admin/buscar?q=a', undefined, 403, 'Cliente: buscador de fichas'],
+			['cliente', 'GET', `/api/admin/fichas/usuarios/${B.id}`, undefined, 403, 'Cliente: ficha 360 de otro usuario'],
+			['cliente', 'GET', '/api/admin/mensajes-muertos', undefined, 403, 'Cliente: cola de mensajes muertos'],
+			['cliente', 'GET', '/api/admin/flota/inventario', undefined, 403, 'Cliente: inventario de flota'],
+			['AUDITOR', 'GET', '/api/reportes/resumen', undefined, 200, 'Control: el AUDITOR ve los reportes (solo lectura)'],
+			['AUDITOR', 'GET', '/api/admin/pagos', undefined, 403, 'AUDITOR: pagos (es de FINANZAS)'],
+			['AUDITOR', 'POST', '/api/admin/cupones', { codigo: 'SEC11AUD', tipo: 'PORCENTAJE', valor: 10 }, 403, 'AUDITOR: crear un cupón'],
+			['AUDITOR', 'GET', '/api/admin/flota/inventario', undefined, 403, 'AUDITOR: inventario de flota (es de OPERADOR)'],
+			['AUDITOR', 'POST', '/api/estaciones', { nombre: 'SEC-11 auditor', direccion: 'Calle Falsa 123, CABA', capacidad: 5 }, 403, 'AUDITOR: crear una estación'],
+			['OPERADOR', 'GET', '/api/admin/flota/inventario', undefined, 200, 'Control: el OPERADOR ve el inventario de flota'],
+			['OPERADOR', 'GET', '/api/admin/pagos', undefined, 403, 'OPERADOR: pagos (es de FINANZAS)'],
+			['OPERADOR', 'GET', '/api/admin/cupones', undefined, 403, 'OPERADOR: cupones (es de FINANZAS)'],
+			['OPERADOR', 'GET', '/api/usuarios', undefined, 403, 'OPERADOR: listado de cuentas (es de ADMIN)'],
+			['FINANZAS', 'GET', '/api/admin/pagos', undefined, 200, 'Control: FINANZAS ve los pagos'],
+			['FINANZAS', 'GET', '/api/admin/flota/inventario', undefined, 403, 'FINANZAS: inventario de flota (es de OPERADOR)'],
+			['FINANZAS', 'GET', '/api/admin/mensajes-muertos', undefined, 403, 'FINANZAS: mensajes muertos (es de ADMIN)'],
+			['FINANZAS', 'POST', `/api/usuarios`, { nombre: 'X', apellido: 'Y', email: `sec-fin-escala-${Date.now().toString(36)}${DOMINIO_PRUEBA}`, password: `${passwordAleatoria()}x9`, rol: 'ADMIN' }, 403, 'FINANZAS: crearse un ADMIN (escalada)'],
+		];
+		for (const [quien, metodo, ruta, cuerpo, esperado, caso] of casos) {
+			const token = quien === 'cliente' ? A.token : personal[quien].token;
+			const r = await http(metodo, api(ruta), { token, body: cuerpo });
+			check('SEC-11', `${caso} (${metodo} ${ruta.split('?')[0]})`, esperado, r.status, r.status === esperado);
+		}
+	}
+
+	// ------------------------------------------------------------------ SEC-12
+	titulo('SEC-12');
+	{
+		// Un plan con precio > 0 para que "pagar menos" se note.
+		const membresias = (await http('GET', api('/api/membresias'), { token: A.token })).json ?? [];
+		let plan = membresias.find((m) => m.activa && Number(m.precio) > 0);
+		if (!plan) {
+			plan = (await http('POST', api('/api/membresias'), {
+				token: adminToken,
+				body: { nombre: `Plan SEC-12 ${Date.now().toString(36)}`, tipo: 'MENSUAL', tiempoPermitidoMinutos: 30, precio: 5000, tarifaMinutoExtra: 10, viajesPorDia: 5, tiempoEsperaMinutos: 0 },
+			})).json;
+		}
+		log(`  (plan usado: "${plan.nombre}", precio ${plan.precio})`);
+
+		const contrato = await http('POST', api('/api/suscripciones'), {
+			token: A.token,
+			body: { membresiaId: plan.id, precio: 1, monto: 1, estado: 'PAGADO', usuarioId: B.id },
+		});
+		const pago = contrato.json;
+		check('SEC-12', 'Contratar mandando precio, monto, estado y usuarioId de más', `201, monto ${plan.precio}, PENDIENTE, del usuario A`,
+			`${contrato.status}, monto ${pago?.monto}, ${pago?.estado}, usuario ${pago?.usuarioId === A.id ? 'A' : pago?.usuarioId}`,
+			contrato.status === 201 && Number(pago?.monto) === Number(plan.precio) && pago?.estado === 'PENDIENTE' && pago?.usuarioId === A.id);
+
+		if (pago?.id) {
+			const conf = await http('POST', api(`/api/pagos/${pago.id}/confirmar`), {
+				token: A.token,
+				body: { referenciaPasarela: 'sec-12', monto: 1, estado: 'REEMBOLSADO', usuarioId: B.id },
+			});
+			check('SEC-12', 'Confirmar el pago mandando monto, estado y usuarioId de más', `200, monto ${plan.precio}, PAGADO`,
+				`${conf.status}, monto ${conf.json?.monto}, ${conf.json?.estado}`,
+				conf.status === 200 && Number(conf.json?.monto) === Number(plan.precio) && conf.json?.estado === 'PAGADO');
+		}
+
+		const reg = await registrar('masiva', { rol: 'SUPERADMIN', activo: false, esPrueba: false, id: 1 });
+		const me = (await http('GET', api('/api/auth/me'), { token: reg.token })).json;
+		check('SEC-12', 'Registro mandando rol SUPERADMIN, activo=false e id=1', 'CLIENTE, activo, id nuevo',
+			`${me?.rol}, ${me?.activo === false ? 'inactivo' : 'activo'}, id ${me?.id}`,
+			me?.rol === 'CLIENTE' && me?.activo !== false && me?.id !== 1);
 	}
 
 	// ------------------------------------------------------------------ SEC-02 (al final: deja una IP falsa bloqueada 15 min)
@@ -572,7 +700,7 @@ async function main() {
 	log('');
 	log('== Resumen por criterio');
 	const resumen = Object.entries(CRITERIOS).map(([id, desc]) => {
-		const propios = resultados.filter((r) => r.id === id);
+		const propios = resultados.filter((r) => r.id === id && r.ok !== null);
 		const fallas = propios.filter((r) => !r.ok).length;
 		const veredicto = fallas === 0 ? 'CUMPLE' : fallas === propios.length ? 'NO CUMPLE' : 'CUMPLE PARCIAL';
 		log(`  ${id} ${veredicto.padEnd(14)} ${propios.length - fallas}/${propios.length} checks · ${desc}`);

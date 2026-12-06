@@ -1,0 +1,238 @@
+Tests de seguridad · PeopleBikes · Grupo 3
+Inicio: 2026-12-06T23:46:36.969Z · entrada web: http://localhost · API directa: http://127.0.0.1:8080
+Preparación: cliente A id=61, cliente B id=62, ticket de A id=14
+
+== SEC-01 · Autenticación: sin token válido no se accede a la API
+  [OK ] GET /api/viajes sin token
+        esperado: 401 | obtenido: 401
+  [OK ] Token de A con la firma alterada
+        esperado: 401 | obtenido: 401
+  [OK ] Token con alg "none" (sin firma)
+        esperado: 401 | obtenido: 401
+  [OK ] Token firmado con otra clave
+        esperado: 401 | obtenido: 401
+  [OK ] Refresh token usado como access token
+        esperado: 401 | obtenido: 401
+  [OK ] Control: token re-firmado con la clave real y vigente
+        esperado: 200 | obtenido: 200 | valida que el armado de tokens del test es correcto
+  [OK ] Token con firma válida pero vencido
+        esperado: 401 | obtenido: 401
+  [OK ] Token con firma válida pero de otro emisor (iss)
+        esperado: 401 | obtenido: 401 | el backend solo acepta iss=peoplebikes
+  [OK ] Token con firma válida y claim rol=ADMIN de un CLIENTE
+        esperado: 403 | obtenido: 403 | el rol se lee de la base, no del token
+  [OK ] Control: token legítimo de A
+        esperado: 200 | obtenido: 200
+
+== SEC-03 · Funciones de admin (incluido crear admins) solo para ADMIN
+  [OK ] Cliente: GET /api/usuarios (listado de todos)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: PATCH /api/tickets/{id}/tomar (función de soporte)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: POST /api/usuarios con rol ADMIN
+        esperado: 403 | obtenido: 403
+  [OK ] Sin sesión: POST /api/usuarios con rol ADMIN
+        esperado: 401 | obtenido: 401
+  [OK ] Registro público mandando "rol":"ADMIN" (mass assignment)
+        esperado: CLIENTE | obtenido: CLIENTE
+  [OK ] Admin crea un admin con password débil (8 caracteres)
+        esperado: 400 | obtenido: 400 | la password del personal del panel debe tener al menos 12 caracteres, con letras y numeros
+  [OK ] Admin crea un admin con password fuerte
+        esperado: 201, rol ADMIN, sin password en la respuesta | obtenido: 201, rol ADMIN, sin password
+  [OK ] Control: el admin nuevo entra al listado de usuarios
+        esperado: 200 | obtenido: 200
+  [OK ] El alta del admin queda auditada en el log (quién creó a quién)
+        esperado: línea de auditoría | obtenido: auditoria: el admin 1 creo el usuario 64 con rol ADMIN
+
+== SEC-04 · Un usuario no accede a datos ni pagos de otro (BOLA)
+  [OK ] A pide los datos de B (GET /api/usuarios/{idB})
+        esperado: 403 | obtenido: 403
+  [OK ] A pide un id que no existe
+        esperado: 403 (igual que uno ajeno: no permite enumerar) | obtenido: 403
+  (B contrató "Plan k6 00034564": pago id=30, status 201)
+  [OK ] A pide el pago de B (GET /api/pagos/{id})
+        esperado: 403 | obtenido: 403
+  [OK ] A intenta rechazar el pago de B
+        esperado: 403 | obtenido: 403
+  [OK ] Control: B ve su propio pago
+        esperado: 200 | obtenido: 200
+  [OK ] El listado de tickets de B no incluye tickets de otros
+        esperado: 0 ajenos | obtenido: 0 ajenos
+
+== SEC-05 · Headers de seguridad en las respuestas HTTP
+        headers de http://localhost/api/ping:
+          content-security-policy: default-src 'none'; frame-ancestors 'none'; sandbox, default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+          x-frame-options: DENY
+          x-content-type-options: nosniff
+          referrer-policy: strict-origin-when-cross-origin
+  [OK ] Respuesta de la API (/api/ping, vía nginx)
+        esperado: los 4 headers presentes | obtenido: los 4 presentes
+        headers de http://localhost/:
+          content-security-policy: default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+          x-frame-options: DENY
+          x-content-type-options: nosniff
+          referrer-policy: strict-origin-when-cross-origin
+  [OK ] Página del front (index.html servido por nginx)
+        esperado: los 4 headers presentes | obtenido: los 4 presentes
+  [OK ] nginx no publica su versión (header Server)
+        esperado: nginx sin versión | obtenido: nginx
+  [N/A] Por HTTP (puerto 80) se redirige a HTTPS
+        la app local se sirve solo por http en 127.0.0.1; el TLS y la redirección los pone Caddy en el servidor (docker-compose.prod.yml)
+  [N/A] Header Strict-Transport-Security
+        solo se manda sobre https; verificar con WEB=https://<dominio> contra el servidor
+
+== SEC-06 · Errores sin detalles internos y en formato RFC 9457
+  [OK ] JSON mal formado en el login: sin stack trace ni clases internas
+        esperado: sin detalles internos | obtenido: 400 {"detail":"el cuerpo del pedido no es un JSON valido","instance":"/api/auth/login","status":400,"title":"Bad R
+  [OK ] Id con formato inválido (GET /api/usuarios/abc, admin): sin stack trace ni clases internas
+        esperado: sin detalles internos | obtenido: 400 {"detail":"Failed to convert 'id' with value: 'abc'","instance":"/api/usuarios/abc","status":400,"title":"Bad 
+  [OK ] Recurso inexistente (GET /api/usuarios/999999999, admin): sin stack trace ni clases internas
+        esperado: sin detalles internos | obtenido: 404 {"detail":"usuario no encontrado","instance":"/api/usuarios/999999999","status":404,"title":"Not Found","type"
+  [OK ] Validación fallida (registro sin email): sin stack trace ni clases internas
+        esperado: sin detalles internos | obtenido: 400 {"detail":"el email es obligatorio","instance":"/api/auth/register","status":400,"title":"Bad Request","type":
+  [OK ] JSON mal formado en el login: formato Problem Details (RFC 9457)
+        esperado: application/problem+json con type/title/status/detail | obtenido: application/problem+json
+  [OK ] Id con formato inválido (GET /api/usuarios/abc, admin): formato Problem Details (RFC 9457)
+        esperado: application/problem+json con type/title/status/detail | obtenido: application/problem+json
+  [OK ] Recurso inexistente (GET /api/usuarios/999999999, admin): formato Problem Details (RFC 9457)
+        esperado: application/problem+json con type/title/status/detail | obtenido: application/problem+json
+  [OK ] Validación fallida (registro sin email): formato Problem Details (RFC 9457)
+        esperado: application/problem+json con type/title/status/detail | obtenido: application/problem+json
+
+== SEC-07 · Chat P2P (mensajería): solo leen y escriben los participantes
+  (el admin del .env toma el ticket 14: 200, estado EN_CHAT)
+  (A escribe en su chat: 201)
+  [OK ] B lee el historial del chat de A
+        esperado: 403 | obtenido: 403
+  [OK ] B consume los mensajes nuevos (cola chat.p2p) del chat de A
+        esperado: 403 | obtenido: 403
+  [OK ] B escribe en el chat de A
+        esperado: 403 | obtenido: 403
+  [OK ] Un admin que NO tomó el ticket lee el chat
+        esperado: 403 | obtenido: 403
+  [OK ] Control: A lee su propio chat
+        esperado: 200 | obtenido: 200
+  [OK ] Control: el admin asignado lee el chat
+        esperado: 200 | obtenido: 200
+
+== SEC-08 · Mensajes JMS ajenos o malformados se descartan sin afectar al consumidor
+  (tickets.nuevos antes: {"size":0,"consumidores":1,"encolados":17,"desencolados":17}, ActiveMQ.DLQ: 3)
+  (publicado en tickets.nuevos: clase fuera de los paquetes confiables (_tipo=java.util.ArrayList) → HTTP 200)
+  (publicado en tickets.nuevos: JSON mal formado con el _tipo correcto → HTTP 200)
+  (publicado en tickets.nuevos: mensaje sin la propiedad _tipo → HTTP 200)
+  [OK ] Los 3 mensajes inválidos terminan en la cola de errores (ActiveMQ.DLQ)
+        esperado: DLQ +3 | obtenido: DLQ 3 → 6
+  [OK ] El consumidor de tickets.nuevos sigue conectado
+        esperado: ≥ 1 consumidor | obtenido: 1
+  [OK ] Control: un ticket legítimo posterior se procesa igual
+        esperado: fecha_notificacion_admin cargada | obtenido: cargada
+  (líneas del backend con MessageConversionException: 8; distintas:)
+        The class 'java.util.ArrayList' is not in the trusted packages: [com.mediconecta.modulos.tickets.messaging, com.mediconecta.modulos.chatP2P.messaging, com.mediconecta.modulos.viaje.messaging]
+        Could not find type id property [_tipo] on message [ID:29cb7aa6f8fb-36563-1796599124759-4:6:1:1:1] from destination [queue://tickets.nuevos]
+  [NO ] La consola/API del broker no acepta las credenciales por defecto (admin/admin)
+        esperado: rechaza admin/admin | obtenido: acepta admin/admin (expuesto solo en 127.0.0.1)
+
+== SEC-09 · Contraseñas con hash BCrypt y nunca en las respuestas
+  (hash de los usuarios de prueba, prefijo|largo|cantidad: {bcrypt}|68|12)
+  [OK ] Las contraseñas de los usuarios de prueba están en BCrypt
+        esperado: {bcrypt} + $2a$ de 60 caracteres, 0 fuera de formato | obtenido: {bcrypt}|68|12 · fuera de formato: 0
+  [OK ] Ningún usuario de la base tiene la contraseña sin hashear
+        esperado: 0 | obtenido: 0
+  [OK ] La contraseña de A no está en texto plano en la base
+        esperado: 0 | obtenido: 0
+  [OK ] GET /api/auth/me no devuelve la contraseña
+        esperado: sin campo password/hash | obtenido: sin campo
+  [OK ] GET /api/usuarios (admin) no devuelve contraseñas
+        esperado: sin campo password/hash | obtenido: sin campo
+  [OK ] La respuesta del registro no devuelve la contraseña
+        esperado: sin campo password/hash | obtenido: sin campo
+
+== SEC-11 · Funciones del panel solo para su rol (BFLA con OPERADOR, FINANZAS y AUDITOR)
+  (personal de prueba: OPERADOR id=65, FINANZAS id=66, AUDITOR id=67)
+  [OK ] Cliente: reportes del panel (GET /api/reportes/resumen)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: exportar CSV de reportes (GET /api/reportes/comercial/csv)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: pagos de todos (GET /api/admin/pagos)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: cupones (GET /api/admin/cupones)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: log de auditoría (GET /api/admin/auditoria)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: buscador de fichas (GET /api/admin/buscar)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: ficha 360 de otro usuario (GET /api/admin/fichas/usuarios/62)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: cola de mensajes muertos (GET /api/admin/mensajes-muertos)
+        esperado: 403 | obtenido: 403
+  [OK ] Cliente: inventario de flota (GET /api/admin/flota/inventario)
+        esperado: 403 | obtenido: 403
+  [OK ] Control: el AUDITOR ve los reportes (solo lectura) (GET /api/reportes/resumen)
+        esperado: 200 | obtenido: 200
+  [OK ] AUDITOR: pagos (es de FINANZAS) (GET /api/admin/pagos)
+        esperado: 403 | obtenido: 403
+  [OK ] AUDITOR: crear un cupón (POST /api/admin/cupones)
+        esperado: 403 | obtenido: 403
+  [OK ] AUDITOR: inventario de flota (es de OPERADOR) (GET /api/admin/flota/inventario)
+        esperado: 403 | obtenido: 403
+  [OK ] AUDITOR: crear una estación (POST /api/estaciones)
+        esperado: 403 | obtenido: 403
+  [OK ] Control: el OPERADOR ve el inventario de flota (GET /api/admin/flota/inventario)
+        esperado: 200 | obtenido: 200
+  [OK ] OPERADOR: pagos (es de FINANZAS) (GET /api/admin/pagos)
+        esperado: 403 | obtenido: 403
+  [OK ] OPERADOR: cupones (es de FINANZAS) (GET /api/admin/cupones)
+        esperado: 403 | obtenido: 403
+  [OK ] OPERADOR: listado de cuentas (es de ADMIN) (GET /api/usuarios)
+        esperado: 403 | obtenido: 403
+  [OK ] Control: FINANZAS ve los pagos (GET /api/admin/pagos)
+        esperado: 200 | obtenido: 200
+  [OK ] FINANZAS: inventario de flota (es de OPERADOR) (GET /api/admin/flota/inventario)
+        esperado: 403 | obtenido: 403
+  [OK ] FINANZAS: mensajes muertos (es de ADMIN) (GET /api/admin/mensajes-muertos)
+        esperado: 403 | obtenido: 403
+  [OK ] FINANZAS: crearse un ADMIN (escalada) (POST /api/usuarios)
+        esperado: 403 | obtenido: 403
+
+== SEC-12 · Mass assignment al contratar y pagar: campos de más se ignoran
+  (plan usado: "Plan SEC-12 mxchmubk", precio 5000)
+  [OK ] Contratar mandando precio, monto, estado y usuarioId de más
+        esperado: 201, monto 5000, PENDIENTE, del usuario A | obtenido: 201, monto 5000, PENDIENTE, usuario A
+  [OK ] Confirmar el pago mandando monto, estado y usuarioId de más
+        esperado: 200, monto 5000, PAGADO | obtenido: 200, monto 5000, PAGADO
+  [OK ] Registro mandando rol SUPERADMIN, activo=false e id=1
+        esperado: CLIENTE, activo, id nuevo | obtenido: CLIENTE, activo, id 68
+
+== SEC-02 · Fuerza bruta: el login se bloquea tras N intentos fallidos por IP
+  [OK ] 5 logins fallidos desde 203.0.113.25 (LOGIN_MAX_INTENTOS=5)
+        esperado: 5 × 401 | obtenido: 5 × 401
+  [OK ] Intento 6 desde la misma IP
+        esperado: 429 con Retry-After | obtenido: 429, Retry-After: 899
+  [OK ] Otra IP no queda bloqueada por el bloqueo ajeno
+        esperado: 401 | obtenido: 401
+  [OK ] Por nginx, mandar X-Forwarded-For con otra IP no cambia la IP que ve el backend
+        esperado: 401 (nginx pisa el header) | obtenido: 401 | el puerto 8080 directo sí confía en el header, pero solo escucha en 127.0.0.1
+
+== SEC-10 · Datos personales y contraseñas no quedan en los logs
+  (394 líneas de log del backend desde el inicio de los tests)
+  [OK ] Ninguna contraseña (válida, débil o errónea) aparece en los logs
+        esperado: 0 líneas | obtenido: 0 líneas
+  [OK ] Ningún email de usuario aparece en los logs
+        esperado: 0 líneas | obtenido: 0 líneas
+  [OK ] Ningún token JWT aparece en los logs
+        esperado: 0 líneas | obtenido: 0 líneas
+
+== Resumen por criterio
+  SEC-01 CUMPLE         10/10 checks · Autenticación: sin token válido no se accede a la API
+  SEC-02 CUMPLE         4/4 checks · Fuerza bruta: el login se bloquea tras N intentos fallidos por IP
+  SEC-03 CUMPLE         9/9 checks · Funciones de admin (incluido crear admins) solo para ADMIN
+  SEC-04 CUMPLE         6/6 checks · Un usuario no accede a datos ni pagos de otro (BOLA)
+  SEC-05 CUMPLE         3/3 checks · Headers de seguridad en las respuestas HTTP
+  SEC-06 CUMPLE         8/8 checks · Errores sin detalles internos y en formato RFC 9457
+  SEC-07 CUMPLE         6/6 checks · Chat P2P (mensajería): solo leen y escriben los participantes
+  SEC-08 CUMPLE PARCIAL 3/4 checks · Mensajes JMS ajenos o malformados se descartan sin afectar al consumidor
+  SEC-09 CUMPLE         6/6 checks · Contraseñas con hash BCrypt y nunca en las respuestas
+  SEC-10 CUMPLE         3/3 checks · Datos personales y contraseñas no quedan en los logs
+  SEC-11 CUMPLE         22/22 checks · Funciones del panel solo para su rol (BFLA con OPERADOR, FINANZAS y AUDITOR)
+  SEC-12 CUMPLE         3/3 checks · Mass assignment al contratar y pagar: campos de más se ignoran
+Fin: 2026-12-06T23:47:03.931Z
