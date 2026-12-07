@@ -11,8 +11,8 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
-| Encontrados | 1 | 3 | 12 | 12 | 28 |
-| Cerrados | 1 | 3 | 11 | 9 | 24 |
+| Encontrados | 1 | 3 | 12 | 13 | 29 |
+| Cerrados | 1 | 3 | 11 | 10 | 25 |
 | **Abiertos** | **0** | **0** | **1** | **3** | **4** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
@@ -52,6 +52,7 @@ workaround (ver abajo).
 | D-26 | | Menor | Baja | Contrato OpenAPI (A) | `/api/docs` documenta 200 en las altas que responden 201, y no marca como opcionales los campos que vuelven en `null` | Postman + Newman, validación de contrato | **Abierto** (Parte A) | — |
 | D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | **Abierto** (Parte A) | — |
 | D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | **Abierto** (Parte A) | — |
+| D-29 | | Menor | Baja | Front (B) | En `/admin/reportes/operacion` la página entera se desplaza a lo ancho (a 360 px mide 563 px) | Chequeo responsive (punto 38) | Cerrado | 7d0ac08 |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`)
@@ -192,6 +193,14 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Causa raíz:** `PagoService.buscarConPermiso` busca el pago (404 si no está) y recién después controla de quién es (403).
 - **Impacto:** bajo: se sabe que un id existe, no de quién es ni su monto (SEC-04 confirma que no se ven datos ajenos). Los ids son correlativos.
 - **Arreglo propuesto (Parte A):** para un cliente, responder lo mismo cuando el pago no existe y cuando es de otro (403 en los dos, como usuarios); el admin sigue recibiendo 404 si no existe.
+
+### D-29 · La página de reportes se desborda a lo ancho · Menor
+
+- **Pasos:** abrir `/admin/reportes/operacion` con la ventana a 360 px (o a 1280 px). `cd e2e && npx playwright test -c responsive.config.ts`.
+- **Esperado:** la página no se desplaza a lo ancho; el mapa de calor tiene su propio scroll.
+- **Obtenido:** la página medía 563 px a 360 px de ventana, y 8 px de más a 1280 px.
+- **Causa raíz:** cada celda del mapa de calor trae un texto para lectores de pantalla (`.sr-only`, `position: absolute`). El contenedor con scroll no estaba posicionado, así que esos textos se ubicaban respecto de un ancestro de afuera y escapaban de su recorte.
+- **Arreglo:** `position: relative` en `.mapa-calor-scroll`. Test: `e2e/responsive/pantallas.spec.ts` (2 de 9 fallaban antes del arreglo; 9 de 9 después).
 
 ## Descartados (no son defectos)
 
