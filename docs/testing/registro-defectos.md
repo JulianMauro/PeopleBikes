@@ -11,12 +11,14 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
-| Encontrados | 1 | 3 | 11 | 10 | 25 |
+| Encontrados | 1 | 3 | 12 | 12 | 28 |
 | Cerrados | 1 | 3 | 11 | 9 | 24 |
-| **Abiertos** | **0** | **0** | **0** | **1** | **1** |
+| **Abiertos** | **0** | **0** | **1** | **3** | **4** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
-El único abierto es D-20, Menor, con workaround y aceptado (ver abajo).
+Quedan abiertos D-20 (Menor, aceptado), y D-26, D-27 y D-28, de la Parte A: se registraron y se
+avisaron al responsable sin tocar su código (regla 4 de la Parte B). D-27 es el único Mayor y tiene
+workaround (ver abajo).
 
 ## Tabla
 
@@ -47,6 +49,9 @@ El único abierto es D-20, Menor, con workaround y aceptado (ver abajo).
 | D-23 | | Mayor | Media | Flota (B) | Una bici con orden de taller abierta se puede pasar a DESACTIVADA a mano y la orden queda abierta para siempre | Tests del módulo | Cerrado | 6f14b12 |
 | D-24 | | Mayor | Media | Flota y logística (B) | Un almacén recibe bicis por encima de su capacidad (alta y traslado) | Tests del módulo almacén | Cerrado | 6f14b12 |
 | D-25 | | Mayor | Media | Errores (A) | Un pedido mal armado (multipart roto, `?=` en la URL) da 500 en vez de 400 | ZAP, escaneo activo de la API | Cerrado | ea85998 |
+| D-26 | | Menor | Baja | Contrato OpenAPI (A) | `/api/docs` documenta 200 en las altas que responden 201, y no marca como opcionales los campos que vuelven en `null` | Postman + Newman, validación de contrato | **Abierto** (avisado) | — |
+| D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | **Abierto** (avisado) | — |
+| D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | **Abierto** (avisado) | — |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`)
@@ -148,7 +153,7 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Esperado (HU-12.2):** 409 y no se mueve ninguna.
 - **Obtenido:** entraban todas.
 - **Causa raíz:** la capacidad del almacén solo se controlaba al editarlo (no se puede bajar por debajo de las bicis que tiene), no al entrar bicis.
-- **Arreglo:** el alta y el traslado controlan el lugar antes de mover la primera bici. Las bicis que llegan rotas de un viaje o van al taller no se rechazan: un taller no deja una bici averiada en la calle. Tests: `MovimientoBicisServiceTest.unLoteQueNoEntraEnElAlmacenDestinoNoMueveNinguna`, `BicicletaServiceTest.enUnAlmacenLlenoNoEntraUnaBiciNueva` y sus casos de borde.
+- **Arreglo:** el alta y el traslado controlan el lugar antes de mover la primera bici. Quedan sin ese control, a propósito, los tres caminos por los que una bici tiene que quedar en algún almacén sí o sí: abrir una orden de taller (`MantenimientoService.abrir`), cerrar desde soporte un viaje en un almacén (`ViajeService.cerrarEnAlmacen`) y devolver al almacén una bici perdida desde Operación (`OperacionFlotaService.biciAAlmacen`). Un taller no deja una bici averiada en la calle. Tests: `MovimientoBicisServiceTest.unLoteQueNoEntraEnElAlmacenDestinoNoMueveNinguna`, `BicicletaServiceTest.enUnAlmacenLlenoNoEntraUnaBiciNueva` y sus casos de borde.
 
 ### D-25 · Pedido mal armado da 500 · Mayor
 
@@ -158,6 +163,35 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Causa raíz:** `MultipartException` (Spring) e `InvalidParameterException` (Tomcat) no tenían manejador y caían en el genérico de 500.
 - **Arreglo:** manejador para las dos que responde 400; el archivo demasiado grande sigue en 413. Test: `PedidoMalArmadoTest`.
 - **Por qué Mayor:** un cliente puede llenar el log de errores a voluntad y disparar alertas falsas de "error interno".
+
+### D-26 · El contrato publicado no coincide con las respuestas · Menor · Abierto
+
+- **Pasos:** `bash postman/correr.sh`. La colección valida cada respuesta exitosa contra el esquema de `/api/docs`.
+- **Esperado:** el contrato documenta los códigos y los tipos que la API devuelve de verdad.
+- **Obtenido:** en una corrida, 11 respuestas 201 de altas (`POST /api/estaciones`, `/api/bicicletas`, `/api/auth/register`, `/api/viajes/iniciar`, entre otras) que el contrato documenta como 200, y 16 respuestas con campos en `null` (`dni`, `telefono`, `fechaFin`, `anclajeDestinoId`, `viajeId`…) que el esquema da como `string` o `integer` sin permitir `null`. Salida en `postman/resultados/salida.txt` (líneas `contrato:`).
+- **Causa raíz:** springdoc documenta 200 por defecto si el método no lo declara, y en OpenAPI 3.1 un campo que puede venir `null` tiene que decirlo en su tipo.
+- **Impacto:** un cliente generado a partir del contrato (OpenAPI Generator, por ejemplo) rechazaría respuestas correctas. La app y el front no se ven afectados.
+- **Workaround:** la colección acepta `null` en los campos opcionales y deja cada desvío en el log; todo valor presente se sigue validando contra su tipo.
+- **Arreglo propuesto (Parte A):** `@ApiResponse(responseCode = "201")` en las altas y un `OpenApiCustomizer` que marque como nullable los campos no requeridos.
+
+### D-27 · Dos admins toman el mismo ticket · Mayor · Abierto
+
+- **Pasos:** un cliente abre un ticket; dos admins mandan `PATCH /api/tickets/{id}/tomar` al mismo tiempo. Script: `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh`.
+- **Esperado (HU-13.3):** uno lo toma y el otro recibe 409 "el ticket ya fue tomado".
+- **Obtenido:** en 19 de 20 intentos los dos recibieron 200, y cada respuesta decía que el ticket era suyo. El ticket queda asignado a uno solo (el último que escribe); el otro cree que lo tiene y después no puede usar el chat (403). Salida en `D-27-salida.txt`.
+- **Causa raíz:** `TicketService.tomar` lee el ticket, controla que esté ABIERTO y lo asigna, sin bloqueo ni versión (`Ticket` no tiene `@Version`). Las dos lecturas ven ABIERTO.
+- **Por qué no lo vieron los tests:** `TicketServiceTest` prueba la toma de a una; el caso "otro admin ya lo tomó" es secuencial.
+- **Workaround:** el admin que no quedó asignado no ve el ticket en "Asignados" y el chat le da 403; vuelve a la lista de abiertos.
+- **Arreglo propuesto (Parte A):** leer el ticket con bloqueo (`@Lock(PESSIMISTIC_WRITE)`, como `PagoRepository.findByIdParaActualizar`) o agregar `@Version` y responder 409 ante el conflicto. Test: dos hilos que toman el mismo ticket con una base real; uno tiene que recibir 409.
+
+### D-28 · Se puede saber qué ids de pago existen · Menor · Abierto
+
+- **Pasos:** el cliente B pide `GET /api/pagos/{id}` de un pago del cliente A, y de un id que no existe. Script: `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh`.
+- **Esperado:** la misma respuesta en los dos casos (404), como ya hace `UsuarioService` con los usuarios.
+- **Obtenido:** 403 para el pago ajeno y 404 para el inexistente, en `GET /api/pagos/{id}` y en `POST /api/pagos/{id}/confirmar`. Salida en `D-28-salida.txt`.
+- **Causa raíz:** `PagoService.buscarConPermiso` busca el pago (404 si no está) y recién después controla de quién es (403).
+- **Impacto:** bajo: se sabe que un id existe, no de quién es ni su monto (SEC-04 confirma que no se ven datos ajenos). Los ids son correlativos.
+- **Arreglo propuesto (Parte A):** responder 404 también cuando el pago es de otro cliente.
 
 ## Descartados (no son defectos)
 

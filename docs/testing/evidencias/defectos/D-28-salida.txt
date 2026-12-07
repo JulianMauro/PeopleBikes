@@ -1,0 +1,7 @@
+2026-12-07T00:23:39Z  contra http://localhost (docker compose up --build)
+plan 4
+pago del cliente A: 92
+GET /api/pagos/92                        cliente B -> 403
+GET /api/pagos/999999999                 cliente B -> 404
+POST /api/pagos/92/confirmar             cliente B -> 403
+POST /api/pagos/999999999/confirmar      cliente B -> 404

@@ -1,0 +1,547 @@
+newman
+
+PeopleBikes API
+
+❏ 0. Contrato
+↳ GET /api/docs (contrato OpenAPI)
+  GET http://frontend/api/docs [200 OK, 89.42kB, 86ms]
+  ✓  responde 200
+  ✓  es OpenAPI 3
+  ✓  publica mas de 100 operaciones
+
+❏ 1. Admin prepara la red
+↳ Admin: login
+  POST http://frontend/api/auth/login [200 OK, 2.05kB, 121ms]
+  ✓  contrato: POST /api/auth/login está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en POST /api/auth/login
+  │ : data.usuario.dni should be string, data.usuario.tele
+  │ fono should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/auth/login
+  ✓  responde 200
+  ✓  trae access y refresh token
+  ✓  el usuario es ADMIN
+
+↳ Admin: crear almacén
+  POST http://frontend/api/almacenes [201 Created, 1.34kB, 27ms]
+  ✓  contrato: POST /api/almacenes está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/almacenes (
+  │ documenta 200)'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/almacenes
+  ✓  responde 201
+
+↳ Admin: crear estación
+  POST http://frontend/api/estaciones [201 Created, 1.46kB, 18ms]
+  ✓  contrato: POST /api/estaciones está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/estaciones 
+  │ (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/estaciones
+  │ : data.habilitacionExpediente should be string, data.h
+  │ abilitacionVence should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/estaciones
+  ✓  responde 201
+  ✓  queda activa con su capacidad
+
+↳ Admin: anclaje 1
+  POST http://frontend/api/estaciones/60/anclajes [201 Created, 1.3kB, 14ms]
+  ✓  contrato: POST /api/estaciones/60/anclajes está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/estaciones/
+  │ {id}/anclajes (documenta 200)'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes
+  ✓  responde 201
+
+↳ Admin: anclaje 2
+  POST http://frontend/api/estaciones/60/anclajes [201 Created, 1.3kB, 12ms]
+  ✓  contrato: POST /api/estaciones/60/anclajes está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/estaciones/
+  │ {id}/anclajes (documenta 200)'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes
+  ✓  responde 201
+
+↳ Admin: anclaje 3 supera la capacidad (HU-09.2)
+  POST http://frontend/api/estaciones/60/anclajes [409 Conflict, 1.49kB, 14ms]
+  ✓  error 409 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 409
+  ✓  el motivo habla de la capacidad
+
+↳ Admin: alta de bici (HU-11.1)
+  POST http://frontend/api/bicicletas [201 Created, 1.33kB, 14ms]
+  ✓  contrato: POST /api/bicicletas está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/bicicletas 
+  │ (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/bicicletas
+  │ : data.anclajeId should be integer'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/bicicletas
+  ✓  responde 201
+  ✓  queda DESACTIVADA en el almacén y sin anclaje
+
+↳ Admin: bici con código repetido (HU-11.2)
+  POST http://frontend/api/bicicletas [409 Conflict, 1.44kB, 9ms]
+  ✓  error 409 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 409
+
+↳ Admin: traslado del almacén a la estación (HU-12.1)
+  POST http://frontend/api/movimientos-bicis [201 Created, 1.42kB, 14ms]
+  ✓  contrato: POST /api/movimientos-bicis está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/movimientos
+  │ -bicis (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/movimiento
+  │ s-bicis: data.origenEstacionId should be integer, data
+  │ .destinoAlmacenId should be integer'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/movimientos-bicis
+  ✓  responde 201
+  ✓  el traslado lleva la bici
+
+↳ Admin: la bici quedó DISPONIBLE en un anclaje
+  GET http://frontend/api/bicicletas/72 [200 OK, 1.35kB, 8ms]
+  ✓  contrato: GET /api/bicicletas/72 está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en GET /api/bicicletas/
+  │ {id}: data.almacenId should be integer'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de GET /api/bicicletas/{id}
+  ✓  responde 200
+  ✓  DISPONIBLE y anclada
+
+↳ Admin: crear plan sin espera
+  POST http://frontend/api/membresias [201 Created, 1.52kB, 16ms]
+  ✓  contrato: POST /api/membresias está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/membresias 
+  │ (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/membresias
+  │ : data.descripcion should be string, data.promoHasta s
+  │ hould be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/membresias
+  ✓  responde 201
+
+❏ 2. Cuenta del cliente
+↳ Registro (HU-01.1)
+  POST http://frontend/api/auth/register [201 Created, 2.05kB, 210ms]
+  ✓  contrato: POST /api/auth/register está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/auth/regist
+  │ er (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/auth/regis
+  │ ter: data.usuario.dni should be string, data.usuario.t
+  │ elefono should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/auth/register
+  ✓  responde 201
+  ✓  queda CLIENTE y con sesión
+  ✓  la respuesta no trae la contraseña
+
+↳ Registro con email repetido (HU-01.2)
+  POST http://frontend/api/auth/register [409 Conflict, 1.43kB, 37ms]
+  ✓  error 409 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 409
+
+↳ Registro con datos inválidos (HU-01.3)
+  POST http://frontend/api/auth/register [400 Bad Request, 1.46kB, 16ms]
+  ✓  error 400 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 400
+
+↳ Registro mandando rol ADMIN (HU-01.4)
+  POST http://frontend/api/auth/register [201 Created, 2.07kB, 230ms]
+  ✓  contrato: POST /api/auth/register está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/auth/regist
+  │ er (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/auth/regis
+  │ ter: data.usuario.dni should be string, data.usuario.t
+  │ elefono should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/auth/register
+  ✓  responde 201
+  ✓  el rol se ignora: queda CLIENTE
+
+↳ Login con contraseña incorrecta (HU-02.2)
+  POST http://frontend/api/auth/login [401 Unauthorized, 1.41kB, 102ms]
+  ✓  error 401 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 401
+
+↳ Login (HU-02.1)
+  POST http://frontend/api/auth/login [200 OK, 2.07kB, 91ms]
+  ✓  contrato: POST /api/auth/login está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en POST /api/auth/login
+  │ : data.usuario.dni should be string, data.usuario.tele
+  │ fono should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/auth/login
+  ✓  responde 200
+
+↳ Mis datos
+  GET http://frontend/api/auth/me [200 OK, 1.47kB, 9ms]
+  ✓  contrato: GET /api/auth/me está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en GET /api/auth/me: da
+  │ ta.dni should be string, data.telefono should be strin
+  │ g'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de GET /api/auth/me
+  ✓  responde 200
+  ✓  es el usuario logueado
+
+↳ Mis datos sin token (HU-02.4)
+  GET http://frontend/api/auth/me [401 Unauthorized, 1.42kB, 5ms]
+  ✓  error 401 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 401
+
+↳ Un cliente no lista usuarios (HU-03.3)
+  GET http://frontend/api/usuarios [403 Forbidden, 1.46kB, 14ms]
+  ✓  error 403 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 403
+
+❏ 3. Plan y viaje
+↳ Sacar bici sin plan vigente (HU-06.2)
+  POST http://frontend/api/viajes/iniciar [403 Forbidden, 1.53kB, 29ms]
+  ✓  error 403 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 403
+  ✓  el motivo habla del plan
+
+↳ Contratar el plan (HU-04.1)
+  POST http://frontend/api/suscripciones [201 Created, 1.45kB, 13ms]
+  ✓  contrato: POST /api/suscripciones está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/suscripcion
+  │ es (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/suscripcio
+  │ nes: data.viajeId should be integer, data.fechaResoluc
+  │ ion should be string, data.referenciaPasarela should b
+  │ e string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/suscripciones
+  ✓  responde 201
+  ✓  deja un pago PENDIENTE
+
+↳ Confirmar el pago (HU-05.1)
+  POST http://frontend/api/pagos/90/confirmar [200 OK, 1.51kB, 12ms]
+  ✓  contrato: POST /api/pagos/90/confirmar está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en POST /api/pagos/{id}
+  │ /confirmar: data.viajeId should be integer'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar
+  ✓  responde 200
+  ✓  queda PAGADO
+
+↳ Confirmar el mismo pago otra vez (HU-05.2)
+  POST http://frontend/api/pagos/90/confirmar [200 OK, 1.51kB, 34ms]
+  ✓  contrato: POST /api/pagos/90/confirmar está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en POST /api/pagos/{id}
+  │ /confirmar: data.viajeId should be integer'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar
+  ✓  responde 200
+  ✓  sigue PAGADO
+
+↳ El plan se activó una sola vez (HU-05.2)
+  GET http://frontend/api/suscripciones [200 OK, 1.41kB, 15ms]
+  ✓  contrato: GET /api/suscripciones está publicado en /api/docs
+  ✓  contrato: el cuerpo cumple el esquema de GET /api/suscripciones
+  ✓  responde 200
+  ✓  hay exactamente un plan activo
+  ✓  es el plan contratado
+
+↳ Ver estaciones
+  GET http://frontend/api/estaciones [200 OK, 14.1kB, 15ms]
+  ✓  contrato: GET /api/estaciones está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en GET /api/estaciones:
+  │  data[0].latitud should be number, data[0].longitud sh
+  │ ould be number, data[0].habilitacionExpediente should 
+  │ be string, data[0].habilitacionVence should be string,
+  │  data[1].latitud should be number, data[1].longitud sh
+  │ ould be number, data[1].habilitacionExpediente should 
+  │ be string, data[1].habilitacionVence should be string,
+  │  data[2].habilitacionExpediente should be string, data
+  │ [2].habilitacionVence should be string, data[3].habili
+  │ tacionExpediente should be string, data[3].habilitacio
+  │ nVence should be string, data[4].habilitacionExpedient
+  │ e should be string, data[4].habilitacionVence should b
+  │ e string, data[5].habilitacionExpediente should be str
+  │ ing, data[5].habilitacionVence should be string, data[
+  │ 6].habilitacionExpediente should be string, data[6].ha
+  │ bilitacionVence should be string, data[7].latitud shou
+  │ ld be number, data[7].longitud should be number, data[
+  │ 7].habilitacionExpediente should be string, data[7].ha
+  │ bilitacionVence should be string, data[8].latitud shou
+  │ ld be number, data[8].longitud should be number, data[
+  │ 8].habilitacionExpediente should be string, data[8].ha
+  │ bilitacionVence should be string, data[9].latitud shou
+  │ ld be number, data[9].longitud should be number, data[
+  │ 9].habilitacionExpediente should be string, data[9].ha
+  │ bilitacionVence should be string, data[10].latitud sho
+  │ uld be number, data[10].longitud should be number, dat
+  │ a[10].habilitacionExpediente should be string, data[10
+  │ ].habilitacionVence should be string, data[11].latitud
+  │  should be number, data[11].longitud should be number,
+  │  data[11].habilitacionExpediente should be string, dat
+  │ a[11].habilitacionVence should be string, data[12].lat
+  │ itud should be number, data[12].longitud should be num
+  │ ber, data[12].habilitacionExpediente should be string,
+  │  data[12].habilitacionVence should be string, data[13]
+  │ .latitud should be number, data[13].longitud should be
+  │  number, data[13].habilitacionExpediente should be str
+  │ ing, data[13].habilitacionVence should be string, data
+  │ [14].latitud should be number, data[14].longitud shoul
+  │ d be number, data[14].habilitacionExpediente should be
+  │  string, data[14].habilitacionVence should be string, 
+  │ data[15].latitud should be number, data[15].longitud s
+  │ hould be number, data[15].habilitacionExpediente shoul
+  │ d be string, data[15].habilitacionVence should be stri
+  │ ng, data[16].latitud should be number, data[16].longit
+  │ ud should be number, data[16].habilitacionExpediente s
+  │ hould be string, data[16].habilitacionVence should be 
+  │ string, data[17].latitud should be number, data[17].lo
+  │ ngitud should be number, data[17].habilitacionExpedien
+  │ te should be string, data[17].habilitacionVence should
+  │  be string, data[18].latitud should be number, data[18
+  │ ].longitud should be number, data[18].habilitacionExpe
+  │ diente should be string, data[18].habilitacionVence sh
+  │ ould be string, data[19].latitud should be number, dat
+  │ a[19].longitud should be number, data[19].habilitacion
+  │ Expediente should be string, data[19].habilitacionVenc
+  │ e should be string, data[20].latitud should be number,
+  │  data[20].longitud should be number, data[20].habilita
+  │ cionExpediente should be string, data[20].habilitacion
+  │ Vence should be string, data[21].latitud should be num
+  │ ber, data[21].longitud should be number, data[21].habi
+  │ litacionExpediente should be string, data[21].habilita
+  │ cionVence should be string, data[22].latitud should be
+  │  number, data[22].longitud should be number, data[22].
+  │ habilitacionExpediente should be string, data[22].habi
+  │ litacionVence should be string, data[23].latitud shoul
+  │ d be number, data[23].longitud should be number, data[
+  │ 23].habilitacionExpediente should be string, data[23].
+  │ habilitacionVence should be string, data[24].latitud s
+  │ hould be number, data[24].longitud should be number, d
+  │ ata[24].habilitacionExpediente should be string, data[
+  │ 24].habilitacionVence should be string, data[25].latit
+  │ ud should be number, data[25].longitud should be numbe
+  │ r, data[25].habilitacionExpediente should be string, d
+  │ ata[25].habilitacionVence should be string, data[26].l
+  │ atitud should be number, data[26].longitud should be n
+  │ umber, data[26].habilitacionExpediente should be strin
+  │ g, data[26].habilitacionVence should be string, data[2
+  │ 7].latitud should be number, data[27].longitud should 
+  │ be number, data[27].habilitacionExpediente should be s
+  │ tring, data[27].habilitacionVence should be string, da
+  │ ta[28].latitud should be number, data[28].longitud sho
+  │ uld be number, data[28].habilitacionExpediente should 
+  │ be string, data[28].habilitacionVence should be string
+  │ , data[29].latitud should be number, data[29].longitud
+  │  should be number, data[29].habilitacionExpediente sho
+  │ uld be string, data[29].habilitacionVence should be st
+  │ ring, data[30].latitud should be number, data[30].long
+  │ itud should be number, data[30].habilitacionExpediente
+  │  should be string, data[30].habilitacionVence should b
+  │ e string, data[31].latitud should be number, data[31].
+  │ longitud should be number, data[31].habilitacionExpedi
+  │ ente should be string, data[31].habilitacionVence shou
+  │ ld be string, data[32].latitud should be number, data[
+  │ 32].longitud should be number, data[32].habilitacionEx
+  │ pediente should be string, data[32].habilitacionVence 
+  │ should be string, data[33].latitud should be number, d
+  │ ata[33].longitud should be number, data[33].habilitaci
+  │ onExpediente should be string, data[33].habilitacionVe
+  │ nce should be string, data[34].latitud should be numbe
+  │ r, data[34].longitud should be number, data[34].habili
+  │ tacionExpediente should be string, data[34].habilitaci
+  │ onVence should be string, data[35].latitud should be n
+  │ umber, data[35].longitud should be number, data[35].ha
+  │ bilitacionExpediente should be string, data[35].habili
+  │ tacionVence should be string, data[36].latitud should 
+  │ be number, data[36].longitud should be number, data[36
+  │ ].habilitacionExpediente should be string, data[36].ha
+  │ bilitacionVence should be string, data[37].latitud sho
+  │ uld be number, data[37].longitud should be number, dat
+  │ a[37].habilitacionExpediente should be string, data[37
+  │ ].habilitacionVence should be string, data[38].latitud
+  │  should be number, data[38].longitud should be number,
+  │  data[38].habilitacionExpediente should be string, dat
+  │ a[38].habilitacionVence should be string, data[39].lat
+  │ itud should be number, data[39].longitud should be num
+  │ ber, data[39].habilitacionExpediente should be string,
+  │  data[39].habilitacionVence should be string, data[40]
+  │ .latitud should be number, data[40].longitud should be
+  │  number, data[40].habilitacionExpediente should be str
+  │ ing, data[40].habilitacionVence should be string, data
+  │ [41].latitud should be number, data[41].longitud shoul
+  │ d be number, data[41].habilitacionExpediente should be
+  │  string, data[41].habilitacionVence should be string, 
+  │ data[42].latitud should be number, data[42].longitud s
+  │ hould be number, data[42].habilitacionExpediente shoul
+  │ d be string, data[42].habilitacionVence should be stri
+  │ ng, data[43].habilitacionExpediente should be string, 
+  │ data[43].habilitacionVence should be string, data[44].
+  │ habilitacionExpediente should be string, data[44].habi
+  │ litacionVence should be string, data[45].habilitacionE
+  │ xpediente should be string, data[45].habilitacionVence
+  │  should be string, data[46].habilitacionExpediente sho
+  │ uld be string, data[46].habilitacionVence should be st
+  │ ring, data[47].habilitacionExpediente should be string
+  │ , data[47].habilitacionVence should be string, data[48
+  │ ].latitud should be number, data[48].longitud should b
+  │ e number, data[48].habilitacionExpediente should be st
+  │ ring, data[48].habilitacionVence should be string, dat
+  │ a[49].latitud should be number, data[49].longitud shou
+  │ ld be number, data[49].habilitacionExpediente should b
+  │ e string, data[49].habilitacionVence should be string,
+  │  data[50].latitud should be number, data[50].longitud 
+  │ should be number, data[50].habilitacionExpediente shou
+  │ ld be string, data[50].habilitacionVence should be str
+  │ ing, data[51].latitud should be number, data[51].longi
+  │ tud should be number, data[51].habilitacionExpediente 
+  │ should be string, data[51].habilitacionVence should be
+  │  string, data[52].latitud should be number, data[52].l
+  │ ongitud should be number, data[52].habilitacionExpedie
+  │ nte should be string, data[52].habilitacionVence shoul
+  │ d be string, data[53].latitud should be number, data[5
+  │ 3].longitud should be number, data[53].habilitacionExp
+  │ ediente should be string, data[53].habilitacionVence s
+  │ hould be string, data[54].latitud should be number, da
+  │ ta[54].longitud should be number, data[54].habilitacio
+  │ nExpediente should be string, data[54].habilitacionVen
+  │ ce should be string, data[55].latitud should be number
+  │ , data[55].longitud should be number, data[55].habilit
+  │ acionExpediente should be string, data[55].habilitacio
+  │ nVence should be string, data[56].latitud should be nu
+  │ mber, data[56].longitud should be number, data[56].hab
+  │ ilitacionExpediente should be string, data[56].habilit
+  │ acionVence should be string, data[57].habilitacionExpe
+  │ diente should be string, data[57].habilitacionVence sh
+  │ ould be string, data[58].habilitacionExpediente should
+  │  be string, data[58].habilitacionVence should be strin
+  │ g, data[59].habilitacionExpediente should be string, d
+  │ ata[59].habilitacionVence should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de GET /api/estaciones
+  ✓  responde 200
+  ✓  incluye la estación nueva
+
+↳ Sacar una bici que no existe (HU-06.4)
+  POST http://frontend/api/viajes/iniciar [404 Not Found, 1.41kB, 23ms]
+  ✓  error 404 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 404
+
+↳ Sacar la bici (HU-06.1)
+  POST http://frontend/api/viajes/iniciar [201 Created, 1.47kB, 24ms]
+  ✓  contrato: POST /api/viajes/iniciar está publicado en /api/docs
+  ┌
+  │ 'contrato: 201 no documentado en POST /api/viajes/inic
+  │ iar (documenta 200)'
+  │ 'contrato: null no documentado en POST /api/viajes/ini
+  │ ciar: data.anclajeDestinoId should be integer, data.fe
+  │ chaFin should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/viajes/iniciar
+  ✓  responde 201
+  ✓  el viaje queda abierto con la bici pedida
+
+↳ Sacar otra con un viaje en curso (HU-06.5)
+  POST http://frontend/api/viajes/iniciar [409 Conflict, 1.42kB, 23ms]
+  ✓  error 409 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 409
+
+↳ Viaje en curso
+  GET http://frontend/api/viajes/actual [200 OK, 1.49kB, 14ms]
+  ✓  contrato: GET /api/viajes/actual está publicado en /api/docs
+  ┌
+  │ 'contrato: null no documentado en GET /api/viajes/actu
+  │ al: data.anclajeDestinoId should be integer, data.fech
+  │ aFin should be string'
+  └
+  ✓  contrato: el cuerpo cumple el esquema de GET /api/viajes/actual
+  ✓  responde 200
+  ✓  es la bici que saqué
+
+↳ Devolver en un anclaje que no existe
+  POST http://frontend/api/viajes/finalizar [404 Not Found, 1.43kB, 15ms]
+  ✓  error 404 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 404
+
+↳ Devolver la bici (HU-07.1)
+  POST http://frontend/api/viajes/finalizar [200 OK, 1.51kB, 32ms]
+  ✓  contrato: POST /api/viajes/finalizar está publicado en /api/docs
+  ✓  contrato: el cuerpo cumple el esquema de POST /api/viajes/finalizar
+  ✓  responde 200
+  ✓  el viaje queda cerrado en el anclaje elegido
+
+↳ Devolver sin viaje en curso (HU-07.4)
+  POST http://frontend/api/viajes/finalizar [409 Conflict, 1.42kB, 21ms]
+  ✓  error 409 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 409
+
+❏ 4. Errores
+↳ JSON mal formado
+  POST http://frontend/api/auth/login [400 Bad Request, 1.45kB, 16ms]
+  ✓  error 400 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 400
+
+↳ Ruta inexistente
+  GET http://frontend/api/no-existe [404 Not Found, 1.41kB, 14ms]
+  ✓  error 404 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 404
+
+↳ Parámetro sin nombre en la URL (D-25)
+  GET http://frontend/api/tickets?= [400 Bad Request, 1.45kB, 9ms]
+  ✓  error 400 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 400
+
+↳ Id con formato inválido
+  GET http://frontend/api/bicicletas/abc [400 Bad Request, 1.45kB, 10ms]
+  ✓  error 400 en Problem Details (RFC 9457)
+  ✓  el error no muestra detalles internos
+  ✓  responde 400
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                38 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                76 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                38 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               135 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 4.1s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 110.03kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 36ms [min: 5ms, max: 230ms, s.d.: 50ms] │
+└────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,23 @@
+2026-12-07T00:23:55Z  contra http://localhost (docker compose up --build)
+alta admin2: 201
+registro cliente: 201
+ticket 69: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 70: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 71: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 72: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 73: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 74: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 75: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 76: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 77: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 78: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 79: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 80: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 81: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 82: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 83: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 84: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 85: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+ticket 87: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 1
+ticket 88: los dos recibieron 200 (respuesta 1 dice adminId=1, respuesta 2 dice adminId=153); queda asignado a: admin 2
+resultado: los dos con 200 = 19, uno 200 y otro 409 = 1, otros = 0
