@@ -24,8 +24,10 @@ o altas sin mitigar** → se cumple. **0 secretos sin justificar** → se cumple
 
 `node seguridad/tests-seguridad.mjs` crea sus propios usuarios y prueba cada criterio contra la app
 en Docker. Cada check imprime lo esperado y lo obtenido (ver `resultados.txt`). La evidencia guardada
-es la última corrida (06/12, 21:48 hora de Argentina), sobre la app levantada desde un clon limpio con
-el código final; dio lo mismo que las anteriores.
+es la última corrida (06/12, 22:06 hora de Argentina), sobre la app con los arreglos de D-27 y D-28;
+dio lo mismo que las anteriores, entre ellas la del clon limpio (21:48). D-28 (un pago inexistente le
+daba a un cliente 404 y uno ajeno 403, lo que permitía saber qué ids existen) se arregló en esta
+entrega: ahora los dos dan 403 (`docs/testing/evidencias/defectos/D-28-salida-despues-del-arreglo.txt`).
 
 | Criterio | OWASP API 2023 | Qué se prueba | Checks | Resultado |
 |---|---|---|---|---|

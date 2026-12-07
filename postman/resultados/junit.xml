@@ -1,214 +1,214 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="PeopleBikes API" tests="38" time="2.114">
-  <testsuite name="0. Contrato / GET /api/docs (contrato OpenAPI)" id="c43b2062-9673-4ee8-9353-18092f40648b" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="1.299">
-    <testcase name="responde 200" time="1.299" classname="PeopleBikesApi"/>
-    <testcase name="es OpenAPI 3" time="1.299" classname="PeopleBikesApi"/>
-    <testcase name="publica mas de 100 operaciones" time="1.299" classname="PeopleBikesApi"/>
+<testsuites name="PeopleBikes API" tests="38" time="2.880">
+  <testsuite name="0. Contrato / GET /api/docs (contrato OpenAPI)" id="6c5a119f-ed3d-4818-a18a-1fbc00c8fcda" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="1.902">
+    <testcase name="responde 200" time="1.902" classname="PeopleBikesApi"/>
+    <testcase name="es OpenAPI 3" time="1.902" classname="PeopleBikesApi"/>
+    <testcase name="publica mas de 100 operaciones" time="1.902" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: login" id="78432aa1-9f29-493b-95a7-fce7d4396bbf" timestamp="2026-12-07T00:38:52.918Z" tests="5" failures="0" errors="0" time="0.083">
-    <testcase name="contrato: POST /api/auth/login está publicado en /api/docs" time="0.083" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/login" time="0.083" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.083" classname="PeopleBikesApi"/>
-    <testcase name="trae access y refresh token" time="0.083" classname="PeopleBikesApi"/>
-    <testcase name="el usuario es ADMIN" time="0.083" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: login" id="6141c99d-7463-4d14-9101-818ba9e3b572" timestamp="2026-12-07T01:05:01.959Z" tests="5" failures="0" errors="0" time="0.087">
+    <testcase name="contrato: POST /api/auth/login está publicado en /api/docs" time="0.087" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/login" time="0.087" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.087" classname="PeopleBikesApi"/>
+    <testcase name="trae access y refresh token" time="0.087" classname="PeopleBikesApi"/>
+    <testcase name="el usuario es ADMIN" time="0.087" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: crear almacén" id="7350547f-4853-4c4f-ae22-083a7a5af77e" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.010">
-    <testcase name="contrato: POST /api/almacenes está publicado en /api/docs" time="0.010" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/almacenes" time="0.010" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.010" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: crear almacén" id="4829bca3-269f-4730-8834-e227bfc13583" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.024">
+    <testcase name="contrato: POST /api/almacenes está publicado en /api/docs" time="0.024" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/almacenes" time="0.024" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.024" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: crear estación" id="a25fcd3d-0744-4b3f-b689-79d553797199" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/estaciones está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="queda activa con su capacidad" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: crear estación" id="dc5dfc1c-e29c-4519-9add-a6abd7bed604" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.018">
+    <testcase name="contrato: POST /api/estaciones está publicado en /api/docs" time="0.018" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones" time="0.018" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.018" classname="PeopleBikesApi"/>
+    <testcase name="queda activa con su capacidad" time="0.018" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: anclaje 1" id="3a805c30-a7a5-43fe-a35d-1e41e83b4bd0" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/estaciones/10/anclajes está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: anclaje 1" id="1a73df0b-5cc8-4fe3-88a2-06c0156ebb63" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.022">
+    <testcase name="contrato: POST /api/estaciones/61/anclajes está publicado en /api/docs" time="0.022" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes" time="0.022" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.022" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: anclaje 2" id="59700a33-7638-4815-9fa9-bfac815e03bb" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/estaciones/10/anclajes está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: anclaje 2" id="db8d989c-bf2f-4712-996f-4eb27599c238" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="contrato: POST /api/estaciones/61/anclajes está publicado en /api/docs" time="0.012" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/estaciones/{id}/anclajes" time="0.012" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.012" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: anclaje 3 supera la capacidad (HU-09.2)" id="494ea65d-9919-4e8d-8417-d07433f65911" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.009">
-    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 409" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="el motivo habla de la capacidad" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: anclaje 3 supera la capacidad (HU-09.2)" id="6889a9ca-9e51-48d3-9872-5a9806f0d65a" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="responde 409" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="el motivo habla de la capacidad" time="0.010" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: alta de bici (HU-11.1)" id="927d1fef-7b00-42ae-8b4e-824b8d8b5cfb" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/bicicletas está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/bicicletas" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="queda DESACTIVADA en el almacén y sin anclaje" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: alta de bici (HU-11.1)" id="f142f86c-b717-4f8c-833f-6a90a7e662b0" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.019">
+    <testcase name="contrato: POST /api/bicicletas está publicado en /api/docs" time="0.019" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/bicicletas" time="0.019" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.019" classname="PeopleBikesApi"/>
+    <testcase name="queda DESACTIVADA en el almacén y sin anclaje" time="0.019" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: bici con código repetido (HU-11.2)" id="fb5614a4-8b4c-45fc-b6de-7b3f5fe128d4" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.007">
-    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 409" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: traslado del almacén a la estación (HU-12.1)" id="ce7bb79e-4cf4-4138-ba3d-8bd84a19037d" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.011">
-    <testcase name="contrato: POST /api/movimientos-bicis está publicado en /api/docs" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/movimientos-bicis" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="el traslado lleva la bici" time="0.011" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: la bici quedó DISPONIBLE en un anclaje" id="66349cde-278d-45d7-afb5-63654fffbf10" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.007">
-    <testcase name="contrato: GET /api/bicicletas/4 está publicado en /api/docs" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/bicicletas/{id}" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="DISPONIBLE y anclada" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="1. Admin prepara la red / Admin: crear plan sin espera" id="a69f4b6a-7f93-492b-8eb2-8ca8562525c8" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/membresias está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/membresias" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Registro (HU-01.1)" id="08554247-500e-4df5-8dfa-073794ea8311" timestamp="2026-12-07T00:38:52.918Z" tests="5" failures="0" errors="0" time="0.156">
-    <testcase name="contrato: POST /api/auth/register está publicado en /api/docs" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/register" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="queda CLIENTE y con sesión" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="la respuesta no trae la contraseña" time="0.156" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Registro con email repetido (HU-01.2)" id="fe3ab6ec-01f5-4660-a832-f28960bb1f53" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.006">
-    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="responde 409" time="0.006" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Registro con datos inválidos (HU-01.3)" id="732a1f03-5eb7-44e6-910c-0d8f7297744d" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 400" time="0.009" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Registro mandando rol ADMIN (HU-01.4)" id="4dfb9260-04d1-44a1-825c-1b1d4220e045" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.156">
-    <testcase name="contrato: POST /api/auth/register está publicado en /api/docs" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/register" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.156" classname="PeopleBikesApi"/>
-    <testcase name="el rol se ignora: queda CLIENTE" time="0.156" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Login con contraseña incorrecta (HU-02.2)" id="028ac371-35cc-4386-87d2-3826000b1630" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.081">
-    <testcase name="error 401 en Problem Details (RFC 9457)" time="0.081" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.081" classname="PeopleBikesApi"/>
-    <testcase name="responde 401" time="0.081" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Login (HU-02.1)" id="ce354f19-8eb4-4da4-a96c-9b92e4b4bdb9" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.080">
-    <testcase name="contrato: POST /api/auth/login está publicado en /api/docs" time="0.080" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/login" time="0.080" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.080" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Mis datos" id="913ea551-7727-469d-92aa-ef09db60b06c" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.006">
-    <testcase name="contrato: GET /api/auth/me está publicado en /api/docs" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/auth/me" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="es el usuario logueado" time="0.006" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Mis datos sin token (HU-02.4)" id="d02e1527-2eb2-4480-8d61-c11f0b3f61e5" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.004">
-    <testcase name="error 401 en Problem Details (RFC 9457)" time="0.004" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.004" classname="PeopleBikesApi"/>
-    <testcase name="responde 401" time="0.004" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="2. Cuenta del cliente / Un cliente no lista usuarios (HU-03.3)" id="36b977d8-849d-44e3-be2d-072c778aff2e" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.007">
-    <testcase name="error 403 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 403" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Sacar bici sin plan vigente (HU-06.2)" id="67f7b978-8cb3-4221-b602-0e7e76e3676d" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.007">
-    <testcase name="error 403 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 403" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el motivo habla del plan" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Contratar el plan (HU-04.1)" id="d296c3e9-2d9a-449c-84b3-18f833c79948" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.009">
-    <testcase name="contrato: POST /api/suscripciones está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/suscripciones" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="deja un pago PENDIENTE" time="0.009" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Confirmar el pago (HU-05.1)" id="f66c606f-216a-4bb4-a8eb-a39692bf4743" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.010">
-    <testcase name="contrato: POST /api/pagos/7/confirmar está publicado en /api/docs" time="0.010" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar" time="0.010" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.010" classname="PeopleBikesApi"/>
-    <testcase name="queda PAGADO" time="0.010" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Confirmar el mismo pago otra vez (HU-05.2)" id="6f6726aa-fc77-4043-bb74-7ef2770c4383" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.008">
-    <testcase name="contrato: POST /api/pagos/7/confirmar está publicado en /api/docs" time="0.008" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar" time="0.008" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.008" classname="PeopleBikesApi"/>
-    <testcase name="sigue PAGADO" time="0.008" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / El plan se activó una sola vez (HU-05.2)" id="e2fb1715-4d37-4202-ac82-3a4ed06a0611" timestamp="2026-12-07T00:38:52.918Z" tests="5" failures="0" errors="0" time="0.006">
-    <testcase name="contrato: GET /api/suscripciones está publicado en /api/docs" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/suscripciones" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="hay exactamente un plan activo" time="0.006" classname="PeopleBikesApi"/>
-    <testcase name="es el plan contratado" time="0.006" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Ver estaciones" id="a654a407-2724-447a-af8f-d4cfba11dd33" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.007">
-    <testcase name="contrato: GET /api/estaciones está publicado en /api/docs" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/estaciones" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="incluye la estación nueva" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Sacar una bici que no existe (HU-06.4)" id="66a4c0cf-9b38-4434-a3c9-4de07114c3ff" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 404" time="0.009" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Sacar la bici (HU-06.1)" id="dc0513a9-6aa8-4c97-918e-604355193288" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.011">
-    <testcase name="contrato: POST /api/viajes/iniciar está publicado en /api/docs" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/viajes/iniciar" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="responde 201" time="0.011" classname="PeopleBikesApi"/>
-    <testcase name="el viaje queda abierto con la bici pedida" time="0.011" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="3. Plan y viaje / Sacar otra con un viaje en curso (HU-06.5)" id="bbcc2d1d-27e4-4207-a1b0-6ed49bd33763" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
+  <testsuite name="1. Admin prepara la red / Admin: bici con código repetido (HU-11.2)" id="4f00f83f-fe9d-440a-bb68-b7e7b7ef909f" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.009">
     <testcase name="error 409 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
     <testcase name="el error no muestra detalles internos" time="0.009" classname="PeopleBikesApi"/>
     <testcase name="responde 409" time="0.009" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="3. Plan y viaje / Viaje en curso" id="9a8bed2e-0d80-4deb-b7f5-d6f72dbb0a9c" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.007">
-    <testcase name="contrato: GET /api/viajes/actual está publicado en /api/docs" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/viajes/actual" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="es la bici que saqué" time="0.007" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: traslado del almacén a la estación (HU-12.1)" id="6b7acf1d-ea74-410b-bde0-c86dac153ad7" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.023">
+    <testcase name="contrato: POST /api/movimientos-bicis está publicado en /api/docs" time="0.023" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/movimientos-bicis" time="0.023" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.023" classname="PeopleBikesApi"/>
+    <testcase name="el traslado lleva la bici" time="0.023" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="3. Plan y viaje / Devolver en un anclaje que no existe" id="dc5f05c1-2ec0-4ed8-8434-354a74b4c359" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.007">
-    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 404" time="0.007" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: la bici quedó DISPONIBLE en un anclaje" id="6b24cecd-86eb-4b3d-9488-5e3d157c16c7" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="contrato: GET /api/bicicletas/73 está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/bicicletas/{id}" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="DISPONIBLE y anclada" time="0.009" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="3. Plan y viaje / Devolver la bici (HU-07.1)" id="80eb9001-7249-4fcb-bea6-12365bc60bbb" timestamp="2026-12-07T00:38:52.918Z" tests="4" failures="0" errors="0" time="0.012">
-    <testcase name="contrato: POST /api/viajes/finalizar está publicado en /api/docs" time="0.012" classname="PeopleBikesApi"/>
-    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/viajes/finalizar" time="0.012" classname="PeopleBikesApi"/>
-    <testcase name="responde 200" time="0.012" classname="PeopleBikesApi"/>
-    <testcase name="el viaje queda cerrado en el anclaje elegido" time="0.012" classname="PeopleBikesApi"/>
+  <testsuite name="1. Admin prepara la red / Admin: crear plan sin espera" id="2a4a56dc-d1d4-4724-a8e9-d23cc9a4c843" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.023">
+    <testcase name="contrato: POST /api/membresias está publicado en /api/docs" time="0.023" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/membresias" time="0.023" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.023" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="3. Plan y viaje / Devolver sin viaje en curso (HU-07.4)" id="dc6253f9-8161-4e8a-9a5b-72118d55bd7f" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.006">
+  <testsuite name="2. Cuenta del cliente / Registro (HU-01.1)" id="6a8baabb-269d-4970-b000-d71d9c002bc9" timestamp="2026-12-07T01:05:01.959Z" tests="5" failures="0" errors="0" time="0.161">
+    <testcase name="contrato: POST /api/auth/register está publicado en /api/docs" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/register" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="queda CLIENTE y con sesión" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="la respuesta no trae la contraseña" time="0.161" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Registro con email repetido (HU-01.2)" id="a712513a-f238-4cef-b846-26be2b1f653f" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.006">
     <testcase name="error 409 en Problem Details (RFC 9457)" time="0.006" classname="PeopleBikesApi"/>
     <testcase name="el error no muestra detalles internos" time="0.006" classname="PeopleBikesApi"/>
     <testcase name="responde 409" time="0.006" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="4. Errores / JSON mal formado" id="17db72c3-aa8b-4703-bd77-f93f91c074dd" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.004">
-    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.004" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.004" classname="PeopleBikesApi"/>
-    <testcase name="responde 400" time="0.004" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="4. Errores / Ruta inexistente" id="35604b63-0318-4810-8ac2-080f4c0716d1" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.007">
-    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
-    <testcase name="responde 404" time="0.007" classname="PeopleBikesApi"/>
-  </testsuite>
-  <testsuite name="4. Errores / Parámetro sin nombre en la URL (D-25)" id="991b7432-3e1b-44ca-b849-98f8da3f1859" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.010">
+  <testsuite name="2. Cuenta del cliente / Registro con datos inválidos (HU-01.3)" id="41e6a666-ce8d-4bcd-86fb-70c09a89ffb7" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.010">
     <testcase name="error 400 en Problem Details (RFC 9457)" time="0.010" classname="PeopleBikesApi"/>
     <testcase name="el error no muestra detalles internos" time="0.010" classname="PeopleBikesApi"/>
     <testcase name="responde 400" time="0.010" classname="PeopleBikesApi"/>
   </testsuite>
-  <testsuite name="4. Errores / Id con formato inválido" id="fcdd13f9-524c-4925-8f5d-9e53ca2d311f" timestamp="2026-12-07T00:38:52.918Z" tests="3" failures="0" errors="0" time="0.009">
-    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
+  <testsuite name="2. Cuenta del cliente / Registro mandando rol ADMIN (HU-01.4)" id="bfb163f2-cb05-4c79-b5e1-20fcda711177" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.161">
+    <testcase name="contrato: POST /api/auth/register está publicado en /api/docs" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/register" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.161" classname="PeopleBikesApi"/>
+    <testcase name="el rol se ignora: queda CLIENTE" time="0.161" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Login con contraseña incorrecta (HU-02.2)" id="70c713d2-c45b-4e19-95d4-23247b9783e8" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.083">
+    <testcase name="error 401 en Problem Details (RFC 9457)" time="0.083" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.083" classname="PeopleBikesApi"/>
+    <testcase name="responde 401" time="0.083" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Login (HU-02.1)" id="04b8b114-a157-4490-b994-442f5a6bd5ad" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.082">
+    <testcase name="contrato: POST /api/auth/login está publicado en /api/docs" time="0.082" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/auth/login" time="0.082" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.082" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Mis datos" id="aaded3cd-d132-4d67-bb33-be4ce9fabb4b" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.008">
+    <testcase name="contrato: GET /api/auth/me está publicado en /api/docs" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/auth/me" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="es el usuario logueado" time="0.008" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Mis datos sin token (HU-02.4)" id="7f7374cb-9d05-4f76-b96a-39f511ec4f88" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="error 401 en Problem Details (RFC 9457)" time="0.006" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.006" classname="PeopleBikesApi"/>
+    <testcase name="responde 401" time="0.006" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="2. Cuenta del cliente / Un cliente no lista usuarios (HU-03.3)" id="5abd4fe8-c69f-4639-82af-990e6182f750" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="error 403 en Problem Details (RFC 9457)" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="responde 403" time="0.008" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Sacar bici sin plan vigente (HU-06.2)" id="09299b20-5dab-4cda-8cdb-75a43c49c3f0" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.017">
+    <testcase name="error 403 en Problem Details (RFC 9457)" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="responde 403" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="el motivo habla del plan" time="0.017" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Contratar el plan (HU-04.1)" id="169fa342-e05f-4e7f-b22f-29261cd39672" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="contrato: POST /api/suscripciones está publicado en /api/docs" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/suscripciones" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="deja un pago PENDIENTE" time="0.011" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Confirmar el pago (HU-05.1)" id="b2a24c83-5947-47a2-ac03-306a45e2b09e" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.016">
+    <testcase name="contrato: POST /api/pagos/94/confirmar está publicado en /api/docs" time="0.016" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar" time="0.016" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.016" classname="PeopleBikesApi"/>
+    <testcase name="queda PAGADO" time="0.016" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Confirmar el mismo pago otra vez (HU-05.2)" id="304cacbc-c6f8-4647-a003-ff6cfb47cdf9" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.010">
+    <testcase name="contrato: POST /api/pagos/94/confirmar está publicado en /api/docs" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/pagos/{id}/confirmar" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="sigue PAGADO" time="0.010" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / El plan se activó una sola vez (HU-05.2)" id="4f5db42e-8437-4657-883b-ff9d8eba8b5f" timestamp="2026-12-07T01:05:01.959Z" tests="5" failures="0" errors="0" time="0.010">
+    <testcase name="contrato: GET /api/suscripciones está publicado en /api/docs" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/suscripciones" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="hay exactamente un plan activo" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="es el plan contratado" time="0.010" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Ver estaciones" id="08b06ba6-2fcb-4e40-b577-c0f4abcbd176" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="contrato: GET /api/estaciones está publicado en /api/docs" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/estaciones" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="incluye la estación nueva" time="0.011" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Sacar una bici que no existe (HU-06.4)" id="adb35e78-ea6f-46a7-8422-69b6754b20ba" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.017">
+    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="responde 404" time="0.017" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Sacar la bici (HU-06.1)" id="0af213de-41cc-4b29-870e-53b00a1456b6" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.017">
+    <testcase name="contrato: POST /api/viajes/iniciar está publicado en /api/docs" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/viajes/iniciar" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="responde 201" time="0.017" classname="PeopleBikesApi"/>
+    <testcase name="el viaje queda abierto con la bici pedida" time="0.017" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Sacar otra con un viaje en curso (HU-06.5)" id="cd4bdcea-d3f7-4fbf-ab5e-7ecb1cb69647" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.011" classname="PeopleBikesApi"/>
+    <testcase name="responde 409" time="0.011" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Viaje en curso" id="96730467-5b37-497e-83c2-175b3bfbaf7a" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="contrato: GET /api/viajes/actual está publicado en /api/docs" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de GET /api/viajes/actual" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="es la bici que saqué" time="0.009" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Devolver en un anclaje que no existe" id="fb721de5-308d-46db-9159-f9b8a426e414" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.013" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.013" classname="PeopleBikesApi"/>
+    <testcase name="responde 404" time="0.013" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Devolver la bici (HU-07.1)" id="98d250d8-1562-4db4-a0df-668509e8eeaf" timestamp="2026-12-07T01:05:01.959Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="contrato: POST /api/viajes/finalizar está publicado en /api/docs" time="0.015" classname="PeopleBikesApi"/>
+    <testcase name="contrato: el cuerpo cumple el esquema de POST /api/viajes/finalizar" time="0.015" classname="PeopleBikesApi"/>
+    <testcase name="responde 200" time="0.015" classname="PeopleBikesApi"/>
+    <testcase name="el viaje queda cerrado en el anclaje elegido" time="0.015" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="3. Plan y viaje / Devolver sin viaje en curso (HU-07.4)" id="1a748fe4-d66f-4038-b479-90f324a8baed" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="error 409 en Problem Details (RFC 9457)" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.008" classname="PeopleBikesApi"/>
+    <testcase name="responde 409" time="0.008" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="4. Errores / JSON mal formado" id="74568e2d-445b-492d-8476-2fccf3fe9fee" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.006" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.006" classname="PeopleBikesApi"/>
+    <testcase name="responde 400" time="0.006" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="4. Errores / Ruta inexistente" id="d2028316-e038-4532-9917-35433af83f05" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.009">
+    <testcase name="error 404 en Problem Details (RFC 9457)" time="0.009" classname="PeopleBikesApi"/>
     <testcase name="el error no muestra detalles internos" time="0.009" classname="PeopleBikesApi"/>
-    <testcase name="responde 400" time="0.009" classname="PeopleBikesApi"/>
+    <testcase name="responde 404" time="0.009" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="4. Errores / Parámetro sin nombre en la URL (D-25)" id="83aa4d7e-5232-4126-97f8-324f857ff5f8" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.007" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.007" classname="PeopleBikesApi"/>
+    <testcase name="responde 400" time="0.007" classname="PeopleBikesApi"/>
+  </testsuite>
+  <testsuite name="4. Errores / Id con formato inválido" id="cb3c3130-7925-4bb0-866c-6957249413d6" timestamp="2026-12-07T01:05:01.959Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="error 400 en Problem Details (RFC 9457)" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="el error no muestra detalles internos" time="0.010" classname="PeopleBikesApi"/>
+    <testcase name="responde 400" time="0.010" classname="PeopleBikesApi"/>
   </testsuite>
 </testsuites>

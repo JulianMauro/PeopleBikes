@@ -1,5 +1,5 @@
 {
-  "inicio": "2026-12-07T00:48:44.055Z",
+  "inicio": "2026-12-07T01:05:54.317Z",
   "resumen": [
     {
       "id": "SEC-01",
@@ -235,7 +235,7 @@
       "id": "SEC-03",
       "caso": "El alta del admin queda auditada en el log (quién creó a quién)",
       "esperado": "línea de auditoría",
-      "obtenido": "auditoria: el admin 1 creo el usuario 90 con rol ADMIN",
+      "obtenido": "auditoria: el admin 1 creo el usuario 176 con rol ADMIN",
       "ok": true,
       "nota": null
     },
@@ -443,7 +443,7 @@
       "id": "SEC-08",
       "caso": "Los 3 mensajes inválidos terminan en la cola de errores (ActiveMQ.DLQ)",
       "esperado": "DLQ +3",
-      "obtenido": "DLQ 0 → 3",
+      "obtenido": "DLQ 6 → 9",
       "ok": true,
       "nota": null
     },
@@ -475,7 +475,7 @@
       "id": "SEC-09",
       "caso": "Las contraseñas de los usuarios de prueba están en BCrypt",
       "esperado": "{bcrypt} + $2a$ de 60 caracteres, 0 fuera de formato",
-      "obtenido": "{bcrypt}|68|4 · fuera de formato: 0",
+      "obtenido": "{bcrypt}|68|20 · fuera de formato: 0",
       "ok": true,
       "nota": null
     },
@@ -569,7 +569,7 @@
     },
     {
       "id": "SEC-11",
-      "caso": "Cliente: ficha 360 de otro usuario (GET /api/admin/fichas/usuarios/88)",
+      "caso": "Cliente: ficha 360 de otro usuario (GET /api/admin/fichas/usuarios/174)",
       "esperado": 403,
       "obtenido": "403",
       "ok": true,
@@ -715,13 +715,13 @@
       "id": "SEC-12",
       "caso": "Registro mandando rol SUPERADMIN, activo=false e id=1",
       "esperado": "CLIENTE, activo, id nuevo",
-      "obtenido": "CLIENTE, activo, id 94",
+      "obtenido": "CLIENTE, activo, id 180",
       "ok": true,
       "nota": null
     },
     {
       "id": "SEC-02",
-      "caso": "5 logins fallidos desde 203.0.113.86 (LOGIN_MAX_INTENTOS=5)",
+      "caso": "5 logins fallidos desde 203.0.113.109 (LOGIN_MAX_INTENTOS=5)",
       "esperado": "5 × 401",
       "obtenido": "5 × 401",
       "ok": true,
