@@ -11,14 +11,15 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
-| Encontrados | 1 | 3 | 12 | 13 | 29 |
-| Cerrados | 1 | 3 | 12 | 11 | 27 |
+| Encontrados | 1 | 3 | 13 | 13 | 30 |
+| Cerrados | 1 | 3 | 13 | 11 | 28 |
 | **Abiertos** | **0** | **0** | **0** | **2** | **2** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
 Quedan abiertos D-20 (Menor, aceptado) y D-26 (Menor, contrato OpenAPI de la Parte A: se registró
 sin tocar su código y hay que avisarle a su responsable). D-27 y D-28 también eran de la Parte A; el
-grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo).
+grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo). D-30 lo encontró el análisis
+estático (SonarQube local) en la Parte B: ningún test lo había visto.
 
 ## Tabla
 
@@ -53,6 +54,7 @@ grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo).
 | D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | Cerrado (Parte A) | 3db8d42 |
 | D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | Cerrado (Parte A) | 95e343d |
 | D-29 | | Menor | Baja | Front (B) | En `/admin/reportes/operacion` la página entera se desplaza a lo ancho (a 360 px mide 563 px) | Chequeo responsive (punto 38) | Cerrado | 7d0ac08 |
+| D-30 | | Mayor | Media | Membresía (B) | El proceso automático de vencimientos no guardaba nada: cada hora repetía los avisos "venció tu plan" y "tu plan vence", y el plan vencido seguía ACTIVA | SonarQube local (`java:S2229`, BLOCKER) | Cerrado | 9a912ee |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`,
@@ -204,6 +206,18 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Obtenido:** la página medía 563 px a 360 px de ventana, y 8 px de más a 1280 px.
 - **Causa raíz:** cada celda del mapa de calor trae un texto para lectores de pantalla (`.sr-only`, `position: absolute`). El contenedor con scroll no estaba posicionado, así que esos textos se ubicaban respecto de un ancestro de afuera y escapaban de su recorte.
 - **Arreglo:** `position: relative` en `.mapa-calor-scroll`. Test: `e2e/responsive/pantallas.spec.ts` (2 de 9 fallaban antes del arreglo; 9 de 9 después).
+
+### D-30 · El proceso de vencimientos repetía los avisos cada hora · Mayor · Cerrado
+
+- **Cómo se encontró:** SonarQube local, regla `java:S2229` (BLOCKER, "el `@Transactional` de `procesar()` es incompatible con el de este método"), sobre `VencimientoSuscripcionService.programado()`.
+- **Pasos:** una suscripción ACTIVA con `fechaFin` vencida (u otra que vence en dos días); dejar que el proceso programado corra dos veces, como dos horas seguidas. Lo reproduce `VencimientoProgramadoTest`.
+- **Esperado (HU-15.1, CP-083):** la suscripción pasa a VENCIDA y se avisa una sola vez; en la segunda pasada no se avisa de nuevo.
+- **Obtenido:** dos notificaciones PLAN_VENCIDO (y dos PLAN_POR_VENCER para la que está por vencer). La segunda pasada volvió a encontrar la suscripción, o sea que seguía ACTIVA: la consulta `vencidasAl` solo trae las ACTIVA. Salida en `D-30-test-antes-del-arreglo.txt`.
+- **Causa raíz:** el método `@Scheduled programado()` estaba en el mismo service y llamaba a `procesar()` directamente. Una llamada dentro de la misma clase no pasa por el proxy de Spring, así que el `@Transactional` de `procesar()` no se aplicaba: `vencer()` y la marca del aviso quedaban en entidades sueltas que no se guardaban. Las notificaciones sí se guardaban, porque las graba su propio repositorio.
+- **Por qué no lo vieron los tests:** `VencimientoSuscripcionServiceTest` es unitario, con los repositorios mockeados: ahí no hay transacción ni consulta real. La matriz ya tenía anotada esa parte de HU-15.1 como "sin test". El botón del panel (`VencimientoController`) sí funcionaba, porque llama a `procesar()` a través del proxy.
+- **Impacto:** cada hora, los mismos avisos a cada cliente con el plan vencido o por vencer, y el plan vencido figuraba ACTIVA hasta que un admin corriera el proceso a mano. No dejaba viajar con un plan vencido: el plan vigente se busca también por fecha (`SuscripcionUsuarioRepository`).
+- **Arreglo (9a912ee):** el `@Scheduled` pasó a una clase aparte, `VencimientoSuscripcionJob`, que llama a `procesar()` a través del proxy.
+- **Test:** `VencimientoProgramadoTest` (2 tests): base H2 real, sin transacción en el test (como el scheduler), dos pasadas seguidas del job. Antes del arreglo fallaban los dos (`[PLAN_VENCIDO, PLAN_VENCIDO]`, `[PLAN_POR_VENCER, PLAN_POR_VENCER]`); después, un solo aviso, la suscripción VENCIDA y la marca del aviso guardada. Los tests del job en `VencimientoSuscripcionServiceTest` pasaron a llamar al job.
 
 ## Descartados (no son defectos)
 

@@ -21,12 +21,13 @@ Media (HU-08, HU-10, HU-12, HU-15, HU-16), Could = Baja (HU-14, HU-17, HU-18).
 | **Total** | **104** | 100 % |
 
 **Resultado:** pasan los 104. CP-103 (D-27) y CP-104 (D-28) fallaban por defectos de la Parte A; se
-arreglaron en esta entrega y ahora tienen un test del backend.
+arreglaron en esta entrega y ahora tienen un test del backend. CP-083 fallaba por D-30 (lo encontró
+SonarQube) cuando el proceso corre solo cada hora; se arregló y ahora tiene ese test.
 
 Los 104 casos tienen al menos un test automatizado. Estos lo hacen solo en parte o de costado:
 
 - Cubren en parte: CP-003 (ningún test mira que el `detail` nombre el campo), CP-012, CP-030, CP-045,
-  CP-046, CP-068, CP-079 y CP-083.
+  CP-046, CP-068 y CP-079.
 - El test mira el mensaje y no el código HTTP en uno de los casos: CP-036 (bici no disponible) y CP-037
   (cuenta bloqueada).
 - Cobertura indirecta: CP-009 (solo el script de seguridad, sin test de backend), CP-053 (geocoding
@@ -759,7 +760,7 @@ El detalle está en cada caso.
 - **Datos:** —
 - **Pasos:** 1. Correr el proceso de vencimientos. 2. Correrlo otra vez.
 - **Resultado esperado:** la suscripción pasa a VENCIDA y se crea una notificación PLAN_VENCIDO. En la segunda pasada no se avisa de nuevo.
-- **Automatizado:** en parte · `VencimientoSuscripcionServiceTest#unaSuscripcionVencidaPasaAVencidaYAvisaAlUsuario` (la segunda pasada depende de la consulta real, que está mockeada)
+- **Automatizado:** sí · `VencimientoSuscripcionServiceTest#unaSuscripcionVencidaPasaAVencidaYAvisaAlUsuario` (unitario) y `VencimientoProgramadoTest#elJobGuardaElVencimientoYAvisaUnaSolaVez` (las dos pasadas, por el job programado y contra la base). El segundo fallaba por D-30.
 
 ### CP-084 · Marcar como leída una notificación mía
 - **Criterio:** HU-15.2 · **Tipo:** positivo · **Prioridad:** Media

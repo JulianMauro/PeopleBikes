@@ -20,6 +20,10 @@ la vez, HU-13.6) y D-28 (un pago inexistente respondía distinto que uno ajeno, 
 en esta entrega, cada uno en su commit y con un test que falla sin el arreglo; con eso se cumple el
 criterio de salida "ningún criterio Must fallado" del [plan de pruebas](plan-de-pruebas.md).
 
+HU-15.1 (Should) también fallaba, en el proceso que corre solo cada hora: D-30, que encontró
+SonarQube. La parte "una sola vez" figuraba en esta matriz como sin test; el test que la cubre,
+`VencimientoProgramadoTest`, falló antes del arreglo y pasa después.
+
 ## Cómo leer las columnas
 
 - **Casos**: los casos de [casos-de-prueba.md](casos-de-prueba.md) que prueban el criterio.
@@ -111,7 +115,7 @@ Los tests E2E (uno por archivo):
 | HU-14.2 | negativo | CP-080 | `SugerenciaServiceTest#elTextoDelTicketNoSeMezclaConLasInstrucciones`; `SugerenciaServiceTest#unaRespuestaManipuladaOVaciaNoSeMuestra`; `SugerenciaServiceTest#fueraDeTemaAvisaAlAdminAunqueLaIAHayaEscritoAlgo` | unitario | Sí | Pasa | — |
 | HU-14.3 | negativo | CP-081 | `SugerenciaServiceTest#unAdminNoPuedePedirSugerenciasDelTicketDeOtro`; `SugerenciaServiceTest#unTicketSinTomarNoTieneSugerencias` | unitario | **Precisado**: 403 si lo tomó otro admin, 409 si nadie lo tomó | Pasa | — |
 | HU-14.4 | negativo | CP-082 | `SugerenciaServiceTest#conLaIACaidaElAdminPuedeSeguir`; `GatewayIATest#despuesDeTresFallosSeguidosNoLoLlamaMas`; `GatewayIATest#sinApiKeyNiLoIntenta` | unitario | **Precisado**: el aviso real y la pausa de 1 minuto | Pasa | — |
-| HU-15.1 | positivo | CP-083 | `VencimientoSuscripcionServiceTest#unaSuscripcionVencidaPasaAVencidaYAvisaAlUsuario` | unitario | Sí. "Una sola vez" depende de la consulta `vencidasAl` (solo ACTIVA), que en el test está mockeada | Pasa | — |
+| HU-15.1 | positivo | CP-083 | `VencimientoSuscripcionServiceTest#unaSuscripcionVencidaPasaAVencidaYAvisaAlUsuario`; `VencimientoProgramadoTest#elJobGuardaElVencimientoYAvisaUnaSolaVez`; `VencimientoProgramadoTest#elJobGuardaQueYaAvisoQueElPlanEstaPorVencer` | unitario, integración | Sí | Pasa (fallaba por D-30: el proceso automático avisaba cada hora) | D-30 |
 | HU-15.2 | positivo | CP-084, CP-085 | `NotificacionServiceTest#soloElDuenoLaMarcaComoLeida` | unitario | **Precisado**: la ajena da 403 | Pasa | — |
 | HU-15.3 | negativo | CP-086 | `NotificacionServiceTest#unaInexistenteDa404` | unitario | Sí | Pasa | — |
 | HU-16.1 | positivo | CP-087 | `ReporteControllerTest#unAdminVeElResumenConLaBaseVacia`; `ReporteControllerTest#cadaAreaResponde200ConLaBaseVaciaYUnClienteRecibe403`; SEC-11 («Control: el AUDITOR ve los reportes») | integración, seguridad | Sí | Pasa | D-10 |
@@ -158,7 +162,6 @@ Todos los criterios tienen un test. Lo que sigue son las partes que no, y dónde
 | HU-09.4 | Timeout real y error de red de `GeocodingService` | Test con `HttpServer` local, como `RegistroMunicipalClienteTest` |
 | HU-12.2 | Que, si el destino es una estación, el lote quede sin mover ninguna bici cuando una no entra (rollback contra una base) | `@SpringBootTest` con H2, como `IdempotenciaYETagTest` |
 | HU-14.1 | Que el borrador se pueda editar antes de mandarlo (front) | E2E con la IA simulada, o prueba manual |
-| HU-15.1 | "Una sola vez" contra la consulta real `vencidasAl` | `@SpringBootTest` con H2 o `@DataJpaTest` del repositorio |
 
 ## Observaciones
 
