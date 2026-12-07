@@ -65,6 +65,9 @@ import com.mediconecta.web.GlobalExceptionHandler;
  * - DISPONIBLE necesita un anclaje y EN_VIAJE un viaje abierto: a mano no se puede llegar a
  *   ninguno de los dos, hay que usar un movimiento o sacar la bici.
  * - Pedir el estado que ya tiene (DESACTIVADA -> DESACTIVADA) es idempotente: 200 y no cambia nada.
+ * - EN_REPARACION -> DESACTIVADA solo vale si la bici no tiene una orden de taller abierta; con orden
+ *   abierta da 409 (defecto D-23, en BicicletaServiceTest). Aca el repositorio de ordenes es un mock
+ *   sin ordenes, asi que la tabla prueba la maquina de estados sola.
  *
  * Con los 4 estados de hoy son 16 pares: 12 invalidos (409) y 4 validos (200).
  * Los pares invalidos se generan solos: todos los pares del enum menos los de PERMITIDAS. Si se
