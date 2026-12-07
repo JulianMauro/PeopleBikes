@@ -51,6 +51,9 @@ Las claves por defecto son **solo para desarrollo**. Para un servidor real ver [
 | Mutation testing (PIT) | `./mvnw test-compile org.pitest:pitest-maven:mutationCoverage` | `target/pit-reports/index.html` |
 | E2E (Playwright, 5 escenarios) | `cd e2e && npm ci && npx playwright install chromium && npx playwright test` | `e2e/playwright-report/` |
 | Carga (k6, 50 usuarios, 5 min) | `bash carga/correr.sh` | `carga/resultados/` |
+| Responsive (15 pantallas a 360, 768 y 1280 px) | `cd e2e && npx playwright test -c responsive.config.ts` | salida en consola; última corrida en `docs/testing/evidencias/ejecucion/responsive.txt` |
+| Lighthouse (las mismas 15 pantallas, celular y escritorio) | `cd e2e && npx playwright test -c lighthouse.config.ts` | `e2e/test-results/lighthouse/` y `docs/testing/evidencias/lighthouse/` |
+| Análisis estático (SonarQube local, sin cuenta) | ver [resultado.txt](docs/testing/evidencias/sonar/resultado.txt) | `docs/testing/evidencias/sonar/` |
 | API con Postman / Newman | `bash postman/correr.sh` | `postman/resultados/` |
 | Secretos en todo el historial | `docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml` | — |
 | Dependencias (Trivy) | `bash seguridad/dependencias.sh` | `seguridad/evidencias/trivy/` |

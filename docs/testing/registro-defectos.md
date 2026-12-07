@@ -11,15 +11,15 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
-| Encontrados | 1 | 3 | 13 | 13 | 30 |
-| Cerrados | 1 | 3 | 13 | 11 | 28 |
+| Encontrados | 1 | 3 | 13 | 15 | 32 |
+| Cerrados | 1 | 3 | 13 | 13 | 30 |
 | **Abiertos** | **0** | **0** | **0** | **2** | **2** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
 Quedan abiertos D-20 (Menor, aceptado) y D-26 (Menor, contrato OpenAPI de la Parte A: se registró
 sin tocar su código y hay que avisarle a su responsable). D-27 y D-28 también eran de la Parte A; el
 grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo). D-30 lo encontró el análisis
-estático (SonarQube local) en la Parte B: ningún test lo había visto.
+estático (SonarQube local) en la Parte B: ningún test lo había visto. D-31 y D-32 los encontró Lighthouse.
 
 ## Tabla
 
@@ -55,6 +55,8 @@ estático (SonarQube local) en la Parte B: ningún test lo había visto.
 | D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | Cerrado (Parte A) | 95e343d |
 | D-29 | | Menor | Baja | Front (B) | En `/admin/reportes/operacion` la página entera se desplaza a lo ancho (a 360 px mide 563 px) | Chequeo responsive (punto 38) | Cerrado | 7d0ac08 |
 | D-30 | | Mayor | Media | Membresía (B) | El proceso automático de vencimientos no guardaba nada: cada hora repetía los avisos "venció tu plan" y "tu plan vence", y el plan vencido seguía ACTIVA | SonarQube local (`java:S2229`, BLOCKER) | Cerrado | 9a912ee |
+| D-31 | | Menor | Baja | Front (B) | El panel se ve con la fuente del sistema: la CSP bloquea Manrope y JetBrains Mono, que el tema del panel pedía a Google Fonts, y deja un error en la consola de cada pantalla | Lighthouse (buenas prácticas) | Cerrado | 14eeca9, 57488f3 |
+| D-32 | | Menor | Baja | Front (B) | Con el sistema en modo claro, la leyenda de los gráficos del panel (que es siempre oscuro) queda con contraste de 2,7 a 3,3; se pide 4,5 | Lighthouse (accesibilidad) | Cerrado | 4e7c336 |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`,
@@ -218,6 +220,27 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Impacto:** cada hora, los mismos avisos a cada cliente con el plan vencido o por vencer, y el plan vencido figuraba ACTIVA hasta que un admin corriera el proceso a mano. No dejaba viajar con un plan vencido: el plan vigente se busca también por fecha (`SuscripcionUsuarioRepository`).
 - **Arreglo (9a912ee):** el `@Scheduled` pasó a una clase aparte, `VencimientoSuscripcionJob`, que llama a `procesar()` a través del proxy.
 - **Test:** `VencimientoProgramadoTest` (2 tests): base H2 real, sin transacción en el test (como el scheduler), dos pasadas seguidas del job. Antes del arreglo fallaban los dos (`[PLAN_VENCIDO, PLAN_VENCIDO]`, `[PLAN_POR_VENCER, PLAN_POR_VENCER]`); después, un solo aviso, la suscripción VENCIDA y la marca del aviso guardada. Los tests del job en `VencimientoSuscripcionServiceTest` pasaron a llamar al job.
+
+### D-31 · La CSP bloquea las fuentes del panel · Menor · Cerrado
+
+- **Cómo se encontró:** Lighthouse, auditoría "errores en la consola" (buenas prácticas 92 en las 15 pantallas).
+- **Pasos:** con la app levantada con `docker compose`, abrir cualquier pantalla y mirar la consola del navegador.
+- **Esperado:** sin errores en la consola; el panel con Manrope y JetBrains Mono, como dice su manual de diseño.
+- **Obtenido:** "Loading the stylesheet 'https://fonts.googleapis.com/…' violates the following Content Security Policy directive: style-src 'self' 'unsafe-inline'" en todas las pantallas. El panel se veía con la fuente del sistema.
+- **Causa raíz:** `admin-tema.css` (15/11) traía las dos fuentes de Google Fonts con un `@import`. La CSP del nginx (D-05, 04/12) solo permite hojas y fuentes propias, y la bloquea. El arreglo de D-15 pasó Righteous a `@fontsource` porque estaba en el `index.html`, que es lo que miró ZAP; este `@import` está dentro de una hoja de estilos.
+- **Por qué no lo vieron los tests:** los E2E no miran la consola, y con `npm run dev` no hay CSP: las fuentes cargan. Solo falla detrás del nginx.
+- **Arreglo (14eeca9 y 57488f3):** Manrope y JetBrains Mono pasan a `@fontsource`, con los pesos que usa el tema. Con eso el test seguía en rojo: Vite metía en línea, como `data:`, los subconjuntos de menos de 4 KB, y la CSP también los bloqueaba (21 violaciones por pantalla). `vite.config.ts` deja las fuentes siempre como archivo.
+- **Test:** `e2e/lighthouse/auditoria.spec.ts` pide que ninguna pantalla tenga violaciones de la CSP en la consola. Antes del arreglo fallaba en todas (`docs/testing/evidencias/lighthouse/test-antes-de-los-arreglos.txt`).
+
+### D-32 · Leyenda de los gráficos del panel con poco contraste · Menor · Cerrado
+
+- **Cómo se encontró:** Lighthouse, auditoría de contraste en `/admin/reportes/operacion` (accesibilidad 97).
+- **Pasos:** con el sistema operativo en modo claro, abrir `/admin/reportes/operacion`.
+- **Esperado:** texto con contraste de 4,5 o más (WCAG 1.4.3).
+- **Obtenido:** la leyenda de los gráficos, en los colores de cada serie, con contraste de 2,72 a 3,34 sobre el fondo del panel (`#1a1f2b`).
+- **Causa raíz:** los colores de las series (`reportes-areas.css`) tienen una versión para fondo claro y otra para fondo oscuro, y cambian con `prefers-color-scheme`. El panel es siempre oscuro, aunque el sistema esté en claro: quedaban los tonos pensados para fondo claro.
+- **Arreglo (4e7c336):** dentro del panel (`:root[data-panel='admin']`) se usan siempre los tonos para fondo oscuro.
+- **Test:** `e2e/lighthouse/auditoria.spec.ts` pide que no falle ninguna auditoría de accesibilidad; antes del arreglo fallaba el contraste en esa pantalla.
 
 ## Descartados (no son defectos)
 

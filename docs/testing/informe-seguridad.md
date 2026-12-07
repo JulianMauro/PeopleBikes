@@ -12,6 +12,7 @@ con `docker compose up --build` (backend y front construidos desde `julian-final
 | API: escaneo activo como cliente | OWASP ZAP 2.17.1 API scan, 114 endpoints | 0 vulnerabilidades reales · 1 High falso positivo (reproducido) | `seguridad/evidencias/zap/api.*`, `falso-positivo-sqli.txt` |
 | Dependencias | Trivy 0.77.0 (imágenes y npm) | 0 CVE críticas o altas (antes: 104) | `seguridad/evidencias/trivy/`, `trivy-antes/` |
 | Secretos en todo el historial | gitleaks 8.30.1 | 0 hallazgos (3 falsos positivos revisados y exceptuados) | `docs/testing/evidencias/gitleaks/` |
+| Análisis estático del código | SonarQube Community 26.12, local | 0 vulnerabilidades y 0 security hotspots (antes: 6 vulnerabilidades, 4 arregladas y 2 falsos positivos justificados) | `docs/testing/evidencias/sonar/` |
 
 **Defectos que encontraron estas pruebas:** D-05 (cabeceras), D-12 y D-13 (CVE), D-15 (fuentes sin SRI),
 D-18 (errores sin `type`), D-20 (consola de ActiveMQ) y D-25 (500 con pedidos mal armados). Todos
@@ -75,7 +76,7 @@ cliente no pueda romper nada ni llegar a datos que no son suyos.
 
 | Riesgo | Alerta | Decisión |
 |---|---|---|
-| High | SQL Injection (40018) en `POST /api/auth/register` y `POST /api/usuarios` | **Falso positivo, reproducido a mano.** La condición verdadera y la falsa (`' AND '1'='1` / `' AND '1'='2`, `OR`, `AND 1=1` / `AND 1=2`) devuelven exactamente la misma respuesta: 400 por validación del DNI o del email. No quedó ningún usuario con esos valores en la base. El registro y el alta consultan con `existsByEmail` / `existsByDni` de Spring Data (consultas con parámetros), y en `src/main` no hay SQL armado con datos de un pedido. Ver `falso-positivo-sqli.txt` (`bash seguridad/reproducir-sqli-zap.sh` lo repite). |
+| High | SQL Injection (40018) en `POST /api/auth/register` y `POST /api/usuarios` | **Falso positivo, reproducido a mano.** La condición verdadera y la falsa (`' AND '1'='1` / `' AND '1'='2`, `OR`, `AND 1=1` / `AND 1=2`, y las mismas con comillas dobles, que son las que usó la corrida final) devuelven exactamente la misma respuesta: 400 por validación del DNI o del email. No quedó ningún usuario con esos valores en la base. El registro y el alta consultan con `existsByEmail` / `existsByDni` de Spring Data (consultas con parámetros), y en `src/main` no hay SQL armado con datos de un pedido. Ver `falso-positivo-sqli.txt` (`bash seguridad/reproducir-sqli-zap.sh` lo repite). |
 | Low | Error 5xx en `POST /api/pagos/{id}/checkout` | **Esperado.** Es el 503 "Mercado Pago no está configurado": en local la pasarela está en modo simulado. |
 | Low | Content-Type inesperado | Rutas inventadas por ZAP (`/5986764725682194852`) que nginx responde con el `index.html` de la SPA, como corresponde a una app de una sola página. |
 | Low | Timestamp Unix en `/api/auth/me` | Es la fecha de alta del propio usuario, que se le muestra a él. |
@@ -133,7 +134,24 @@ Otros controles verificados: puertos de PostgreSQL, ActiveMQ, backend y pgAdmin 
 el backend no confía en `X-Forwarded-For` que venga de afuera de nginx (SEC-02); el contenedor del
 backend corre con un usuario sin privilegios (`spring`).
 
-## 7. Riesgos aceptados
+## 7. Análisis estático (SonarQube)
+
+SonarQube Community 26.12 en Docker, con el mismo `sonar-project.properties` que usa el CI para
+SonarCloud. La primera pasada marcó 6 vulnerabilidades; la última, ninguna, y 0 security hotspots
+(detalle de todas las reglas en `evidencias/sonar/resultado.txt`).
+
+| Regla | Dónde | Qué se hizo |
+|---|---|---|
+| `java:S2077` (SQL armado con texto) ×2 | `ReporteNegocioRepository` (B) | Las consultas pasan a ser constantes fijas; los valores siguen yendo como parámetros |
+| `java:S5301` (ActiveMQ confía en cualquier paquete) | `TopicoConfig` (A) | Deserializa solo los paquetes de los mensajes de la app: un mensaje con otra clase se rechaza |
+| `java:S5998` (regex con recursión) ×2 | `GatewayIA` (A) | Cuantificadores posesivos. Un texto de 200.000 caracteres desbordaba la pila (test `GatewayIATest#unTextoEnormeNoDesbordaLaPila`). No se registró como defecto: no se mostró que un usuario pudiera mandar un texto así |
+| `java:S2077` ×2 | `SincronizadorChecksDeEnums` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: el DDL se arma con los nombres de los enums del código, nunca con datos de un pedido |
+| `java:S4502` (CSRF apagado) | `SecurityConfig` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: la API no usa cookies de sesión; el token va en el header `Authorization`, que otro sitio no puede poner |
+
+En SonarCloud el CSRF puede aparecer como *security hotspot* en vez de vulnerabilidad: se revisa y se
+marca "Safe" con la misma justificación.
+
+## 8. Riesgos aceptados
 
 | Riesgo | Por qué se acepta | Mitigación |
 |---|---|---|
@@ -142,7 +160,7 @@ backend corre con un usuario sin privilegios (`spring`).
 | Token en `localStorage` | Arquitectura de SPA con JWT | CSP estricta en scripts, access token de 15 min; el refresh se rechaza si la cuenta se desactiva |
 | Claves de desarrollo por defecto (JWT, base) | Que levante sin `.env` | `docker-compose.prod.yml` exige todas desde el `.env` |
 
-## 8. Cómo repetir todo
+## 9. Cómo repetir todo
 
 Con la app levantada (`docker compose up --build`):
 
@@ -152,5 +170,7 @@ bash seguridad/zap.sh
 bash seguridad/dependencias.sh
 docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml
 ```
+
+SonarQube local: los comandos están al principio de `docs/testing/evidencias/sonar/resultado.txt`.
 
 Detalle de cada script en [seguridad/README.md](../../seguridad/README.md).

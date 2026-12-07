@@ -23,8 +23,10 @@ Grupo 3 · Entrega final 07/12/2026. Los números entre paréntesis son los de l
 | Mutation (PIT) | `docs/testing/evidencias/ejecucion/pit-*` ; el reporte HTML se genera en `target/pit-reports/` | `bash ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage` |
 | E2E | `docs/testing/evidencias/ejecucion/e2e-corrida-*.txt` | `cd e2e && npm ci && npx playwright test` con la app levantada |
 | Responsive (360, 768 y 1280 px) | `docs/testing/evidencias/ejecucion/responsive*.txt` | `cd e2e && npx playwright test -c responsive.config.ts` con la app levantada |
+| Lighthouse (15 pantallas, celular y escritorio, con sesión) | `docs/testing/evidencias/lighthouse/` (`resumen.md` y `resultados.json` de la corrida final, `antes-de-los-arreglos.*`, el test en rojo contra el build anterior); los informes HTML se generan en `e2e/test-results/lighthouse/` | `cd e2e && npx playwright test -c lighthouse.config.ts` con la app levantada |
+| Análisis estático (SonarQube local) | `docs/testing/evidencias/sonar/` (`primera-pasada.csv` y `resultado.txt`, con los comandos) | ver `resultado.txt`; en el CI, SonarCloud con el token del repo |
 | README desde un clon limpio | `docs/testing/evidencias/ejecucion/clon-limpio.txt` | los pasos del [README](../../README.md) |
-| Defectos reproducidos por HTTP (D-27, D-28), antes y después del arreglo | `docs/testing/evidencias/defectos/` (`*-salida.txt` antes, `*-despues-del-arreglo.txt` después, `*-test-antes-del-arreglo.txt` el test del backend en rojo) | `bash docs/testing/evidencias/defectos/<script>.sh` con la app levantada |
+| Defectos reproducidos por HTTP (D-27, D-28), antes y después del arreglo, y tests en rojo antes del arreglo (D-27, D-28, D-30) | `docs/testing/evidencias/defectos/` (`*-salida.txt` antes, `*-despues-del-arreglo.txt` después, `*-test-antes-del-arreglo.txt` el test del backend en rojo) | `bash docs/testing/evidencias/defectos/<script>.sh` con la app levantada |
 | Carga | `carga/resultados/` | `bash carga/correr.sh` |
 | Seguridad | `seguridad/evidencias/` | ver [seguridad/README.md](../../seguridad/README.md) |
 | Secretos (gitleaks) | `docs/testing/evidencias/gitleaks/` | ver [informe-seguridad.md](informe-seguridad.md) |

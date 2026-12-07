@@ -41,7 +41,8 @@ o en el CI.
 | Seguridad dinámica | Script propio (SEC-01 a SEC-12), OWASP ZAP | Autenticación, BOLA, BFLA por rol, mass assignment, headers, errores, logs | `seguridad/` | No; se corre local contra Docker |
 | Dependencias | Trivy | CVE críticas y altas en el jar, las imágenes y npm | `seguridad/dependencias.sh` | Sí |
 | Secretos | gitleaks | Todo el historial de git | `.gitleaks.toml` | Sí |
-| Estático | SonarCloud, oxlint | Bugs, vulnerabilidades, duplicación, code smells | `sonar-project.properties` | Sí (con el token cargado) |
+| Estático | SonarCloud (en el CI) y SonarQube local antes de subir, oxlint | Bugs, vulnerabilidades, duplicación, code smells | `sonar-project.properties` | Sí (con el token cargado) |
+| Accesibilidad y front | Lighthouse sobre Playwright, chequeo responsive | Accesibilidad, buenas prácticas y SEO de 15 pantallas en celular y escritorio, con la sesión iniciada; que ninguna se desplace a lo ancho a 360, 768 y 1280 px | `e2e/lighthouse/`, `e2e/responsive/` | No; se corre local contra Docker |
 
 ## 4. Entornos
 
@@ -83,6 +84,7 @@ o en el CI.
 | Dependencias | 0 CVE críticas o altas sin mitigar |
 | Secretos | 0 hallazgos de gitleaks sin justificar |
 | Sonar | Quality Gate aprobado, 0 bugs Blocker/Critical, 0 vulnerabilidades, duplicación de 3 % o menos |
+| Accesibilidad | Lighthouse 90 o más en accesibilidad en todas las pantallas auditadas |
 
 ## 7. Riesgos
 

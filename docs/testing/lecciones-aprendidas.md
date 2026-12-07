@@ -2,8 +2,8 @@
 
 PeopleBikes · Grupo 3 · Entrega final 07/12/2026
 
-Tres defectos que se detectaron tarde: por qué no se vieron antes y qué prueba los hubiera atrapado
-a tiempo. Los tres están en el [registro de defectos](registro-defectos.md).
+Cuatro defectos que se detectaron tarde: por qué no se vieron antes y qué prueba los hubiera atrapado
+a tiempo. Los cuatro están en el [registro de defectos](registro-defectos.md).
 
 ## 1. D-11 · La app no levantaba en una Mac con Apple Silicon (Bloqueante)
 
@@ -60,7 +60,28 @@ desde el front, que manda pedidos bien formados. Lo encontró el escaneo activo 
 Postman tiene un caso con `?=`, y el plan de IA propone generar casos negativos desde el contrato para
 todas las operaciones.
 
+## 4. D-30 · El proceso de vencimientos repetía los avisos cada hora (Mayor)
+
+**Qué pasó.** El proceso automático que vence las suscripciones corría cada hora, mandaba los avisos
+"venció tu plan" y "tu plan vence", pero no guardaba el cambio de estado ni la marca del aviso. Cada
+hora, los mismos avisos a los mismos clientes.
+
+**Por qué no se vio.** El `@Scheduled` llamaba a `procesar()` dentro de la misma clase, y esa llamada no
+pasa por el proxy de Spring: el `@Transactional` no se aplicaba. El test del service era unitario, con
+los repositorios mockeados, y ahí no hay transacción. El botón del panel, que es lo que se probaba a
+mano, sí funcionaba, porque entra por el proxy. Lo encontró SonarQube (regla `java:S2229`), corrido por
+primera vez el último día.
+
+**Qué lo hubiera atrapado.** SonarQube (o SonarCloud) en el CI desde el principio: la regla es BLOCKER y
+apunta a la línea exacta. Y, para los procesos programados, un test de integración que corre el job
+como lo corre el scheduler (base real, sin transacción en el test) dos veces seguidas.
+
+**Qué cambiamos.** El `@Scheduled` pasó a una clase aparte que llama al service por el proxy, y
+`VencimientoProgramadoTest` corre el job dos veces sobre H2: fallaba antes del arreglo.
+
 ## Lo que se repite
 
-En los tres, la prueba que faltaba era una que **mira el sistema desde afuera**: otra máquina, otra
-combinación de módulos, otro cliente HTTP. Los tests unitarios estaban en verde en los tres casos.
+En los tres primeros, la prueba que faltaba era una que **mira el sistema desde afuera**: otra máquina,
+otra combinación de módulos, otro cliente HTTP. En D-30 faltaba lo contrario, una herramienta que lea
+el código sin correrlo. Los tests unitarios estaban en verde en los cuatro casos: todos probaban la
+lógica con las dependencias reemplazadas, y el defecto estaba justo en cómo se conectan.

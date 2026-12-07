@@ -36,6 +36,19 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
   `.gitleaks.toml` son falsos positivos revisados uno por uno (ver informe de seguridad §5).
 - **Pregunta:** "¿Por qué Trivy escanea el jar y no el `pom.xml`?" → el jar trae las versiones que de
   verdad se ejecutan, incluidas las transitivas, y no hace falta consultar Maven Central (que corta con 429).
+- Sonar: antes de SonarCloud se corrió **SonarQube local** (Docker) con el mismo `sonar-project.properties`.
+  Primera pasada: 45 bugs, 6 vulnerabilidades, 62 code smells. Última: **todo en 0**, calificaciones A,
+  duplicación 0,2 % (`docs/testing/evidencias/sonar/`). SonarCloud queda esperando el token del repo.
+- Encontró un defecto real que ningún test había visto: **D-30**. El `@Scheduled` que vence suscripciones
+  llamaba a `procesar()` desde la misma clase, así que el `@Transactional` no se aplicaba: no guardaba el
+  vencimiento y cada hora repetía los avisos. Se movió el `@Scheduled` a `VencimientoSuscripcionJob`.
+- **Pregunta:** "¿Por qué los tests no lo vieron?" → el test del service era unitario, con repositorios
+  mockeados: ahí no hay transacción. `VencimientoProgramadoTest` corre el job dos veces contra H2, sin
+  transacción en el test (como el scheduler): antes del arreglo, dos avisos; después, uno.
+- **Pregunta:** "¿Y los `NOSONAR`?" → son dos, con la razón escrita al lado: CSRF apagado (API sin cookies,
+  el token va en un header que otro sitio no puede poner) y el DDL de `SincronizadorChecksDeEnums` (se arma
+  con nombres de enums del código, no con datos de un pedido). Los `role="cell"` de las tablas apiladas se
+  excluyen en `sonar-project.properties`: devuelven la semántica de tabla que `display: block` les saca.
 
 ### Estados de la bicicleta (23)
 
@@ -49,9 +62,9 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 ### Cobertura y mutation (24, 25)
 
-- 869 tests, 3 corridas seguidas iguales (1 salteado: `SugerenciaEnVivoTest`, que necesita una clave de IA).
+- 874 tests, 3 corridas seguidas iguales (1 salteado: `SugerenciaEnVivoTest`, que necesita una clave de IA).
 - Capa de negocio (`modulos/*/service`): **96,3 % de líneas y 90,5 % de ramas** (al empezar: 67,0 % y
-  55,4 %). Todo el backend: 90,1 % y 79,2 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
+  55,4 %). Todo el backend: 90,1 % y 79,1 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
   corta si baja de lo que fija el `pom.xml`.
 - Mutation (PIT): **87,7 %** de 1.497 mutantes detectados (meta 60 %); los módulos de la Parte B, 90,2 %.
   `auth` no tenía tests propios y daba 2 de 8: con `AuthServiceTest` da 8 de 8.
@@ -68,7 +81,7 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 - **Pregunta:** "¿Por qué crear los datos por la API y no por la UI?" → la UI se prueba en el paso
   que importa; preparar datos por la UI hace los tests lentos y frágiles.
 
-### Responsive (38)
+### Responsive y Lighthouse (38)
 
 - `e2e/responsive/pantallas.spec.ts` abre 15 pantallas (públicas, cliente y panel) a 360, 768 y
   1280 px y comprueba que ninguna se desplace a lo ancho. Si una falla, nombra el elemento que se sale.
@@ -76,7 +89,17 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
   Cada celda tiene un texto oculto para lectores de pantalla (`.sr-only`, `position: absolute`); como
   el contenedor con scroll no estaba posicionado, esos textos escapaban del recorte. Se arregló con
   `position: relative` en `.mapa-calor-scroll`. Antes: 2 de 9 fallaban; después: 9 de 9.
-- Lighthouse no se llegó a correr.
+- Lighthouse: `npx playwright test -c lighthouse.config.ts` audita las mismas 15 pantallas en celular y en
+  escritorio, con la sesión iniciada. **Accesibilidad 100 en las 30** (antes de los arreglos, mínimo 97);
+  SEO 100; buenas prácticas 96 o más; rendimiento 98 o más en la corrida final.
+- Encontró **D-31**: el tema del panel pedía sus fuentes a Google Fonts y la CSP las bloqueaba (el panel se
+  veía con la fuente del sistema). Y **D-32**: el panel es siempre oscuro, pero los colores de los gráficos
+  cambiaban con el modo del sistema; en modo claro la leyenda quedaba con contraste 2,7-3,3 (se pide 4,5).
+- **Pregunta:** "¿Cómo se audita una pantalla con login?" → Playwright abre un perfil persistente con el
+  puerto de depuración, inicia sesión, y Lighthouse se conecta a ese navegador sin borrar el localStorage.
+  El test verifica que Lighthouse haya terminado en la pantalla pedida y no en el login.
+- **Pregunta:** "¿El rendimiento es confiable?" → no como criterio: depende de la máquina y varía entre
+  corridas (una pantalla dio 78, 81 y 100). Se registra; lo que se exige es accesibilidad.
 - **Pregunta:** "¿Por qué no alcanza con mirar la pantalla?" → el texto oculto no se ve: la página
   solo tenía una barra de scroll horizontal. El test mide el ancho real del documento.
 
@@ -84,7 +107,7 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 - k6, 50 usuarios, 5 minutos, sobre login, estaciones, sacar y devolver la bici. Cada usuario tiene
   su bici y su anclaje: un 409 sería un error real, no del script.
-- Resultado: p95 149,8 ms (meta 500), 0 errores en 19.623 pedidos, sobre la app levantada desde un clon limpio.
+- Resultado: p95 130,1 ms (meta 500), 0 errores en 19.623 pedidos, sobre el build final. Desde el clon limpio había dado p95 149,8 ms, también sin errores.
 - **Pregunta:** "¿Por qué el login es el más lento?" → BCrypt es lento a propósito (cuesta lo mismo
   para un atacante que prueba claves).
 
