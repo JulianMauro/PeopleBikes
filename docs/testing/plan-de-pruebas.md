@@ -50,7 +50,7 @@ o en el CI.
 | Tests del backend | Unitarios e integración | Java 17, perfil `h2` (base en memoria) y ActiveMQ embebido. Sin Docker. |
 | Local con Docker | E2E, carga, seguridad, demo | `docker compose up --build`: PostgreSQL 17, ActiveMQ 6.1, mock SOAP, backend, nginx, pgAdmin. Valores por defecto, sin `.env`. |
 | CI | Todo lo automatizable | GitHub Actions, `ubuntu-latest`, en cada push, PR y tag. |
-| Servidor (VPS) | Demo pública | `docker-compose.prod.yml` con Caddy y HTTPS ([DEPLOY.md](../../DEPLOY.md)). Ahí se verifican TLS, HSTS y la redirección a https. |
+| Servidor (VPS) | Demo pública | `docker-compose.prod.yml` con Caddy y HTTPS. Ahí se verifican TLS, HSTS y la redirección a https. |
 
 ## 5. Datos de prueba
 

@@ -12,7 +12,7 @@ prueba de cada criterio está en [casos-de-prueba.md](casos-de-prueba.md) y su t
 [matriz de trazabilidad](matriz-trazabilidad.md).
 
 > **Origen.** Las historias se reescribieron para esta entrega a partir de las funciones de
-> [ALCANCE.md](../../ALCANCE.md) (F-01 a F-59) y de lo que el sistema hace hoy. El proyecto no tiene
+> `ALCANCE.md` (F-01 a F-59) y de lo que el sistema hace hoy. El proyecto no tiene
 > usuarios reales: son historias plausibles, validadas contra el código y los tests, no relevadas con
 > clientes.
 

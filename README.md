@@ -39,7 +39,7 @@ Spring Boot, el front (nginx) y pgAdmin. Mercado Pago queda en **modo simulado**
   crea 4 estaciones, 20 bicis y un plan sin costo.
 - **Apagar:** `docker compose down` (los datos quedan). Para empezar de cero: `docker compose down -v`.
 
-Las claves por defecto son **solo para desarrollo**. Para un servidor real ver [DEPLOY.md](DEPLOY.md).
+Las claves por defecto son **solo para desarrollo**. Para un servidor real se usa `docker-compose.prod.yml` (Caddy con HTTPS).
 
 ---
 
@@ -73,9 +73,4 @@ levantada con el mismo `docker compose up --build`.
 | Documento | Contenido |
 |---|---|
 | [docs/testing/](docs/testing/) | Plan de pruebas, historias de usuario, casos, matriz de trazabilidad, informe de ejecución, registro de defectos, informe de seguridad, declaración de uso de IA y lecciones aprendidas |
-| [MANUAL-USUARIO.md](MANUAL-USUARIO.md) | Manual de usuario (cliente y panel admin) |
-| [DOCUMENTACION.md](DOCUMENTACION.md) · [COMPONENTES.md](COMPONENTES.md) · [MODULOS.md](MODULOS.md) | Arquitectura, componentes e interfaces |
-| [patrones.md](patrones.md) · [docs/arquitectura/stateful-stateless.md](docs/arquitectura/stateful-stateless.md) | Patrones y justificación stateful / stateless |
-| [PASARELA-MERCADOPAGO.md](PASARELA-MERCADOPAGO.md) | Pagos reales con Mercado Pago (opcional) |
-| [GUIA-CLASE.md](GUIA-CLASE.md) | Abrir la app a los celulares de la clase |
-| [DEPLOY.md](DEPLOY.md) | Subirla a un servidor con HTTPS |
+| [docs/arquitectura/stateful-stateless.md](docs/arquitectura/stateful-stateless.md) | Justificación stateful / stateless |

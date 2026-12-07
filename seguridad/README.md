@@ -53,6 +53,6 @@ informe de seguridad.
 
 ## Lo que no se prueba acá
 
-- **TLS y HSTS:** en local no hay HTTPS. Se verifican en el servidor ([DEPLOY.md](../DEPLOY.md)).
+- **TLS y HSTS:** en local no hay HTTPS. Se verifican en el servidor.
 - **Consola de ActiveMQ con `admin`/`admin`:** el `docker-compose.yml` de desarrollo la deja así y
   solo la expone en `127.0.0.1`. En el servidor la clave sale del `.env`. SEC-08 lo marca como parcial.
