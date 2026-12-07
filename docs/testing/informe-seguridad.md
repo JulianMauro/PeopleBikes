@@ -23,7 +23,9 @@ o altas sin mitigar** → se cumple. **0 secretos sin justificar** → se cumple
 ## 2. Pruebas propias: SEC-01 a SEC-12
 
 `node seguridad/tests-seguridad.mjs` crea sus propios usuarios y prueba cada criterio contra la app
-en Docker. Cada check imprime lo esperado y lo obtenido (ver `resultados.txt`).
+en Docker. Cada check imprime lo esperado y lo obtenido (ver `resultados.txt`). La evidencia guardada
+es la última corrida (06/12, 21:48 hora de Argentina), sobre la app levantada desde un clon limpio con
+el código final; dio lo mismo que las anteriores.
 
 | Criterio | OWASP API 2023 | Qué se prueba | Checks | Resultado |
 |---|---|---|---|---|

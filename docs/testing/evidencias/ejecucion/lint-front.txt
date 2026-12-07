@@ -1,0 +1,6 @@
+cd frontend && npm run lint -- --deny-warnings · 2026-12-07T00:39:24Z · exit 0 (sin avisos ni errores)
+
+
+> frontend@0.0.0 lint
+> oxlint --deny-warnings
+
