@@ -1,4 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/*
+ * Manrope y JetBrains Mono se sirven desde la propia app (@fontsource), como Righteous en
+ * main.tsx. Antes venian de Google Fonts y la CSP del nginx (style-src 'self', font-src 'self')
+ * las bloqueaba: el panel se veia con la fuente del sistema (D-31). Solo los pesos que usa el tema.
+ */
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
 
 /*
  * Tema del panel de administración — "Psicodelia contenida".
