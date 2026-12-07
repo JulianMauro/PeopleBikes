@@ -48,36 +48,50 @@ export function PlanesPage() {
 				</section>
 			)}
 
+			{/*
+			 * "Cómo funciona" sale junto con los planes y no antes: si se pintaba mientras cargaban,
+			 * la lista de planes la empujaba hacia abajo al llegar (Lighthouse medía un CLS de 0,37
+			 * en el celular).
+			 */}
 			{cargando ? (
 				<p className="centrado">Cargando planes…</p>
 			) : (
-				<ComparativaPlanes
-					membresias={membresias}
-					onContratar={(id) => contratar(id, cupon)}
-					contratando={contratando}
-					deshabilitado={Boolean(planVigente)}
-					pendienteId={pagoPendiente?.membresiaId ?? null}
-				/>
+				<>
+					{/* Sin este h2 los nombres de los planes (h3) quedaban colgando del h1. */}
+					<h2 className="solo-lectores">Planes disponibles</h2>
+					<ComparativaPlanes
+						membresias={membresias}
+						onContratar={(id) => contratar(id, cupon)}
+						contratando={contratando}
+						deshabilitado={Boolean(planVigente)}
+						pendienteId={pagoPendiente?.membresiaId ?? null}
+					/>
+					<ComoFunciona pasarela={pasarela} />
+				</>
 			)}
-
-			<section className="tarjeta bloque-explicativo">
-				<h2>Cómo funciona</h2>
-				<ol className="pasos">
-					<li>
-						<strong>Contratá un plan.</strong>{' '}
-						{pasarela === 'MERCADO_PAGO'
-							? 'Lo pagás con Mercado Pago (tarjeta, dinero en cuenta o efectivo) y se activa apenas se acredita.'
-							: 'Se genera un pago pendiente que confirmás desde Mi cuenta.'}
-					</li>
-					<li>
-						<strong>Desbloqueá una bici.</strong> Con el código de la bici, desde Inicio.
-					</li>
-					<li>
-						<strong>Devolvela en cualquier anclaje libre.</strong> Si te pasaste del tiempo incluido, se genera un
-						cargo por minuto extra.
-					</li>
-				</ol>
-			</section>
 		</div>
+	);
+}
+
+function ComoFunciona({ pasarela }: { pasarela: ReturnType<typeof usePasarela> }) {
+	return (
+		<section className="tarjeta bloque-explicativo">
+			<h2>Cómo funciona</h2>
+			<ol className="pasos">
+				<li>
+					<strong>Contratá un plan.</strong>{' '}
+					{pasarela === 'MERCADO_PAGO'
+						? 'Lo pagás con Mercado Pago (tarjeta, dinero en cuenta o efectivo) y se activa apenas se acredita.'
+						: 'Se genera un pago pendiente que confirmás desde Mi cuenta.'}
+				</li>
+				<li>
+					<strong>Desbloqueá una bici.</strong> Con el código de la bici, desde Inicio.
+				</li>
+				<li>
+					<strong>Devolvela en cualquier anclaje libre.</strong> Si te pasaste del tiempo incluido, se genera un
+					cargo por minuto extra.
+				</li>
+			</ol>
+		</section>
 	);
 }

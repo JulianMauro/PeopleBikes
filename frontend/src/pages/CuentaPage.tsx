@@ -75,55 +75,64 @@ export function CuentaPage() {
 					</a>
 				))}
 			</nav>
-			<div className="grilla">
-				<SuscripcionSection
-					membresias={suscripcion.membresias}
-					suscripciones={suscripcion.suscripciones}
-					planVigente={suscripcion.planVigente}
-					pagoPendiente={suscripcion.pagoPendiente}
-					mensaje={suscripcion.mensaje}
-					error={suscripcion.error}
-					contratando={suscripcion.contratando}
-					contratar={contratar}
-					cancelar={suscripcion.cancelar}
-				/>
-				<PagosSection
-					pagos={pagos.pagos}
-					error={pagos.error}
-					procesando={pagos.procesando}
-					pagar={pagarPago}
-					rechazar={rechazarPago}
-				/>
-				<StrikesSection strikes={strikes.strikes} error={strikes.error} />
-				<NotificacionesSection strikes={strikes.strikes} />
-				<ViajesSection />
-				{/*
-				 * El estilo de la app y la sesion. Con sesion iniciada el panel de estilo ya
-				 * no flota sobre el contenido (tapaba botones, como el de contratar el
-				 * ultimo plan): vive aca, en celular y en escritorio. Sin sesion (login,
-				 * registro) sigue flotando. En escritorio comparte la ultima fila con el
-				 * historial de viajes.
-				 */}
-				<section id="ajustes" className="tarjeta ajustes">
-					<h2>Ajustes</h2>
-					<h3>Apariencia</h3>
-					<p className="ayuda">El fondo y el estilo de las tarjetas. Se recuerda en este teléfono.</p>
-					<EstiloOpciones />
-					<h3>Sesión</h3>
-					{usuario && (
-						<p className="ayuda">
-							Entraste como{' '}
-							<strong>
-								{usuario.nombre} {usuario.apellido}
-							</strong>{' '}
-							({usuario.email}).
-						</p>
-					)}
-					<button type="button" className="boton-secundario" onClick={logout}>
-						Cerrar sesión
-					</button>
-				</section>
-			</div>
+			{/*
+			 * Las tarjetas salen todas juntas cuando llega la suscripcion: si se pintaban antes, la
+			 * lista de planes de "Suscripción" crecia al llegar y empujaba a "Pagos" y a las de abajo
+			 * (Lighthouse medía un CLS de 0,36 en el celular).
+			 */}
+			{suscripcion.cargando ? (
+				<p className="centrado">Cargando tu cuenta…</p>
+			) : (
+				<div className="grilla">
+					<SuscripcionSection
+						membresias={suscripcion.membresias}
+						suscripciones={suscripcion.suscripciones}
+						planVigente={suscripcion.planVigente}
+						pagoPendiente={suscripcion.pagoPendiente}
+						mensaje={suscripcion.mensaje}
+						error={suscripcion.error}
+						contratando={suscripcion.contratando}
+						contratar={contratar}
+						cancelar={suscripcion.cancelar}
+					/>
+					<PagosSection
+						pagos={pagos.pagos}
+						error={pagos.error}
+						procesando={pagos.procesando}
+						pagar={pagarPago}
+						rechazar={rechazarPago}
+					/>
+					<StrikesSection strikes={strikes.strikes} error={strikes.error} />
+					<NotificacionesSection strikes={strikes.strikes} />
+					<ViajesSection />
+					{/*
+					 * El estilo de la app y la sesion. Con sesion iniciada el panel de estilo ya
+					 * no flota sobre el contenido (tapaba botones, como el de contratar el
+					 * ultimo plan): vive aca, en celular y en escritorio. Sin sesion (login,
+					 * registro) sigue flotando. En escritorio comparte la ultima fila con el
+					 * historial de viajes.
+					 */}
+					<section id="ajustes" className="tarjeta ajustes">
+						<h2>Ajustes</h2>
+						<h3>Apariencia</h3>
+						<p className="ayuda">El fondo y el estilo de las tarjetas. Se recuerda en este teléfono.</p>
+						<EstiloOpciones />
+						<h3>Sesión</h3>
+						{usuario && (
+							<p className="ayuda">
+								Entraste como{' '}
+								<strong>
+									{usuario.nombre} {usuario.apellido}
+								</strong>{' '}
+								({usuario.email}).
+							</p>
+						)}
+						<button type="button" className="boton-secundario" onClick={logout}>
+							Cerrar sesión
+						</button>
+					</section>
+				</div>
+			)}
 		</div>
 	);
 }

@@ -1,0 +1,4 @@
+# Sin esto, /robots.txt caia en el index.html de la SPA y no era un robots.txt valido.
+# La API no es contenido para buscadores; el resto (ingreso, registro) se puede indexar.
+User-agent: *
+Disallow: /api/
