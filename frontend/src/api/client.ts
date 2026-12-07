@@ -13,9 +13,20 @@ export function getRefreshToken(): string | null {
 	return localStorage.getItem(REFRESH_TOKEN_KEY);
 }
 
+/** Los dos tokens son JWT: tres partes en base64url separadas por puntos. */
+const FORMATO_JWT = /^[\w-]+\.[\w-]+\.[\w-]+$/;
+
+/**
+ * Solo se guarda en el localStorage algo con forma de JWT: si la respuesta trae otra cosa (un
+ * servidor comprometido, un proxy que la cambia), no queda guardada para los pedidos siguientes.
+ */
 export function guardarTokens(auth: AuthResponse): void {
-	localStorage.setItem(ACCESS_TOKEN_KEY, auth.accessToken);
-	localStorage.setItem(REFRESH_TOKEN_KEY, auth.refreshToken);
+	const { accessToken, refreshToken } = auth;
+	if (!FORMATO_JWT.test(accessToken) || !FORMATO_JWT.test(refreshToken)) {
+		throw new Error('La respuesta del servidor no trae una sesión válida.');
+	}
+	localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+	localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
 }
 
 export function limpiarTokens(): void {
