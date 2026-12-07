@@ -96,7 +96,7 @@ mediconecta,com.mediconecta.modulos.reportes.repository,ReporteRepository.PagosP
 mediconecta,com.mediconecta.modulos.reportes.repository,ReporteRepository,63,378,2,8,5,80,3,27,1,24
 mediconecta,com.mediconecta.modulos.reportes.repository,ReporteRepository.ConteoConMasViejo,0,9,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.modulos.reportes.repository,ReporteNegocioRepository.UsuarioFila,0,15,0,0,0,1,0,1,0,1
-mediconecta,com.mediconecta.modulos.reportes.repository,ReporteNegocioRepository,284,416,2,4,5,116,14,26,12,25
+mediconecta,com.mediconecta.modulos.reportes.repository,ReporteNegocioRepository,284,402,2,4,5,113,14,26,12,25
 mediconecta,com.mediconecta.modulos.reportes.service,ReporteOperacionService.Metricas,2,111,1,13,0,12,1,11,0,5
 mediconecta,com.mediconecta.modulos.reportes.service,ReporteSoporteService,33,551,7,19,0,70,10,28,5,20
 mediconecta,com.mediconecta.modulos.reportes.service,ReporteComercialService,50,627,12,26,6,88,10,31,1,21
@@ -166,15 +166,16 @@ mediconecta,com.mediconecta.modulos.migracion.service.importador,ImportadorBicic
 mediconecta,com.mediconecta.modulos.migracion.service.importador,ImportadorBicicletas.Destino,0,47,0,6,0,5,0,7,0,4
 mediconecta,com.mediconecta.modulos.migracion.service.importador,ImportadorEstaciones,8,155,3,17,1,35,4,12,1,5
 mediconecta,com.mediconecta.modulos.migracion.service.importador,ImportadorUsuarios,22,494,12,52,4,102,12,39,0,19
-mediconecta,com.mediconecta.modulos.membresia.service,VencimientoSuscripcionService,0,245,0,28,0,52,0,21,0,7
+mediconecta,com.mediconecta.modulos.membresia.service,VencimientoSuscripcionService,0,217,0,24,0,44,0,18,0,6
 mediconecta,com.mediconecta.modulos.membresia.service,SuscripcionUsuarioService,0,208,0,16,0,45,0,16,0,8
 mediconecta,com.mediconecta.modulos.membresia.service,MembresiaService,0,269,0,8,0,56,0,16,0,12
 mediconecta,com.mediconecta.modulos.membresia.service,VencimientoSuscripcionService.Resultado,0,12,0,0,0,1,0,1,0,1
+mediconecta,com.mediconecta.modulos.membresia.service,VencimientoSuscripcionJob,0,36,0,4,0,11,0,5,0,3
 mediconecta,com.mediconecta.modulos.flota.controller,BicicletaController,38,14,0,0,6,4,5,2,5,2
 mediconecta,com.mediconecta.modulos.chatP2P.dto,ChatMensajeResponse,0,62,0,0,0,16,0,3,0,3
 mediconecta,com.mediconecta.modulos.chatP2P.dto,ChatMensajeRequest,0,6,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.mensajeria.config,JmsConfig,2,72,3,3,0,17,3,4,0,4
-mediconecta,com.mediconecta.mensajeria.config,TopicoConfig,0,49,0,0,0,14,0,3,0,3
+mediconecta,com.mediconecta.mensajeria.config,TopicoConfig,0,58,0,0,0,16,0,3,0,3
 mediconecta,com.mediconecta.modulos.chatP2P.service,ChatService,15,197,2,14,2,44,4,16,2,10
 mediconecta,com.mediconecta.modulos.soporte.entity,AccionSoporte,0,52,0,0,0,19,0,10,0,10
 mediconecta,com.mediconecta.modulos.soporte.entity,TipoAccionSoporte,0,39,0,0,0,7,0,1,0,1
@@ -271,7 +272,7 @@ mediconecta,com.mediconecta.modulos.reportes.dto,Indicador,0,101,0,12,0,15,0,12,
 mediconecta,com.mediconecta.modulos.reportes.dto,ResumenResponse.Ahora,0,24,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.modulos.reportes.dto,PuntoSerie,0,9,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.modulos.reportes.dto,FilaRanking,0,12,0,0,0,1,0,1,0,1
-mediconecta,com.mediconecta.modulos.reportes.dto,OperacionResponse,0,18,0,0,0,1,0,1,0,1
+mediconecta,com.mediconecta.modulos.reportes.dto,OperacionResponse,0,106,5,7,0,10,5,5,0,4
 mediconecta,com.mediconecta.modulos.reportes.dto,ResumenResponse,0,21,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.modulos.strike.entity,EstadoStrike,0,21,0,0,0,4,0,1,0,1
 mediconecta,com.mediconecta.modulos.strike.entity,Strike,8,52,1,1,1,21,1,11,0,11

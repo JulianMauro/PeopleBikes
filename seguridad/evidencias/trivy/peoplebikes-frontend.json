@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a24dd1-eda1-7887-a2ac-e43b388863bb",
-  "CreatedAt": "2026-12-07T00:05:33.217560459Z",
-  "ArtifactID": "sha256:39269c00d63b781dddbd5bb9e334957d25eb1dfe2e192284b4a22f171d5772a1",
+  "ReportID": "01a24e76-0207-7be5-a796-00c999c060a9",
+  "CreatedAt": "2026-12-07T03:04:46.343782047Z",
+  "ArtifactID": "sha256:7e91c201c5fc327c01462e5b58e0b65d1119598ce4081c5989b0de2d33b29960",
   "ArtifactName": "peoplebikes-frontend",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 80658944,
+    "Size": 81545728,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:971ad9b3c07b20f7e904532877b73a532e2d575d80e10d5afe1a5dc4a59eca00",
+    "ImageID": "sha256:cfe6ac35abf9617c51bd342f7ee5d6d824cdbfe9f99382ea94dc8ab58574aef0",
     "DiffIDs": [
       "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
       "sha256:280ac48ffb23b2a6a514555160c4f0347c1711057102f1d5511eb85f687d444f",
@@ -24,21 +24,21 @@
       "sha256:152a5a0b288b44ba0ec5eb9bbcd09abbbdd1ee8178f6d61f51a956a545cd7985",
       "sha256:acd83312974651a24ba62db1786cc2c1d1218322937918e65fb3bdc7fc20d77a",
       "sha256:f4a22bd1191b7ae578d70d14bf02acacb0a2ce804299149f3578c51aff739ce4",
-      "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e",
-      "sha256:7a350480b404d4e3dbe4dcfb4e23f6eb86a43faa31a31ca258391e9b7ac81cb5",
-      "sha256:b45a2587daf5cee63f6475a8f34ed0d92f56d3f5e4c3f6635033f4688684151c",
-      "sha256:6bcf21774ba713a37bff3ffa723352e166780fead515963fd6989812d272dd0d"
+      "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3",
+      "sha256:68d8da73792987458daac8c0c0a904909edac4a79d4141bc2eabb6be82cf6892",
+      "sha256:f6da4ce521b19846f82011bcdd50e63c3e43099dd436dd89f5d9f019a046ce70",
+      "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
     ],
     "RepoTags": [
       "peoplebikes-frontend:latest"
     ],
     "RepoDigests": [
-      "peoplebikes-frontend@sha256:971ad9b3c07b20f7e904532877b73a532e2d575d80e10d5afe1a5dc4a59eca00"
+      "peoplebikes-frontend@sha256:cfe6ac35abf9617c51bd342f7ee5d6d824cdbfe9f99382ea94dc8ab58574aef0"
     ],
     "Reference": "peoplebikes-frontend:latest",
     "ImageConfig": {
       "architecture": "arm64",
-      "created": "2026-12-07T00:03:01.387167625Z",
+      "created": "2026-12-07T02:57:45.894268547Z",
       "history": [
         {
           "created": "2026-11-05T18:00:31Z",
@@ -153,33 +153,33 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-06T23:23:35Z",
+          "created": "2026-12-07T00:33:40Z",
           "created_by": "RUN /bin/sh -c apk upgrade --no-cache # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-06T23:23:35Z",
+          "created": "2026-12-07T00:33:40Z",
           "created_by": "ARG NGINX_CONF=nginx.conf",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-06T23:23:35Z",
+          "created": "2026-12-07T00:33:40Z",
           "created_by": "COPY nginx.conf /etc/nginx/conf.d/default.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-06T23:40:19Z",
+          "created": "2026-12-07T00:33:40Z",
           "created_by": "COPY nginx-headers.conf /etc/nginx/snippets/headers.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T00:03:01Z",
+          "created": "2026-12-07T02:57:45Z",
           "created_by": "COPY /app/dist /usr/share/nginx/html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T00:03:01Z",
+          "created": "2026-12-07T02:57:45Z",
           "created_by": "EXPOSE [80/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -197,10 +197,10 @@
           "sha256:152a5a0b288b44ba0ec5eb9bbcd09abbbdd1ee8178f6d61f51a956a545cd7985",
           "sha256:acd83312974651a24ba62db1786cc2c1d1218322937918e65fb3bdc7fc20d77a",
           "sha256:f4a22bd1191b7ae578d70d14bf02acacb0a2ce804299149f3578c51aff739ce4",
-          "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e",
-          "sha256:7a350480b404d4e3dbe4dcfb4e23f6eb86a43faa31a31ca258391e9b7ac81cb5",
-          "sha256:b45a2587daf5cee63f6475a8f34ed0d92f56d3f5e4c3f6635033f4688684151c",
-          "sha256:6bcf21774ba713a37bff3ffa723352e166780fead515963fd6989812d272dd0d"
+          "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3",
+          "sha256:68d8da73792987458daac8c0c0a904909edac4a79d4141bc2eabb6be82cf6892",
+          "sha256:f6da4ce521b19846f82011bcdd50e63c3e43099dd436dd89f5d9f019a046ce70",
+          "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
         ]
       },
       "config": {
@@ -277,23 +277,23 @@
       },
       {
         "Size": 10006528,
-        "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-        "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+        "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+        "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
       },
       {
         "Size": 6144,
-        "Digest": "sha256:5974b407e5964f46774a4d258170fffc8671c9887311646df295fecbfa006733",
-        "DiffID": "sha256:7a350480b404d4e3dbe4dcfb4e23f6eb86a43faa31a31ca258391e9b7ac81cb5"
+        "Digest": "sha256:150c40a4c618802d7c55411db9eb11d2ebdfdcb595d482d9fb3686fd32520f3b",
+        "DiffID": "sha256:68d8da73792987458daac8c0c0a904909edac4a79d4141bc2eabb6be82cf6892"
       },
       {
         "Size": 5632,
-        "Digest": "sha256:e79d430347affe25e06f6e45047a454fe882580fece952abfb3ec3797fb68c22",
-        "DiffID": "sha256:b45a2587daf5cee63f6475a8f34ed0d92f56d3f5e4c3f6635033f4688684151c"
+        "Digest": "sha256:795af01a753fd4e45881526c94fee8ac6bd60840605eea04b9d858b36382165a",
+        "DiffID": "sha256:f6da4ce521b19846f82011bcdd50e63c3e43099dd436dd89f5d9f019a046ce70"
       },
       {
-        "Size": 1482240,
-        "Digest": "sha256:1d0f56eed82678657d7b4df60c65032115612d14f7aeaf2f3a719a4283230844",
-        "DiffID": "sha256:6bcf21774ba713a37bff3ffa723352e166780fead515963fd6989812d272dd0d"
+        "Size": 2369024,
+        "Digest": "sha256:1cb7586c988561c4f7307ffb92ca9796d297be2e27c3d72935cae508bf3d1e99",
+        "DiffID": "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
       }
     ]
   },
@@ -562,8 +562,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:be29b961eb735e3e12673b643c9260e04ec8b4ea",
           "Digests": [
@@ -635,8 +635,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:82d2829dabebff54ce9c63b6ab93fdeb37f82a2d",
           "Digests": [
@@ -675,8 +675,8 @@
             "busybox@1.37.0-r32"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:36eac88ef113ae72247cc13aa39ede31a5a7158e",
           "Digests": [
@@ -1208,8 +1208,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:5c6568be33a0795d22245534524299903f8b4073",
           "Digests": [
@@ -1351,8 +1351,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:397b22112f50b2e6ff57947b4c671e0043d629f5",
           "Digests": [
@@ -1510,8 +1510,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:db44684cc96e81aba033a32ad0dfdcc685dc262d",
           "Digests": [
@@ -1990,8 +1990,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:85ac31a1aec0c5090830b223585160b43a8d84d6",
           "Digests": [
@@ -2591,8 +2591,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:17d7a1707415a45517fb18512680997f716ad9ce",
           "Digests": [
@@ -3306,8 +3306,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:cd2fe0c15b38d1f3797312fe116c3c8439609c31",
           "Digests": [
@@ -4015,8 +4015,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:69ef9c920bcd8cb09d3f06b7b72af1a42d7418ae",
           "Digests": [
@@ -4050,8 +4050,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:7009c8146f90855e208cdf0b60f35df08bfec1c3",
           "Digests": [
@@ -4086,8 +4086,8 @@
             "musl@1.2.6-r3"
           ],
           "Layer": {
-            "Digest": "sha256:bffa28e5e70026f7b2a3a115e09e64e0b9bf14076c9a4c58ba4035991492b844",
-            "DiffID": "sha256:dc6d81e384258d47ea4618fe0724a2ebe7bf25043ff9fa4b0b3d0d442581e95e"
+            "Digest": "sha256:75c89d4dd6e554d6e05b003fda1926ed4b431ddbd7863f6a51dcd512f1062d36",
+            "DiffID": "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3"
           },
           "Digest": "sha1:31be33a7c656bfe5910979c987d78bc2844ee214",
           "Digests": [

@@ -1,13 +1,13 @@
 PIT 1.30.2 · bash ./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage · clases: com.mediconecta.modulos.*.service.*
-Finished at: 2026-12-06T22:15:25-03:00
+Finished at: 2026-12-07T00:15:03-03:00
 
 - Statistics
 ================================================================================
->> Line Coverage (for mutated classes only): 2826/2936 (96%)
->> 427 tests examined
+>> Line Coverage (for mutated classes only): 2829/2939 (96%)
+>> 429 tests examined
 >> Generated 1497 mutations Killed 1313 (88%)
 >> Mutations with no coverage 78. Test strength 93%
->> Ran 2968 tests (1.98 tests per mutation)
+>> Ran 2929 tests (1.96 tests per mutation)
 
 - Timings
 ================================================================================
@@ -15,6 +15,6 @@ Finished at: 2026-12-06T22:15:25-03:00
 > scan classpath : < 1 second
 > coverage and dependency analysis : 1 minutes and 2 seconds
 > build mutation tests : < 1 second
-> run mutation analysis : 5 minutes and 15 seconds
+> run mutation analysis : 5 minutes and 31 seconds
 --------------------------------------------------------------------------------
-> Total  : 6 minutes and 18 seconds
+> Total  : 6 minutes and 35 seconds
