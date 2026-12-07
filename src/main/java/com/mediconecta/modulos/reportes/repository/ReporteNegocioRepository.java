@@ -67,23 +67,43 @@ public class ReporteNegocioRepository {
 
 	// ---------- comercial ----------
 
+	/*
+	 * Las consultas de pagos y de suscripciones comparten las columnas y cambian solo la condicion.
+	 * Cada una es una constante completa: ningun texto se arma en tiempo de ejecucion, y los valores
+	 * (fechas, estados) van siempre como parametros.
+	 */
+	private static final String PAGOS = """
+			select p.id, p.monto, p.concepto, p.estado, p.fechaCreacion, p.fechaResolucion, m.id, m.nombre, u.id
+			from Pago p join p.usuario u left join p.membresia m
+			where (:incluirPrueba = true or u.esPrueba = false)
+			""";
+	private static final String PAGOS_RESUELTOS = PAGOS
+			+ "and p.estado in :estados and p.fechaResolucion >= :desde and p.fechaResolucion < :hasta";
+	private static final String PAGOS_PENDIENTES = PAGOS + "and p.estado in :estados";
+
+	private static final String SUSCRIPCIONES = """
+			select s.id, u.id, m.id, m.nombre, s.fechaInicio, s.fechaFin, s.estado
+			from SuscripcionUsuario s join s.usuario u join s.membresia m
+			where (:incluirPrueba = true or u.esPrueba = false)
+			""";
+	private static final String SUSCRIPCIONES_INICIADAS = SUSCRIPCIONES
+			+ "and s.fechaInicio >= :desde and s.fechaInicio < :hasta";
+	private static final String SUSCRIPCIONES_QUE_VENCEN = SUSCRIPCIONES
+			+ "and s.fechaFin >= :desde and s.fechaFin < :hasta "
+			+ "and s.estado <> com.mediconecta.modulos.membresia.entity.EstadoSuscripcion.CANCELADA";
+
 	/** Pagos que se resolvieron (pagados o rechazados) en el rango: por fechaResolucion, no por creacion. */
 	public List<PagoFila> pagosResueltosEntre(Instant desde, Instant hasta, boolean incluirPrueba) {
-		return pagos("p.estado in :estados and p.fechaResolucion >= :desde and p.fechaResolucion < :hasta", desde, hasta,
-				List.of(EstadoPago.PAGADO, EstadoPago.RECHAZADO), incluirPrueba);
+		return pagos(PAGOS_RESUELTOS, desde, hasta, List.of(EstadoPago.PAGADO, EstadoPago.RECHAZADO), incluirPrueba);
 	}
 
 	public List<PagoFila> pagosPendientes(boolean incluirPrueba) {
-		return pagos("p.estado in :estados", null, null, List.of(EstadoPago.PENDIENTE), incluirPrueba);
+		return pagos(PAGOS_PENDIENTES, null, null, List.of(EstadoPago.PENDIENTE), incluirPrueba);
 	}
 
-	private List<PagoFila> pagos(String condicion, Instant desde, Instant hasta, Collection<EstadoPago> estados,
+	private List<PagoFila> pagos(String consulta, Instant desde, Instant hasta, Collection<EstadoPago> estados,
 			boolean incluirPrueba) {
-		var q = em.createQuery("""
-				select p.id, p.monto, p.concepto, p.estado, p.fechaCreacion, p.fechaResolucion, m.id, m.nombre, u.id
-				from Pago p join p.usuario u left join p.membresia m
-				where %s and (:incluirPrueba = true or u.esPrueba = false)
-				""".formatted(condicion), Object[].class)
+		var q = em.createQuery(consulta, Object[].class)
 				.setParameter("estados", estados)
 				.setParameter("incluirPrueba", incluirPrueba);
 		if (desde != null) {
@@ -96,21 +116,16 @@ public class ReporteNegocioRepository {
 	}
 
 	public List<SuscripcionFila> suscripcionesIniciadasEntre(Instant desde, Instant hasta, boolean incluirPrueba) {
-		return suscripciones("s.fechaInicio >= :desde and s.fechaInicio < :hasta", desde, hasta, incluirPrueba);
+		return suscripciones(SUSCRIPCIONES_INICIADAS, desde, hasta, incluirPrueba);
 	}
 
 	/** Las que vencen en el rango (por fechaFin), sin las canceladas: una cancelacion no es un vencimiento. */
 	public List<SuscripcionFila> suscripcionesQueVencenEntre(Instant desde, Instant hasta, boolean incluirPrueba) {
-		return suscripciones("s.fechaFin >= :desde and s.fechaFin < :hasta and s.estado <> com.mediconecta.modulos.membresia.entity.EstadoSuscripcion.CANCELADA",
-				desde, hasta, incluirPrueba);
+		return suscripciones(SUSCRIPCIONES_QUE_VENCEN, desde, hasta, incluirPrueba);
 	}
 
-	private List<SuscripcionFila> suscripciones(String condicion, Instant desde, Instant hasta, boolean incluirPrueba) {
-		return em.createQuery("""
-				select s.id, u.id, m.id, m.nombre, s.fechaInicio, s.fechaFin, s.estado
-				from SuscripcionUsuario s join s.usuario u join s.membresia m
-				where %s and (:incluirPrueba = true or u.esPrueba = false)
-				""".formatted(condicion), Object[].class)
+	private List<SuscripcionFila> suscripciones(String consulta, Instant desde, Instant hasta, boolean incluirPrueba) {
+		return em.createQuery(consulta, Object[].class)
 				.setParameter("desde", desde)
 				.setParameter("hasta", hasta)
 				.setParameter("incluirPrueba", incluirPrueba)
