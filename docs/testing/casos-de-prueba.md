@@ -20,8 +20,8 @@ Media (HU-08, HU-10, HU-12, HU-15, HU-16), Could = Baja (HU-14, HU-17, HU-18).
 | **Negativos + borde** | **77** | **74,0 %** |
 | **Total** | **104** | 100 % |
 
-**Resultado:** 102 pasan; 2 fallan, los dos por defectos abiertos de la Parte A: CP-103 (D-27) y CP-104
-(D-28).
+**Resultado:** pasan los 104. CP-103 (D-27) y CP-104 (D-28) fallaban por defectos de la Parte A; se
+arreglaron en esta entrega y ahora tienen un test del backend.
 
 Los 104 casos tienen al menos un test automatizado. Estos lo hacen solo en parte o de costado:
 
@@ -31,7 +31,6 @@ Los 104 casos tienen al menos un test automatizado. Estos lo hacen solo en parte
   (cuenta bloqueada).
 - Cobertura indirecta: CP-009 (solo el script de seguridad, sin test de backend), CP-053 (geocoding
   mockeado) y CP-085 (es una parte de otro test).
-- CP-103 y CP-104 se reproducen con un script HTTP contra la app levantada, no con un test del backend.
 
 El detalle está en cada caso.
 
@@ -264,8 +263,8 @@ El detalle está en cada caso.
 - **Datos:** el id del pago de A y un id que no existe (999999999).
 - **Pasos:** 1. B pide los dos (`GET /api/pagos/{id}`). 2. B confirma los dos.
 - **Resultado esperado:** la misma respuesta en los dos casos, para que B no pueda saber qué pagos existen.
-- **Resultado obtenido:** **falla**: 403 para el pago de A y 404 para el inexistente, en los dos pasos (D-28).
-- **Automatizado:** script HTTP · `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh` (salida en `D-28-salida.txt`)
+- **Resultado obtenido:** pasa. Antes del arreglo de D-28 daba 403 para el pago de A y 404 para el inexistente.
+- **Automatizado:** sí · `PagoServiceTest#aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno`; `PagoServiceTest#aUnAdminUnPagoInexistenteLeDa404`; script HTTP `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh`
 - **Defecto:** D-28
 
 ### CP-027 · Estados que no vuelven atrás
@@ -714,8 +713,8 @@ El detalle está en cada caso.
 - **Datos:** el id del ticket.
 - **Pasos:** 1. Los dos mandan `PATCH /api/tickets/{id}/tomar` al mismo tiempo. 2. Repetir con 20 tickets.
 - **Resultado esperado:** en cada ticket, uno recibe 200 y el otro 409; el ticket queda asignado al que recibió 200.
-- **Resultado obtenido:** **falla**: en 19 de 20 tickets los dos recibieron 200 y cada respuesta decía que el ticket era suyo; queda asignado a uno solo (D-27).
-- **Automatizado:** script HTTP · `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh` (salida en `D-27-salida.txt`)
+- **Resultado obtenido:** pasa. Antes del arreglo de D-27, en 19 de 20 tickets los dos recibían 200.
+- **Automatizado:** sí · `TomarTicketConcurrenteTest#siDosAdminsLoTomanALaVezUnoRecibe200YElOtro409`; script HTTP `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh`
 - **Defecto:** D-27
 
 ## HU-14 · Sugerencia de respuesta con IA

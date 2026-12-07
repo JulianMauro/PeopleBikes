@@ -12,12 +12,12 @@ de los tests) y corrió en las corridas finales del [informe de ejecución](info
 | | Criterios | % |
 |---|---|---|
 | Con al menos un test automatizado | 76 de 76 | 100 % |
-| Pasan | 74 | 97,4 % |
-| Fallan | 2 (HU-05.3 en parte y HU-13.6) | 2,6 % |
+| Pasan | 76 | 100 % |
+| Fallan | 0 | 0 % |
 
-Los dos que fallan son de historias **Must** y de módulos de la Parte A: D-27 (dos admins toman el mismo
-ticket a la vez) y D-28 (un pago inexistente responde distinto que uno ajeno). Están registrados,
-reproducidos con un script, y falta avisarle al responsable de la Parte A. Con ellos abiertos **no se cumple** el
+Dos criterios **Must** fallaban por defectos de la Parte A: D-27 (dos admins toman el mismo ticket a
+la vez, HU-13.6) y D-28 (un pago inexistente respondía distinto que uno ajeno, HU-05.3). Se arreglaron
+en esta entrega, cada uno en su commit y con un test que falla sin el arreglo; con eso se cumple el
 criterio de salida "ningún criterio Must fallado" del [plan de pruebas](plan-de-pruebas.md).
 
 ## Cómo leer las columnas
@@ -67,7 +67,7 @@ Los tests E2E (uno por archivo):
 | HU-04.4 | negativo | CP-023 | SEC-12 («Contratar mandando precio, monto, estado y usuarioId de más») | seguridad | Sí | Pasa | — |
 | HU-05.1 | positivo | CP-024 | `e2e/tests/02-contratar-plan.spec.ts` («un cliente contrata un plan, lo paga y queda con la suscripción activa»); `PagoServiceTest#unPlanPagadoConOtroVigenteArrancaCuandoTerminaElVigente`; `MercadoPagoServiceTest#unPagoAprobadoPorElMontoCorrectoSeConfirma`; Postman: «Confirmar el pago (HU-05.1)» | E2E, unitario, contrato | Sí | Pasa | — |
 | HU-05.2 | borde | CP-025 | `PagoServiceTest#confirmarDosVecesElMismoPagoDePlanCreaUnaSolaSuscripcion`; Postman: «Confirmar el mismo pago otra vez (HU-05.2)», «El plan se activó una sola vez (HU-05.2)» | unitario, contrato | Sí | Pasa | — |
-| HU-05.3 | negativo | CP-026, CP-104 | `PagoServiceTest#nadieOperaSobreElPagoDeOtroSalvoUnAdmin`; SEC-04 («A pide el pago de B», «A intenta rechazar el pago de B»); `MercadoPagoServiceTest#noSePagaUnPagoAjeno`; `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh` | unitario, seguridad | **Ampliado**: misma respuesta si el pago no existe | **Falla en parte**: el pago ajeno da 403 y el inexistente 404 | D-28 |
+| HU-05.3 | negativo | CP-026, CP-104 | `PagoServiceTest#nadieOperaSobreElPagoDeOtroSalvoUnAdmin`; `PagoServiceTest#aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno`; `PagoServiceTest#aUnAdminUnPagoInexistenteLeDa404`; SEC-04 («A pide el pago de B», «A intenta rechazar el pago de B»); `MercadoPagoServiceTest#noSePagaUnPagoAjeno`; `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh` | unitario, seguridad | **Ampliado**: misma respuesta si el pago no existe | Pasa (fallaba en parte por D-28: el pago ajeno daba 403 y el inexistente 404) | D-28 |
 | HU-05.4 | negativo | CP-027, CP-028 | `PagoServiceTest#unPagoRechazadoNoSePuedeConfirmar`; `PagoServiceTest#unPagoAnuladoNoSePuedeConfirmar`; `PagoServiceTest#unPagoReembolsadoNoVuelveAPagado` | unitario | Sí (por la confirmación manual; si lo aprueba Mercado Pago no hay 409: se ignora y queda en el log) | Pasa | — |
 | HU-05.5 | negativo | CP-029 | `MercadoPagoServiceTest#siMercadoPagoNoRespondeElCheckoutDa503YElPagoSigueIntacto`; `MercadoPagoServiceTest#elTimeoutDelClienteEsDeCincoSegundos` | unitario | Sí | Pasa | D-03 |
 | HU-05.6 | negativo | CP-030, CP-031 | `FirmaWebhookMercadoPagoTest#siCambiaElIdLaFirmaYaNoSirve`; `FirmaWebhookMercadoPagoTest#sinHeaderNoPasa`; `MercadoPagoServiceTest#unPagoAprobadoPorOtroMontoNoSeConfirma` | unitario | Sí. El 401 que devuelve `MercadoPagoController` con firma inválida no tiene test; sin secreto configurado la firma no se valida (el pago se vuelve a consultar en MP igual) | Pasa | — |
@@ -106,7 +106,7 @@ Los tests E2E (uno por archivo):
 | HU-13.3 | negativo | CP-075 | `TicketServiceTest#tomarUnTicketYaTomadoDevuelve409` | unitario | **Corregido el título**: el caso simultáneo pasó a HU-13.6 | Pasa | — |
 | HU-13.4 | negativo | CP-076 | `ResilienciaMensajeriaTest#conElBrokerApagadoElTicketSeCreaYElAvisoLlegaCuandoVuelve` | integración | Sí | Pasa | D-01 |
 | HU-13.5 | borde | CP-077, CP-078 | `IdempotenciaYETagTest#repetirElPedidoConLaMismaClaveCreaUnSoloTicketYDaLaMismaRespuesta` | integración | Sí | Pasa | — |
-| HU-13.6 | borde | CP-103 | `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh` (dos `PATCH /tomar` en paralelo, 20 veces) | seguridad (HTTP contra la app) | **Nuevo**: separado de HU-13.3 | **Falla**: los dos admins reciben 200 en 19 de 20 intentos | D-27 |
+| HU-13.6 | borde | CP-103 | `TomarTicketConcurrenteTest#siDosAdminsLoTomanALaVezUnoRecibe200YElOtro409` (dos transacciones reales contra H2); `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh` (dos `PATCH /tomar` en paralelo, 25 veces) | integración, seguridad (HTTP contra la app) | **Nuevo**: separado de HU-13.3 | Pasa (antes del arreglo de D-27, los dos admins recibían 200 en 19 de 20 intentos) | D-27 |
 | HU-14.1 | positivo | CP-079 | `SugerenciaServiceTest#devuelveElBorradorDeLaIA`; `SugerenciaEnVivoTest#respondeSoloSobreElServicio` (corre solo con `PROBAR_IA=si`) | unitario, integración | Sí. Que el borrador se pueda editar es del front y no tiene test | Pasa | — |
 | HU-14.2 | negativo | CP-080 | `SugerenciaServiceTest#elTextoDelTicketNoSeMezclaConLasInstrucciones`; `SugerenciaServiceTest#unaRespuestaManipuladaOVaciaNoSeMuestra`; `SugerenciaServiceTest#fueraDeTemaAvisaAlAdminAunqueLaIAHayaEscritoAlgo` | unitario | Sí | Pasa | — |
 | HU-14.3 | negativo | CP-081 | `SugerenciaServiceTest#unAdminNoPuedePedirSugerenciasDelTicketDeOtro`; `SugerenciaServiceTest#unTicketSinTomarNoTieneSugerencias` | unitario | **Precisado**: 403 si lo tomó otro admin, 409 si nadie lo tomó | Pasa | — |
@@ -138,9 +138,9 @@ hace. En todos los casos la app estaba bien y se corrigió la historia:
 - **Precisados** (no estaban mal, pero no decían el código o el dato a mirar): HU-10.4, HU-11.3, HU-12.3,
   HU-14.3, HU-14.4, HU-15.2, HU-16.3 y HU-17.2.
 - **Separado**: HU-13.3 decía "a la vez" en el título y describía un caso de uno después del otro. El caso
-  secuencial quedó en HU-13.3 y el simultáneo pasó a HU-13.6, que falla (D-27).
+  secuencial quedó en HU-13.3 y el simultáneo pasó a HU-13.6, que fallaba (D-27, ya arreglado).
 - **Ampliado**: HU-05.3 ahora pide la misma respuesta para un pago ajeno y uno inexistente, como ya hace
-  la app con los usuarios. Falla en parte (D-28).
+  la app con los usuarios. Fallaba en parte (D-28, ya arreglado).
 
 ## Partes de un criterio que ningún test verifica
 
@@ -157,7 +157,6 @@ Todos los criterios tienen un test. Lo que sigue son las partes que no, y dónde
 | HU-08.3 | Que con 2 penalizaciones activas se pueda sacar una bici (hoy se prueba que no se bloquee) | `ViajeServiceTest` |
 | HU-09.4 | Timeout real y error de red de `GeocodingService` | Test con `HttpServer` local, como `RegistroMunicipalClienteTest` |
 | HU-12.2 | Que, si el destino es una estación, el lote quede sin mover ninguna bici cuando una no entra (rollback contra una base) | `@SpringBootTest` con H2, como `IdempotenciaYETagTest` |
-| HU-13.6 | Un test automatizado de concurrencia en el backend (hoy lo reproduce un script HTTP) | `@SpringBootTest` con dos hilos, junto con el arreglo de D-27 |
 | HU-14.1 | Que el borrador se pueda editar antes de mandarlo (front) | E2E con la IA simulada, o prueba manual |
 | HU-15.1 | "Una sola vez" contra la consulta real `vencidasAl` | `@SpringBootTest` con H2 o `@DataJpaTest` del repositorio |
 
