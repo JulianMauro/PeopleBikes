@@ -71,11 +71,14 @@ function useIndicador(pathname: string) {
 }
 
 export function Nav() {
-	const { usuario, logout } = useAuth();
+	const { usuario, cargando, logout } = useAuth();
 	const { pathname } = useLocation();
 	const { railRef, caja } = useIndicador(pathname);
 
-	if (!usuario) return null;
+	// Mientras se valida la sesion guardada, una barra vacia del mismo alto: si no, la barra
+	// aparecia despues del primer pintado y empujaba toda la pagina 72 px hacia abajo
+	// (Lighthouse lo medía como salto de diseño en todas las pantallas con sesion).
+	if (!usuario) return cargando ? <div className="nav" aria-hidden="true" /> : null;
 
 	const esAdmin = esPersonal(usuario.rol);
 
