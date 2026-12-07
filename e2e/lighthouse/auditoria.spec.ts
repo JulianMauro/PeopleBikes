@@ -1,5 +1,5 @@
 import { chromium, type BrowserContext } from '@playwright/test';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test, expect } from '../tests/helpers/fixtures';
@@ -45,7 +45,7 @@ interface Resultado {
 	fallas: Record<string, string[]>;
 }
 
-const resultados: Resultado[] = [];
+const GRUPOS = ['publica', 'cliente', 'panel'];
 
 async function navegadorConDepuracion(): Promise<{ contexto: BrowserContext; cerrar: () => Promise<void> }> {
 	const perfil = mkdtempSync(path.join(tmpdir(), 'lighthouse-'));
@@ -65,69 +65,79 @@ async function navegadorConDepuracion(): Promise<{ contexto: BrowserContext; cer
 	};
 }
 
-async function auditar(grupo: string, rutas: string[]): Promise<void> {
+/** Para repetir solo algunas pantallas: LIGHTHOUSE_RUTAS=/admin/pagos,/planes */
+const SOLO = process.env.LIGHTHOUSE_RUTAS?.split(',');
+
+async function auditar(grupo: string, todas: string[]): Promise<void> {
+	const rutas = SOLO ? todas.filter((r) => SOLO.includes(r)) : todas;
 	const { default: lighthouse } = await import('lighthouse');
 	const { default: configEscritorio } = await import('lighthouse/core/config/desktop-config.js');
 	mkdirSync(INFORMES, { recursive: true });
+	const resultados: Resultado[] = [];
 
-	for (const ruta of rutas) {
-		for (const formato of FORMATOS) {
-			const corrida = await lighthouse(
-				BASE + ruta,
-				{
-					port: PUERTO,
-					hostname: '127.0.0.1',
-					output: 'html',
-					logLevel: 'error',
-					disableStorageReset: true,
-					onlyCategories: [...CATEGORIAS],
-				},
-				formato === 'escritorio' ? configEscritorio : undefined,
-			);
-			if (!corrida) throw new Error(`Lighthouse no devolvio resultado para ${ruta}`);
-			const { lhr } = corrida;
+	// Cada grupo deja sus resultados en un archivo y rehace el resumen con los que haya: si un
+	// test falla, Playwright reinicia el worker y lo que estuviera en memoria se perderia.
+	try {
+		for (const ruta of rutas) {
+			for (const formato of FORMATOS) {
+				const corrida = await lighthouse(
+					BASE + ruta,
+					{
+						port: PUERTO,
+						hostname: '127.0.0.1',
+						output: 'html',
+						logLevel: 'error',
+						disableStorageReset: true,
+						onlyCategories: [...CATEGORIAS],
+					},
+					formato === 'escritorio' ? configEscritorio : undefined,
+				);
+				if (!corrida) throw new Error(`Lighthouse no devolvio resultado para ${ruta}`);
+				const { lhr } = corrida;
 
-			// Si la sesion no llego a la pestaña de Lighthouse, la app redirige al login y se
-			// estaria midiendo otra pantalla.
-			expect(new URL(lhr.finalDisplayedUrl).pathname, `${ruta} terminó en otra página`).toBe(ruta);
+				// Si la sesion no llego a la pestaña de Lighthouse, la app redirige al login y se
+				// estaria midiendo otra pantalla.
+				expect(new URL(lhr.finalDisplayedUrl).pathname, `${ruta} terminó en otra página`).toBe(ruta);
 
-			const puntajes: Record<string, number | null> = {};
-			const fallas: Record<string, string[]> = {};
-			for (const categoria of CATEGORIAS) {
-				const c = lhr.categories[categoria];
-				puntajes[categoria] = c.score === null ? null : Math.round(c.score * 100);
-				fallas[categoria] = c.auditRefs
-					.filter((ref) => ref.weight > 0)
-					.map((ref) => lhr.audits[ref.id])
-					.filter((a) => a.score !== null && a.score < 1)
-					.map((a) => `${a.id}: ${a.title}`);
+				const puntajes: Record<string, number | null> = {};
+				const fallas: Record<string, string[]> = {};
+				for (const categoria of CATEGORIAS) {
+					const c = lhr.categories[categoria];
+					puntajes[categoria] = c.score === null ? null : Math.round(c.score * 100);
+					fallas[categoria] = c.auditRefs
+						.filter((ref) => ref.weight > 0)
+						.map((ref) => lhr.audits[ref.id])
+						.filter((a) => a.score !== null && a.score < 1)
+						.map((a) => `${a.id}: ${a.title}`);
+				}
+				resultados.push({ grupo, ruta, formato, puntajes, fallas });
+
+				const pantalla = ruta === '/' ? 'inicio' : ruta.slice(1).replaceAll('/', '-');
+				writeFileSync(path.join(INFORMES, `${grupo}-${pantalla}-${formato}.html`), corrida.report as string);
+
+				expect
+					.soft(puntajes.accessibility, `accesibilidad de ${ruta} (${formato}): ${fallas.accessibility.join(' | ')}`)
+					.toBeGreaterThanOrEqual(MINIMO_ACCESIBILIDAD);
+
+				// Mas estricto que el minimo: ninguna auditoria de accesibilidad fallada. Antes fallaban
+				// el contraste de la leyenda de los graficos del panel (D-32) y el orden de los titulos
+				// de /planes en el celular.
+				expect.soft(fallas.accessibility, `auditorías de accesibilidad falladas en ${ruta} (${formato})`).toEqual([]);
+
+				// D-31: la CSP bloqueaba las fuentes del panel y lo anotaba en la consola de cada pantalla.
+				// Solo las violaciones de la CSP: el 404 de /api/viajes/actual cuando no hay viaje en
+				// curso tambien sale en la consola (el navegador anota todo 4xx) y es la respuesta prevista.
+				const consola = (lhr.audits['errors-in-console'].details as { items?: { source?: string; description?: string }[] } | undefined)?.items ?? [];
+				expect
+					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+					.toEqual([]);
 			}
-			resultados.push({ grupo, ruta, formato, puntajes, fallas });
-
-			const pantalla = ruta === '/' ? 'inicio' : ruta.slice(1).replaceAll('/', '-');
-			writeFileSync(path.join(INFORMES, `${grupo}-${pantalla}-${formato}.html`), corrida.report as string);
-
-			expect
-				.soft(puntajes.accessibility, `accesibilidad de ${ruta} (${formato}): ${fallas.accessibility.join(' | ')}`)
-				.toBeGreaterThanOrEqual(MINIMO_ACCESIBILIDAD);
-
-			// Mas estricto que el minimo: ninguna auditoria de accesibilidad fallada. Antes fallaban
-			// el contraste de la leyenda de los graficos del panel (D-32) y el orden de los titulos
-			// de /planes en el celular.
-			expect.soft(fallas.accessibility, `auditorías de accesibilidad falladas en ${ruta} (${formato})`).toEqual([]);
-
-			// D-31: la CSP bloqueaba las fuentes del panel y lo anotaba en la consola de cada pantalla.
-			// Solo las violaciones de la CSP: el 404 de /api/viajes/actual cuando no hay viaje en
-			// curso tambien sale en la consola (el navegador anota todo 4xx) y es la respuesta prevista.
-			const consola = (lhr.audits['errors-in-console'].details as { items?: { source?: string; description?: string }[] } | undefined)?.items ?? [];
-			expect
-				.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
-				.toEqual([]);
 		}
+	} finally {
+		writeFileSync(path.join(INFORMES, `${grupo}.json`), JSON.stringify(resultados));
+		escribirResumen();
 	}
 }
-
-test.describe.configure({ mode: 'serial' });
 
 test('pantallas públicas', async () => {
 	const { cerrar } = await navegadorConDepuracion();
@@ -158,7 +168,10 @@ test('panel de administración', async () => {
 	}
 });
 
-test.afterAll(() => {
+function escribirResumen(): void {
+	const resultados: Resultado[] = GRUPOS.map((g) => path.join(INFORMES, `${g}.json`))
+		.filter((archivo) => existsSync(archivo))
+		.flatMap((archivo) => JSON.parse(readFileSync(archivo, 'utf8')) as Resultado[]);
 	if (resultados.length === 0) return;
 	mkdirSync(RESUMEN, { recursive: true });
 	writeFileSync(path.join(RESUMEN, 'resultados.json'), JSON.stringify(resultados, null, '\t') + '\n');
@@ -186,4 +199,4 @@ test.afterAll(() => {
 		'',
 	].join('\n');
 	writeFileSync(path.join(RESUMEN, 'resumen.md'), md);
-});
+}
