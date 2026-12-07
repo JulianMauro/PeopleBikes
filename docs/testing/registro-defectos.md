@@ -187,11 +187,11 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 ### D-28 · Se puede saber qué ids de pago existen · Menor · Abierto
 
 - **Pasos:** el cliente B pide `GET /api/pagos/{id}` de un pago del cliente A, y de un id que no existe. Script: `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh`.
-- **Esperado:** la misma respuesta en los dos casos (404), como ya hace `UsuarioService` con los usuarios.
+- **Esperado (HU-05.3):** la misma respuesta en los dos casos, como ya hace `UsuarioService` con los usuarios (evalúa el permiso antes de buscar y da 403 en los dos).
 - **Obtenido:** 403 para el pago ajeno y 404 para el inexistente, en `GET /api/pagos/{id}` y en `POST /api/pagos/{id}/confirmar`. Salida en `D-28-salida.txt`.
 - **Causa raíz:** `PagoService.buscarConPermiso` busca el pago (404 si no está) y recién después controla de quién es (403).
 - **Impacto:** bajo: se sabe que un id existe, no de quién es ni su monto (SEC-04 confirma que no se ven datos ajenos). Los ids son correlativos.
-- **Arreglo propuesto (Parte A):** responder 404 también cuando el pago es de otro cliente.
+- **Arreglo propuesto (Parte A):** para un cliente, responder lo mismo cuando el pago no existe y cuando es de otro (403 en los dos, como usuarios); el admin sigue recibiendo 404 si no existe.
 
 ## Descartados (no son defectos)
 
