@@ -24,6 +24,20 @@
 	}
 }
 
+/*
+ * El panel de admin es siempre oscuro (admin-tema.css), aunque el sistema este en modo claro.
+ * Sin esto, con el sistema en claro los graficos del panel usaban los tonos de arriba sobre el
+ * fondo oscuro y la leyenda quedaba con contraste de 2,7 a 3,3 (WCAG pide 4,5): D-32.
+ */
+:root[data-panel='admin'] {
+	--serie-1: #c084fc;
+	--serie-2: #22d3ee;
+	--serie-3: #fb923c;
+	--serie-4: #4ade80;
+	--serie-5: #fbbf24;
+	--serie-6: #f472b6;
+}
+
 .reportes {
 	display: grid;
 	gap: var(--e-5);
