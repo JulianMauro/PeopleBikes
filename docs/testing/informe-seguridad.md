@@ -1,7 +1,10 @@
 # Informe de seguridad
 
-PeopleBikes · Grupo 3 · Entrega final 07/12/2026 · Corridas del 06/12/2026 contra la app levantada
-con `docker compose up --build` (backend y front construidos desde `julian-final`).
+PeopleBikes · Grupo 3 · Entrega final 07/12/2026 · Corridas del 06 y 07/12/2026 contra la app levantada
+con `docker compose up --build` (backend y front construidos desde `julian-final`). La evidencia
+guardada es de la versión final (sin la funcionalidad de IA y con los arreglos de SonarCloud), el 07/12
+entre las 01:39 y las 01:52, salvo gitleaks, que revisa el historial. El deploy de producción se
+verificó aparte desde afuera (§10).
 
 ## 1. Resumen
 
@@ -9,14 +12,16 @@ con `docker compose up --build` (backend y front construidos desde `julian-final
 |---|---|---|---|
 | Criterios SEC-01 a SEC-12 (OWASP API Top 10) | Script propio con pedidos HTTP reales | 11 CUMPLEN, 1 CUMPLE PARCIAL (SEC-08) · 83 de 84 checks | `seguridad/evidencias/final/` |
 | Front: análisis pasivo | OWASP ZAP 2.17.1 baseline | 0 High · 1 Medium · 1 Low (justificadas) | `seguridad/evidencias/zap/baseline.*` |
-| API: escaneo activo como cliente | OWASP ZAP 2.17.1 API scan, 114 endpoints | 0 vulnerabilidades reales · 1 High falso positivo (reproducido) | `seguridad/evidencias/zap/api.*`, `falso-positivo-sqli.txt` |
+| API: escaneo activo como cliente | OWASP ZAP 2.17.1 API scan, 113 endpoints | 0 vulnerabilidades reales · 1 High falso positivo (reproducido) | `seguridad/evidencias/zap/api.*`, `falso-positivo-sqli.txt` |
 | Dependencias | Trivy 0.77.0 (imágenes y npm) | 0 CVE críticas o altas (antes: 104) | `seguridad/evidencias/trivy/`, `trivy-antes/` |
-| Secretos en todo el historial | gitleaks 8.30.1 | 0 hallazgos (3 falsos positivos revisados y exceptuados) | `docs/testing/evidencias/gitleaks/` |
+| Secretos en todo el historial | gitleaks 8.30.1 | 0 hallazgos (5 falsos positivos revisados y exceptuados) | `docs/testing/evidencias/gitleaks/` |
 | Análisis estático del código | SonarQube Community 26.12, local | 0 vulnerabilidades y 0 security hotspots (antes: 6 vulnerabilidades, 4 arregladas y 2 falsos positivos justificados) | `docs/testing/evidencias/sonar/` |
+| Análisis estático con flujo de datos | SonarCloud, en el CI | 0 vulnerabilidades, 0 security hotspots, Quality Gate aprobado (antes: 7 Menores de *taint analysis*, 4 arregladas y 3 falsos positivos justificados) | `docs/testing/evidencias/sonar/sonarcloud.txt` |
+| Deploy de producción, desde afuera | `seguridad/verificar-deploy.sh` | 20 de 20: HTTPS con TLS 1.3, HSTS, cabeceras, sin actuator ni H2, solo puertos 22, 80 y 443 | `docs/testing/evidencias/deploy/` |
 
 **Defectos que encontraron estas pruebas:** D-05 (cabeceras), D-12 y D-13 (CVE), D-15 (fuentes sin SRI),
-D-18 (errores sin `type`), D-20 (consola de ActiveMQ) y D-25 (500 con pedidos mal armados). Todos
-cerrados salvo D-20, aceptado. Detalle en el [registro de defectos](registro-defectos.md).
+D-18 (errores sin `type`), D-20 (consola de ActiveMQ), D-25 (500 con pedidos mal armados) y D-33
+(log injection en el webhook de Mercado Pago, lo encontró SonarCloud). Todos cerrados salvo D-20, aceptado. Detalle en el [registro de defectos](registro-defectos.md).
 
 Criterio de salida del plan: **0 High en ZAP y cada Medium justificada** → se cumple. **0 CVE críticas
 o altas sin mitigar** → se cumple. **0 secretos sin justificar** → se cumple.
@@ -25,8 +30,8 @@ o altas sin mitigar** → se cumple. **0 secretos sin justificar** → se cumple
 
 `node seguridad/tests-seguridad.mjs` crea sus propios usuarios y prueba cada criterio contra la app
 en Docker. Cada check imprime lo esperado y lo obtenido (ver `resultados.txt`). La evidencia guardada
-es la última corrida (06/12, 22:06 hora de Argentina), sobre la app con los arreglos de D-27 y D-28;
-dio lo mismo que las anteriores, entre ellas la del clon limpio (21:48). D-28 (un pago inexistente le
+es la última corrida (07/12, 01:41 hora de Argentina), sobre la versión final; dio lo mismo que las
+anteriores, entre ellas la del clon limpio (06/12, 21:48) y la de los arreglos de D-27 y D-28 (22:06). D-28 (un pago inexistente le
 daba a un cliente 404 y uno ajeno 403, lo que permitía saber qué ids existen) se arregló en esta
 entrega: ahora los dos dan 403 (`docs/testing/evidencias/defectos/D-28-salida-despues-del-arreglo.txt`).
 
@@ -71,16 +76,16 @@ Integrity. Se arregló sirviendo la fuente desde la propia app.
 ### 3.2 API (escaneo activo, autenticado como cliente)
 
 El escaneo activo manda inyecciones (SQL, comandos, rutas, XSS), cuerpos rotos y métodos raros a los
-114 endpoints del contrato OpenAPI, con el token de un cliente común: lo que importa es que un
+113 endpoints del contrato OpenAPI, con el token de un cliente común: lo que importa es que un
 cliente no pueda romper nada ni llegar a datos que no son suyos.
 
 | Riesgo | Alerta | Decisión |
 |---|---|---|
-| High | SQL Injection (40018) en `POST /api/auth/register` y `POST /api/usuarios` | **Falso positivo, reproducido a mano.** La condición verdadera y la falsa (`' AND '1'='1` / `' AND '1'='2`, `OR`, `AND 1=1` / `AND 1=2`, y las mismas con comillas dobles, que son las que usó la corrida final) devuelven exactamente la misma respuesta: 400 por validación del DNI o del email. No quedó ningún usuario con esos valores en la base. El registro y el alta consultan con `existsByEmail` / `existsByDni` de Spring Data (consultas con parámetros), y en `src/main` no hay SQL armado con datos de un pedido. Ver `falso-positivo-sqli.txt` (`bash seguridad/reproducir-sqli-zap.sh` lo repite). |
+| High | SQL Injection (40018) en `POST /api/auth/register` y `POST /api/usuarios` | **Falso positivo, reproducido a mano.** La condición verdadera y la falsa (`' AND '1'='1` / `' AND '1'='2`, `' OR '1'='1`, `AND 1=1` / `AND 1=2`, `OR 1=1` / `OR 1=2` y las mismas con comillas dobles: cada corrida de ZAP usó una variante distinta, y la final usó comillas simples y `OR 1=1` sin comillas) devuelven exactamente la misma respuesta: 400 por validación del DNI o del email. No quedó ningún usuario con esos valores en la base. El registro y el alta consultan con `existsByEmail` / `existsByDni` de Spring Data (consultas con parámetros), y en `src/main` no hay SQL armado con datos de un pedido. Ver `falso-positivo-sqli.txt` (`bash seguridad/reproducir-sqli-zap.sh` lo repite). |
 | Low | Error 5xx en `POST /api/pagos/{id}/checkout` | **Esperado.** Es el 503 "Mercado Pago no está configurado": en local la pasarela está en modo simulado. |
 | Low | Content-Type inesperado | Rutas inventadas por ZAP (`/5986764725682194852`) que nginx responde con el `index.html` de la SPA, como corresponde a una app de una sola página. |
 | Low | Timestamp Unix en `/api/auth/me` | Es la fecha de alta del propio usuario, que se le muestra a él. |
-| Info | 629 respuestas 4xx | Es lo esperado: 401, 403, 404 y 400 ante pedidos que un cliente no puede hacer. Ninguna con stack trace. |
+| Info | 627 respuestas 4xx | Es lo esperado: 401, 403, 404 y 400 ante pedidos que un cliente no puede hacer. Ninguna con stack trace. |
 
 **Lo que encontró y se arregló (D-25):** en la primera corrida, un multipart roto a
 `/api/migraciones` y `GET /api/tickets?=` daban 500 "error interno" (164 stack traces en el log en un
@@ -131,14 +136,14 @@ posible: la tercera y la cuarta exigen las dos condiciones (ruta **y** valor exa
 | `X-Content-Type-Options` | `nosniff` | El navegador no adivina tipos |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | No filtra rutas con ids a terceros |
 | `Cross-Origin-Opener-Policy` / `-Resource-Policy` | `same-origin` | Aislamiento de la ventana y de los archivos |
-| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | nginx la manda siempre, pero el navegador solo la respeta sobre HTTPS: se verifica en el servidor |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | nginx la manda siempre, pero el navegador solo la respeta sobre HTTPS: se verificó en el servidor de producción (§10) |
 | `Permissions-Policy` | cámara y ubicación solo para la app, micrófono para nadie | La cámara es para leer el QR de la bici |
 
 Otros controles verificados: puertos de PostgreSQL, ActiveMQ, backend y pgAdmin solo en `127.0.0.1`;
 el backend no confía en `X-Forwarded-For` que venga de afuera de nginx (SEC-02); el contenedor del
 backend corre con un usuario sin privilegios (`spring`).
 
-## 7. Análisis estático (SonarQube)
+## 7. Análisis estático (SonarQube y SonarCloud)
 
 SonarQube Community 26.12 en Docker, con el mismo `sonar-project.properties` que usa el CI para
 SonarCloud. La primera pasada marcó 6 vulnerabilidades; la última, ninguna, y 0 security hotspots
@@ -152,8 +157,17 @@ SonarCloud. La primera pasada marcó 6 vulnerabilidades; la última, ninguna, y 
 | `java:S2077` ×2 | `SincronizadorChecksDeEnums` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: el DDL se arma con los nombres de los enums del código, nunca con datos de un pedido |
 | `java:S4502` (CSRF apagado) | `SecurityConfig` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: la API no usa cookies de sesión; el token va en el header `Authorization`, que otro sitio no puede poner |
 
-En SonarCloud el CSRF puede aparecer como *security hotspot* en vez de vulnerabilidad: se revisa y se
-marca "Safe" con la misma justificación.
+**SonarCloud.** El CI analiza cada push con SonarCloud y falla si no pasa el Quality Gate. SonarCloud
+hace *taint analysis* (sigue los datos desde el pedido hasta donde se usan), que la edición
+Community no tiene. La primera corrida encontró 7 vulnerabilidades Menores que el análisis local no
+podía ver; la última da 0 vulnerabilidades y 0 security hotspots (el CSRF no apareció como hotspot):
+
+| Regla | Dónde | Qué se hizo |
+|---|---|---|
+| `javasecurity:S5145` (log injection) ×2 | Webhook de Mercado Pago, `MercadoPagoController` y `MercadoPagoService` (A) | **Arreglado.** El id del pago llega en un pedido público y, con Mercado Pago configurado, se escribía tal cual (incluso con la firma inválida): con `\r\n` se podía inventar una línea del log, por ejemplo "pago confirmado" (D-33, Menor). Ahora va sin saltos de línea. `MercadoPagoControllerTest` y `MercadoPagoServiceTest` fallan sin el arreglo |
+| `tssecurity:S8475` (browser storage poisoning) ×2 | `frontend/src/api/client.ts` (A) | **Arreglado.** Solo se guardan en `localStorage` tokens con forma de JWT; si el login o el refresh devuelven otra cosa, no se guarda nada |
+| `javasecurity:S5145` | Log de la exportación CSV, `ReporteController` (B) | Área y tabla ya estaban validadas antes del log; igual se escriben sin saltos de línea (test en `ReporteControllerTest`). Lo que quedó marcado es el id del usuario: falso positivo, ver la fila siguiente |
+| `javasecurity:S5145` ×3 | Logs de auditoría de la exportación CSV, del alta de usuarios y de la migración (B) | **Falso positivo**, `NOSONAR` con la razón en el código: escriben `principal.getId()`, el id numérico del usuario autenticado, que arma el servidor desde el JWT validado. SonarCloud toma como entrada del usuario todo parámetro del controller, incluido `@AuthenticationPrincipal` |
 
 ## 8. Riesgos aceptados
 
@@ -161,7 +175,7 @@ marca "Safe" con la misma justificación.
 |---|---|---|
 | Consola de ActiveMQ con `admin`/`admin` en desarrollo (D-20) | El compose de desarrollo tiene que levantar sin `.env` | Solo `127.0.0.1`; en el servidor la clave es obligatoria |
 | `style-src 'unsafe-inline'` | Google Maps lo necesita | Sin scripts en línea; React escapa la salida |
-| Token en `localStorage` | Arquitectura de SPA con JWT | CSP estricta en scripts, access token de 15 min; el refresh se rechaza si la cuenta se desactiva |
+| Token en `localStorage` | Arquitectura de SPA con JWT | CSP estricta en scripts, access token de 15 min; el refresh se rechaza si la cuenta se desactiva; solo se guardan valores con forma de JWT |
 | Claves de desarrollo por defecto (JWT, base) | Que levante sin `.env` | `docker-compose.prod.yml` exige todas desde el `.env` |
 
 ## 9. Cómo repetir todo
@@ -176,5 +190,29 @@ docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.30.1 git /repo --config 
 ```
 
 SonarQube local: los comandos están al principio de `docs/testing/evidencias/sonar/resultado.txt`.
+SonarCloud corre solo en el CI. El deploy de producción, desde cualquier máquina:
+
+```
+PYTHON=/opt/homebrew/bin/python3.11 bash seguridad/verificar-deploy.sh peoplebikes.autoplants.com.ar 216.151.165.223
+```
 
 Detalle de cada script en [seguridad/README.md](../../seguridad/README.md).
+
+## 10. Deploy de producción
+
+La app está desplegada en https://peoplebikes.autoplants.com.ar (VPS con Ubuntu 26.04, Docker y
+`docker-compose.prod.yml`: Caddy con certificado de Let's Encrypt, y solo Caddy publica puertos).
+`seguridad/verificar-deploy.sh` la revisa desde afuera, sin iniciar sesión ni crear datos. Sobre el
+deploy final (07/12 01:48, commit `e0ff87c`, el mismo que pasó el CI) dio **20 de 20**
+(`docs/testing/evidencias/deploy/verificacion.txt`):
+
+- El dominio apunta al servidor, HTTP redirige a HTTPS (308), certificado válido de Let's Encrypt con
+  89 días de vigencia, TLS 1.3. Esto es lo que SEC-05 no podía probar en local, sin TLS.
+- HSTS de un año, CSP sin scripts en línea ni `eval`, `nosniff`, `X-Frame-Options: DENY` y
+  `frame-ancestors 'none'`, `Referrer-Policy`, `Permissions-Policy`, y el servidor no dice su versión.
+- Sin sesión, la API pide token (401 Problem Details) y un pedido mal armado da 400 sin stack trace;
+  `/actuator/env`, `/actuator/heapdump` y `/h2-console` no llegan a nada.
+- De 23 puertos probados (base, broker, backend, consolas, pgAdmin) solo responden 22, 80 y 443; el
+  firewall (ufw) deja pasar solo esos.
+
+El `.env` del servidor tiene claves propias generadas al azar (base, broker, JWT) y no está en el repo.

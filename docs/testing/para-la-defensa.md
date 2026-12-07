@@ -32,13 +32,23 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 - `.github/workflows/ci.yml` corre en cada push, PR y tag: backend con cobertura, Sonar, front (lint
   sin avisos y build), gitleaks sobre todo el historial, Trivy sobre el `.jar` y npm, y los E2E contra
   la app levantada con el mismo `docker compose up --build` que usa el docente.
-- **Pregunta:** "¿Qué pasa si alguien sube una clave?" → gitleaks corta el build. Las 3 excepciones de
-  `.gitleaks.toml` son falsos positivos revisados uno por uno (ver informe de seguridad §5).
+- **Pregunta:** "¿Qué pasa si alguien sube una clave?" → gitleaks corta el build. Las excepciones de
+  `.gitleaks.toml` cubren 5 falsos positivos revisados uno por uno (ver informe de seguridad §5).
 - **Pregunta:** "¿Por qué Trivy escanea el jar y no el `pom.xml`?" → el jar trae las versiones que de
   verdad se ejecutan, incluidas las transitivas, y no hace falta consultar Maven Central (que corta con 429).
 - Sonar: antes de SonarCloud se corrió **SonarQube local** (Docker) con el mismo `sonar-project.properties`.
   Primera pasada: 45 bugs, 6 vulnerabilidades, 62 code smells. Última: **todo en 0**, calificaciones A,
-  duplicación 0,2 % (`docs/testing/evidencias/sonar/`). SonarCloud queda esperando el token del repo.
+  duplicación 0,2 % (`docs/testing/evidencias/sonar/`).
+- **SonarCloud** corre en el CI en cada push y el CI falla si no pasa el Quality Gate. Última corrida: todo
+  en 0, calificaciones A, cobertura 87,8 %, duplicación 0,2 %, Quality Gate aprobado
+  (`docs/testing/evidencias/sonar/sonarcloud.txt`). Hace *taint analysis*, que la versión local no tiene:
+  la primera corrida marcó 7 vulnerabilidades Menores, y una era real, **D-33** (Parte A): el webhook de
+  Mercado Pago, que es público, escribía en el log el id del pago tal cual, y con un `\r\n` se podían
+  inventar líneas del log. Se arregló con dos tests que fallan sin el arreglo.
+- **Pregunta:** "¿Y los otros 6?" → dos eran el token guardado en `localStorage` sin validar (ahora solo
+  se guarda algo con forma de JWT), uno el log de la exportación CSV (se escribe sin saltos de línea) y
+  tres falsos positivos: el log escribe el id del usuario autenticado, que sale del JWT validado, pero
+  SonarCloud toma como entrada del usuario todo parámetro del controller.
 - Encontró un defecto real que ningún test había visto: **D-30**. El `@Scheduled` que vence suscripciones
   llamaba a `procesar()` desde la misma clase, así que el `@Transactional` no se aplicaba: no guardaba el
   vencimiento y cada hora repetía los avisos. Se movió el `@Scheduled` a `VencimientoSuscripcionJob`.
@@ -62,9 +72,9 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 ### Cobertura y mutation (24, 25)
 
-- 849 tests, 3 corridas seguidas iguales, ninguno salteado.
+- 852 tests, 3 corridas seguidas iguales, ninguno salteado; también pasan en el CI.
 - Capa de negocio (`modulos/*/service`): **96,3 % de líneas y 90,5 % de ramas** (al empezar: 67,0 % y
-  55,4 %). Todo el backend: 90,0 % y 79,0 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
+  55,4 %). Todo el backend: 90,5 % y 79,8 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
   corta si baja de lo que fija el `pom.xml`.
 - Mutation (PIT): **87,7 %** de 1.497 mutantes detectados (meta 60 %); los módulos de la Parte B, 90,2 %.
   `auth` no tenía tests propios y daba 2 de 8: con `AuthServiceTest` da 8 de 8.
@@ -91,7 +101,7 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
   `position: relative` en `.mapa-calor-scroll`. Antes: 2 de 9 fallaban; después: 9 de 9.
 - Lighthouse: `npx playwright test -c lighthouse.config.ts` audita las mismas 15 pantallas en celular y en
   escritorio, con la sesión iniciada. **Accesibilidad 100 en las 30** (antes de los arreglos, mínimo 97);
-  SEO 100; buenas prácticas 96 o más; rendimiento 98 o más en la corrida final.
+  SEO 100; buenas prácticas 96 o más; rendimiento 97 o más en la corrida final.
 - Encontró **D-31**: el tema del panel pedía sus fuentes a Google Fonts y la CSP las bloqueaba (el panel se
   veía con la fuente del sistema). Y **D-32**: el panel es siempre oscuro, pero los colores de los gráficos
   cambiaban con el modo del sistema; en modo claro la leyenda quedaba con contraste 2,7-3,3 (se pide 4,5).
@@ -99,7 +109,7 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
   puerto de depuración, inicia sesión, y Lighthouse se conecta a ese navegador sin borrar el localStorage.
   El test verifica que Lighthouse haya terminado en la pantalla pedida y no en el login.
 - **Pregunta:** "¿El rendimiento es confiable?" → no como criterio: depende de la máquina y varía entre
-  corridas (una pantalla dio 78, 81 y 100). Se registra; lo que se exige es accesibilidad.
+  corridas (una pantalla dio 78, 81, 79 y 100). Se registra; lo que se exige es accesibilidad.
 - **Pregunta:** "¿Por qué no alcanza con mirar la pantalla?" → el texto oculto no se ve: la página
   solo tenía una barra de scroll horizontal. El test mide el ancho real del documento.
 
@@ -107,9 +117,18 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 - k6, 50 usuarios, 5 minutos, sobre login, estaciones, sacar y devolver la bici. Cada usuario tiene
   su bici y su anclaje: un 409 sería un error real, no del script.
-- Resultado: p95 130,1 ms (meta 500), 0 errores en 19.623 pedidos, sobre el build final. Desde el clon limpio había dado p95 149,8 ms, también sin errores.
+- Resultado: p95 149,7 ms (meta 500), 0 errores en 19.623 pedidos, sobre el build final. Las corridas anteriores dieron entre 130,1 y 149,8 ms, todas sin errores.
 - **Pregunta:** "¿Por qué el login es el más lento?" → BCrypt es lento a propósito (cuesta lo mismo
   para un atacante que prueba claves).
+
+### Deploy
+
+- La versión final está en **https://peoplebikes.autoplants.com.ar**: VPS con Ubuntu, Docker y
+  `docker-compose.prod.yml`. Caddy saca el certificado de Let's Encrypt solo; solo Caddy publica puertos.
+- `bash seguridad/verificar-deploy.sh peoplebikes.autoplants.com.ar 216.151.165.223`: **20 de 20** desde
+  afuera y sin sesión (HTTPS con TLS 1.3, HSTS, cabeceras, sin actuator ni H2, solo los puertos 22, 80 y 443).
+- **Pregunta:** "¿Cómo saben que lo desplegado es lo probado?" → es el commit `e0ff87c`, el mismo que pasó
+  el CI; y en el `app.jar` del servidor no está la biblioteca de Anthropic ni la sugerencia con IA.
 
 ### Seguridad (30, 31, 32, 46)
 

@@ -10,6 +10,8 @@ está en [docs/testing/informe-seguridad.md](../docs/testing/informe-seguridad.m
 | ZAP pasivo sobre el front + activo sobre la API como cliente | `bash seguridad/zap.sh` | `evidencias/zap/` |
 | Dependencias con CVE críticas o altas (Trivy) | `bash seguridad/dependencias.sh` | `evidencias/trivy/` (antes de arreglar: `evidencias/trivy-antes/`) |
 | Secretos en todo el historial (gitleaks) | ver el [README](../README.md#pruebas) | `docs/testing/evidencias/gitleaks/` |
+| Reproducir a mano el High de SQL Injection de ZAP (falso positivo) | `bash seguridad/reproducir-sqli-zap.sh` | `evidencias/zap/falso-positivo-sqli.txt` |
+| Deploy de producción desde afuera, sin sesión (HTTPS, TLS, cabeceras, puertos) | `bash seguridad/verificar-deploy.sh <dominio> <ip>` | `docs/testing/evidencias/deploy/verificacion.txt` |
 
 ## tests-seguridad.mjs
 

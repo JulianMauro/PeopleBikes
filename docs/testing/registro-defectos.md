@@ -11,8 +11,8 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
-| Encontrados | 1 | 3 | 13 | 15 | 32 |
-| Cerrados | 1 | 3 | 13 | 13 | 30 |
+| Encontrados | 1 | 3 | 13 | 16 | 33 |
+| Cerrados | 1 | 3 | 13 | 14 | 31 |
 | **Abiertos** | **0** | **0** | **0** | **2** | **2** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
@@ -20,6 +20,7 @@ Quedan abiertos D-20 (Menor, aceptado) y D-26 (Menor, contrato OpenAPI de la Par
 sin tocar su código y hay que avisarle a su responsable). D-27 y D-28 también eran de la Parte A; el
 grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo). D-30 lo encontró el análisis
 estático (SonarQube local) en la Parte B: ningún test lo había visto. D-31 y D-32 los encontró Lighthouse.
+D-33, de la Parte A, lo encontró SonarCloud en el CI y se arregló en un commit aparte.
 
 ## Tabla
 
@@ -57,10 +58,12 @@ estático (SonarQube local) en la Parte B: ningún test lo había visto. D-31 y 
 | D-30 | | Mayor | Media | Membresía (B) | El proceso automático de vencimientos no guardaba nada: cada hora repetía los avisos "venció tu plan" y "tu plan vence", y el plan vencido seguía ACTIVA | SonarQube local (`java:S2229`, BLOCKER) | Cerrado | 9a912ee |
 | D-31 | | Menor | Baja | Front (B) | El panel se ve con la fuente del sistema: la CSP bloquea Manrope y JetBrains Mono, que el tema del panel pedía a Google Fonts, y deja un error en la consola de cada pantalla | Lighthouse (buenas prácticas) | Cerrado | 14eeca9, 57488f3 |
 | D-32 | | Menor | Baja | Front (B) | Con el sistema en modo claro, la leyenda de los gráficos del panel (que es siempre oscuro) queda con contraste de 2,7 a 3,3; se pide 4,5 | Lighthouse (accesibilidad) | Cerrado | 4e7c336 |
+| D-33 | | Menor | Baja | Pagos (A) | El webhook de Mercado Pago, que es público, escribe en el log el id del pago tal como llega: con un salto de línea se puede inventar una línea del log ("pago confirmado") | SonarCloud (`javasecurity:S5145`, taint analysis) | Cerrado (Parte A) | bc02388 |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`,
-D-27 en `TicketService` y `TicketRepository`, D-28 en `PagoService`) hay que avisárselos al
+D-27 en `TicketService` y `TicketRepository`, D-28 en `PagoService`, D-33 en `MercadoPagoController` y
+`MercadoPagoService`) hay que avisárselos al
 responsable de la Parte A, que puede aceptarlos o revertirlos. Cada uno está en su propio commit.
 
 ## Detalle de los defectos de esta entrega
@@ -241,6 +244,17 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Causa raíz:** los colores de las series (`reportes-areas.css`) tienen una versión para fondo claro y otra para fondo oscuro, y cambian con `prefers-color-scheme`. El panel es siempre oscuro, aunque el sistema esté en claro: quedaban los tonos pensados para fondo claro.
 - **Arreglo (4e7c336):** dentro del panel (`:root[data-panel='admin']`) se usan siempre los tonos para fondo oscuro.
 - **Test:** `e2e/lighthouse/auditoria.spec.ts` pide que no falle ninguna auditoría de accesibilidad; antes del arreglo fallaba el contraste en esa pantalla.
+
+### D-33 · El webhook de Mercado Pago deja inventar líneas del log · Menor · Cerrado
+
+- **Cómo se encontró:** SonarCloud, en el CI, regla `javasecurity:S5145` (log injection). Es *taint analysis*: sigue el dato desde el pedido hasta el log, y SonarQube Community no lo tiene, por eso no salió en el análisis local.
+- **Pasos:** con Mercado Pago configurado (`MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET`), `POST /api/pagos/webhook/mercadopago?type=payment&data.id=123%0d%0aINFO%20pago%20123%20confirmado` con una `x-signature` cualquiera. No hace falta sesión: el webhook es público. Se reprodujo con los dos tests de abajo, que llaman al controller y al service con ese id; no por HTTP, porque en local y en el servidor Mercado Pago está sin configurar (pasarela simulada) y el webhook responde 200 antes de llegar a esos logs.
+- **Esperado:** el aviso de firma inválida queda en una sola línea del log.
+- **Obtenido:** el log queda partido y la segunda línea, `INFO pago 123 confirmado: se rechaza`, parece una entrada propia. Lo mismo en `MercadoPagoService` cuando la API de Mercado Pago no reconoce el id. Salida en `docs/testing/evidencias/defectos/D-33-test-antes-del-arreglo.txt`.
+- **Causa raíz:** los dos `log.warn` escribían `paymentId` tal cual, y llega de la query o del cuerpo de un pedido que manda cualquiera.
+- **Impacto:** no da acceso a nada, pero con Mercado Pago configurado ensucia la bitácora con la que se investiga un problema de pagos: cualquiera puede escribir líneas falsas que parezcan del sistema. En el deploy actual, sin Mercado Pago, no se llega a esos logs.
+- **Arreglo (bc02388, Parte A):** el id se escribe sin `\r`, `\n` ni `\t`.
+- **Test:** `MercadoPagoControllerTest#conFirmaInvalidaSeRechaza_yElIdNoParteLaLineaDelLog` y `MercadoPagoServiceTest#unPagoQueMpNoReconoceSeIgnora_ySuIdNoParteLaLineaDelLog` mandan un id con `\r\n` y miran el log. Antes del arreglo fallaban los dos; después pasan.
 
 ## Descartados (no son defectos)
 

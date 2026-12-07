@@ -20,7 +20,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 
 | Tarea | Qué hizo la IA | Qué se verificó y cómo |
 |---|---|---|
-| Tests unitarios y de integración de los módulos de la Parte B (puntos 23 a 25) | Escribió los tests a partir del código de cada service, con el criterio "un test por regla de negocio, nombres que digan la regla" | La suite completa corrió 3 veces seguidas con el mismo resultado (865 tests al principio; 849 al final, con los arreglos de D-27, D-28 y D-30 y sin la funcionalidad de IA). PIT (mutation testing) confirma que los tests fallan si se rompe la lógica: 87,7 % de los mutantes detectados. Cada test que encontró un bug se corrió **sin el arreglo** para ver que fallaba |
+| Tests unitarios y de integración de los módulos de la Parte B (puntos 23 a 25) | Escribió los tests a partir del código de cada service, con el criterio "un test por regla de negocio, nombres que digan la regla" | La suite completa corrió 3 veces seguidas con el mismo resultado (865 tests al principio; 852 al final, con los arreglos de D-27, D-28, D-30 y D-33, sin la funcionalidad de IA). PIT (mutation testing) confirma que los tests fallan si se rompe la lógica: 87,7 % de los mutantes detectados. Cada test que encontró un bug se corrió **sin el arreglo** para ver que fallaba |
 | E2E con Playwright (27) | Los 5 escenarios y sus helpers | 3 corridas seguidas, 5/5 |
 | Carga con k6 (29) | El script, la preparación de datos y los umbrales | Corrida completa de 5 minutos con 50 usuarios; resultado en `carga/resultados/` |
 | Seguridad (30 a 32) | Adaptó el script SEC, agregó SEC-11 y SEC-12, armó los scripts de ZAP y Trivy | Cada hallazgo se reprodujo a mano con `curl` antes de registrarlo o descartarlo |
@@ -28,7 +28,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 | Análisis estático y accesibilidad (14, 38) | Corrió SonarQube local y Lighthouse, arregló lo que marcaron y escribió la auditoría de Lighthouse sobre Playwright (con la sesión iniciada) | SonarQube se volvió a correr hasta dar 0 hallazgos; cada falso positivo quedó justificado al lado del código o en `sonar-project.properties`. El test de Lighthouse se corrió contra el build anterior a los arreglos (falla en los tres grupos) y contra el final (pasa) |
 | Postman y contrato (35, 37) | La colección (generada por `postman/generar-coleccion.py`) y la validación contra `/api/docs` | Corrida con Newman contra la app levantada; resultado en `postman/resultados/` |
 | Documentos del QA (40 a 48) | Borradores de plan, historias, casos, matriz, informes | Todo número sale de una corrida guardada; la matriz se armó cruzando cada criterio con el test que lo prueba |
-| Bugs | Diagnóstico y arreglo de D-10 a D-25, D-27, D-28 y D-30 a D-32 (D-27 y D-28 son de la Parte A: primero se registraron sin tocar su código y después el grupo pidió arreglarlos, en commits aparte); diagnóstico de D-26 (Parte A, sin tocar) | Test que reproduce el bug, falla antes y pasa después. D-27 y D-28 se reprodujeron además con un script HTTP contra la app, antes y después del arreglo (`docs/testing/evidencias/defectos/`) |
+| Bugs | Diagnóstico y arreglo de D-10 a D-25, D-27, D-28 y D-30 a D-33 (D-27, D-28 y D-33 son de la Parte A y se arreglaron en commits aparte; D-27 y D-28 primero se registraron sin tocar su código y después el grupo pidió arreglarlos); diagnóstico de D-26 (Parte A, sin tocar) | Test que reproduce el bug, falla antes y pasa después. D-27 y D-28 se reprodujeron además con un script HTTP contra la app, antes y después del arreglo (`docs/testing/evidencias/defectos/`) |
 
 ### Prompts representativos
 
@@ -49,7 +49,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 
 **Aceptado** (después de correrlo): los tests de los módulos, los scripts de carga, seguridad, ZAP,
 Trivy y Newman, el CI, la auditoría de Lighthouse, y los arreglos de los defectos D-10 a D-25, D-27,
-D-28 y D-30 a D-32, cada uno con su test.
+D-28 y D-30 a D-33, cada uno con su test.
 
 **Lo que la IA encontró leyendo código y se confirmó antes de registrarlo:** al armar la matriz, un
 subagente marcó 4 sospechas. Dos se reprodujeron por HTTP y son defectos (D-27, D-28); una era una
