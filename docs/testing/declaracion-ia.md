@@ -20,7 +20,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 
 | Tarea | Qué hizo la IA | Qué se verificó y cómo |
 |---|---|---|
-| Tests unitarios y de integración de los módulos de la Parte B (puntos 23 a 25) | Escribió los tests a partir del código de cada service, con el criterio "un test por regla de negocio, nombres que digan la regla" | La suite completa corrió 3 veces seguidas con el mismo resultado (865 tests, y 874 con los arreglos de D-27, D-28 y D-30 y los de SonarQube). PIT (mutation testing) confirma que los tests fallan si se rompe la lógica: 87,7 % de los mutantes detectados. Cada test que encontró un bug se corrió **sin el arreglo** para ver que fallaba |
+| Tests unitarios y de integración de los módulos de la Parte B (puntos 23 a 25) | Escribió los tests a partir del código de cada service, con el criterio "un test por regla de negocio, nombres que digan la regla" | La suite completa corrió 3 veces seguidas con el mismo resultado (865 tests al principio; 849 al final, con los arreglos de D-27, D-28 y D-30 y sin la funcionalidad de IA). PIT (mutation testing) confirma que los tests fallan si se rompe la lógica: 87,7 % de los mutantes detectados. Cada test que encontró un bug se corrió **sin el arreglo** para ver que fallaba |
 | E2E con Playwright (27) | Los 5 escenarios y sus helpers | 3 corridas seguidas, 5/5 |
 | Carga con k6 (29) | El script, la preparación de datos y los umbrales | Corrida completa de 5 minutos con 50 usuarios; resultado en `carga/resultados/` |
 | Seguridad (30 a 32) | Adaptó el script SEC, agregó SEC-11 y SEC-12, armó los scripts de ZAP y Trivy | Cada hallazgo se reprodujo a mano con `curl` antes de registrarlo o descartarlo |

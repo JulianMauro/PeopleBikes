@@ -12,7 +12,7 @@ la columna **Evidencia** dice dónde.
 |---|---|---|---|
 | Defectos abiertos | 0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround | 0 Bloqueantes, 0 Críticos, 0 Mayores, 2 Menores (D-20 aceptado, D-26) | **Sí** |
 | Historias | 100 % ejecutadas; 95 % o más de los criterios pasados; ningún Must fallado | 72 de 72 ejecutados y pasan (100 %). HU-05.3 y HU-13.6 fallaban por D-28 y D-27 (Parte A); se arreglaron | **Sí** |
-| Tests automatizados | 100 % en verde, sin inestables (3 corridas iguales) | Backend 874 de 874 (1 salteado a propósito), 3 corridas iguales; E2E 5 de 5, 3 corridas iguales | **Sí** (falta la corrida del CI en GitHub, ver §9) |
+| Tests automatizados | 100 % en verde, sin inestables (3 corridas iguales) | Backend 849 de 849, 3 corridas iguales; E2E 5 de 5, 3 corridas iguales | **Sí** (falta la corrida del CI en GitHub, ver §9) |
 | Cobertura de la capa de negocio | 80 % de líneas y 70 % de ramas | 96,3 % y 90,5 % | **Sí** |
 | Mutation score | 60 % o más | 87,7 % | **Sí** |
 | Carga | p95 < 500 ms y < 1 % de errores, 50 usuarios, 5 min | p95 130,1 ms, 0,00 % de errores | **Sí** |
@@ -42,17 +42,17 @@ arreglo (`TomarTicketConcurrenteTest` y `PagoServiceTest`). Hay que avisarle al 
 
 ## 3. Tests del backend
 
-`bash ./mvnw -B verify`, tres veces seguidas, sobre el código final (arreglos de D-27, D-28 y D-30 y los de SonarQube):
+`bash ./mvnw -B verify`, tres veces seguidas, sobre el código final (arreglos de D-27, D-28 y D-30, los de SonarQube y sin la funcionalidad de IA):
 
 | Corrida | Tests | Fallas | Errores | Salteados | Duración | Evidencia |
 |---|---|---|---|---|---|---|
-| 1 | 874 | 0 | 0 | 1 | 1:14 min | `evidencias/ejecucion/backend-corrida-1.txt` |
-| 2 | 874 | 0 | 0 | 1 | 1:21 min | `evidencias/ejecucion/backend-corrida-2.txt` |
-| 3 | 874 | 0 | 0 | 1 | 1:16 min | `evidencias/ejecucion/backend-corrida-3.txt` |
+| 1 | 849 | 0 | 0 | 0 | 1:10 min | `evidencias/ejecucion/backend-corrida-1.txt` |
+| 2 | 849 | 0 | 0 | 0 | 1:08 min | `evidencias/ejecucion/backend-corrida-2.txt` |
+| 3 | 849 | 0 | 0 | 0 | 1:09 min | `evidencias/ejecucion/backend-corrida-3.txt` |
 
-El salteado es `SugerenciaEnVivoTest`: prueba la IA real y solo corre con una clave cargada.
+No hay tests salteados: el único que había, `SugerenciaEnVivoTest`, probaba la IA real y se fue con esa funcionalidad.
 Tres corridas iguales: **sin tests inestables**, tampoco el de concurrencia de D-27
-(`TomarTicketConcurrenteTest`). Antes de los arreglos de D-27 y D-28 eran 865 tests y después 869, las dos veces con 3 corridas iguales; los 5 nuevos son de D-30 (`VencimientoProgramadoTest`, 2) y de los arreglos de SonarQube (`OperacionResponseTest`, 2, y uno en `GatewayIATest`). El defecto D-10 (un test que dependía del orden de
+(`TomarTicketConcurrenteTest`). Antes de los arreglos de D-27 y D-28 eran 865 tests y después 869, las dos veces con 3 corridas iguales; después se sumaron 5, de D-30 (`VencimientoProgramadoTest`, 2) y de los arreglos de SonarQube (`OperacionResponseTest`, 2, y uno en `GatewayIATest`), y al quitar la funcionalidad de IA se fueron sus 25 tests (gateway, proveedor y sugerencias): quedan 849. El defecto D-10 (un test que dependía del orden de
 ejecución) se encontró y cerró antes de estas corridas.
 
 ### Cobertura (JaCoCo)
@@ -60,7 +60,7 @@ ejecución) se encontró y cerró antes de estas corridas.
 | Alcance | Líneas | Ramas | Al empezar |
 |---|---|---|---|
 | Capa de negocio (`modulos/*/service`) | **96,3 %** | **90,5 %** | 67,0 % y 55,4 % |
-| Todo el backend | 90,1 % | 79,1 % | 70,4 % y 54,7 % |
+| Todo el backend | 90,0 % | 79,0 % | 70,4 % y 54,7 % |
 
 Datos: `evidencias/ejecucion/jacoco.csv` (el reporte HTML se genera en `target/site/jacoco/`). El piso
 que corta el build está en el `pom.xml` (67 % y 55 %, el valor de partida). Subirlo a la meta de 80 % y
@@ -80,9 +80,9 @@ Todos los módulos de la Parte B superan el 60 %: 100 % en almacén, auditoría,
 mantenimiento, membresía, monitoreo, soporte y usuario; admin 97,7 %, logística 97,6 %, operación 95,7 %,
 migración 86,9 % y reportes 77,5 %. El único por debajo es `saludo` (Parte A), con un solo mutante.
 Por módulo: `evidencias/ejecucion/pit-por-modulo.csv`; resumen: `pit-resumen.txt`. La corrida tarda
-6 min 35 s. Con los arreglos de D-27 y D-28 aparecieron 3 mutantes nuevos en `pago` y `tickets`, y los
-3 se detectan. Repetida sobre el código final (D-30 y los arreglos de SonarQube) dio exactamente lo
-mismo, módulo por módulo.
+6 min 6 s. Con los arreglos de D-27 y D-28 aparecieron 3 mutantes nuevos en `pago` y `tickets`, y los
+3 se detectan. Repetida sobre el código final (D-30, los arreglos de SonarQube y sin la funcionalidad
+de IA, que no estaba en la capa de servicios) dio exactamente lo mismo, módulo por módulo.
 
 `auth` no tenía tests propios y daba 2 de 8; se agregó `AuthServiceTest` y quedó en 8 de 8 (ahora
 también en la corrida completa). Entre dos corridas el total puede variar en 1 o 2 mutantes, los que

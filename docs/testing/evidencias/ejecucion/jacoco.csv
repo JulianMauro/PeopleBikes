@@ -179,8 +179,6 @@ mediconecta,com.mediconecta.mensajeria.config,TopicoConfig,0,58,0,0,0,16,0,3,0,3
 mediconecta,com.mediconecta.modulos.chatP2P.service,ChatService,15,197,2,14,2,44,4,16,2,10
 mediconecta,com.mediconecta.modulos.soporte.entity,AccionSoporte,0,52,0,0,0,19,0,10,0,10
 mediconecta,com.mediconecta.modulos.soporte.entity,TipoAccionSoporte,0,39,0,0,0,7,0,1,0,1
-mediconecta,com.mediconecta.ia,GatewayIA,0,98,0,4,0,20,0,6,0,4
-mediconecta,com.mediconecta.ia,ClaudeProveedor,7,82,1,5,0,22,2,6,1,4
 mediconecta,com.mediconecta.modulos.almacen.service,AlmacenService,0,155,0,4,0,35,0,10,0,8
 mediconecta,com.mediconecta.modulos.estacion.service,GeocodingService.Resultado,6,0,0,0,1,0,1,0,1,0
 mediconecta,com.mediconecta.modulos.estacion.service,GeocodingService.RespuestaGeocoding,9,0,0,0,1,0,1,0,1,0
@@ -209,10 +207,6 @@ mediconecta,com.mediconecta.seguridad.ratelimit,LoginRateLimitFilter.Intentos,7,
 mediconecta,com.mediconecta.modulos.monitoreo.controller,UsuariosActivosController,0,16,0,0,0,5,0,3,0,3
 mediconecta,com.mediconecta.modulos.cupon.service,CuponService,0,438,0,58,0,79,0,47,0,18
 mediconecta,com.mediconecta.modulos.auth.controller,AuthController,13,47,0,0,2,9,2,3,2,3
-mediconecta,com.mediconecta.modulos.tickets.ia,SugerenciaService,8,110,1,13,0,21,2,10,1,4
-mediconecta,com.mediconecta.modulos.tickets.ia,SugerenciaController,7,6,0,0,1,3,1,1,1,1
-mediconecta,com.mediconecta.modulos.tickets.ia,SugerenciaResponse,0,9,0,0,0,1,0,1,0,1
-mediconecta,com.mediconecta.modulos.tickets.ia,RespuestaSugerida,0,9,0,0,0,1,0,1,0,1
 mediconecta,com.mediconecta.modulos.usuario.entity,Rol,24,59,11,7,2,13,8,5,1,2
 mediconecta,com.mediconecta.modulos.usuario.entity,BloqueoCuenta,0,49,0,0,0,19,0,10,0,10
 mediconecta,com.mediconecta.modulos.usuario.entity,Usuario,0,94,0,0,0,36,0,17,0,17

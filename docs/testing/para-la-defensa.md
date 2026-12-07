@@ -62,9 +62,9 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 ### Cobertura y mutation (24, 25)
 
-- 874 tests, 3 corridas seguidas iguales (1 salteado: `SugerenciaEnVivoTest`, que necesita una clave de IA).
+- 849 tests, 3 corridas seguidas iguales, ninguno salteado.
 - Capa de negocio (`modulos/*/service`): **96,3 % de líneas y 90,5 % de ramas** (al empezar: 67,0 % y
-  55,4 %). Todo el backend: 90,1 % y 79,1 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
+  55,4 %). Todo el backend: 90,0 % y 79,0 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
   corta si baja de lo que fija el `pom.xml`.
 - Mutation (PIT): **87,7 %** de 1.497 mutantes detectados (meta 60 %); los módulos de la Parte B, 90,2 %.
   `auth` no tenía tests propios y daba 2 de 8: con `AuthServiceTest` da 8 de 8.
