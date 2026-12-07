@@ -84,9 +84,14 @@ public class SincronizadorChecksDeEnums implements SmartInitializingSingleton {
 		}
 
 		String lista = esperados.stream().map(v -> "'" + v + "'").collect(Collectors.joining(", "));
+		/*
+		 * Un DDL no admite parametros para nombres de tabla o columna, asi que se arma el texto.
+		 * Nada viene del usuario: tabla y columna salen del modelo JPA (anotaciones del codigo) y
+		 * los valores, de las constantes del enum (revisado para java:S2077).
+		 */
 		transactionTemplate.executeWithoutResult(tx -> {
-			jdbcTemplate.execute("alter table " + tabla + " drop constraint if exists " + nombre);
-			jdbcTemplate.execute("alter table " + tabla + " add constraint " + nombre
+			jdbcTemplate.execute("alter table " + tabla + " drop constraint if exists " + nombre); // NOSONAR: identificadores del modelo JPA
+			jdbcTemplate.execute("alter table " + tabla + " add constraint " + nombre // NOSONAR: identificadores del modelo JPA y valores del enum
 					+ " check (" + columna + " in (" + lista + "))");
 		});
 		log.info("check {} actualizado a los valores de {}: {}", nombre, tipoEnum.getSimpleName(), esperados);

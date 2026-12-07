@@ -74,4 +74,16 @@ class GatewayIATest {
 			return formato.cast(respuesta.get());
 		}
 	}
+
+	/**
+	 * Con un grupo repetido comun, la regex del email recorria cada ".algo" en forma recursiva:
+	 * un texto con miles de segmentos desbordaba la pila (java:S5998). Con cuantificadores
+	 * posesivos tapa lo mismo sin recursion.
+	 */
+	@Test
+	void unTextoEnormeNoDesbordaLaPila() {
+		String enorme = "escribile a ana@correo" + ".x".repeat(200_000) + " o al 11 4444 5555";
+
+		assertThat(GatewayIA.sinDatosPersonales(enorme)).isEqualTo("escribile a [email] o al [numero]");
+	}
 }

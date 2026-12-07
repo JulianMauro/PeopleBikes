@@ -71,8 +71,10 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
-				// Sin CSRF: el sistema es stateless y no usa cookies de sesion.
-				.csrf(csrf -> csrf.disable())
+				// Sin CSRF: el sistema es stateless y no usa cookies. El token viaja en el header
+				// Authorization, que el navegador no agrega solo en un pedido de otro sitio, asi
+				// que no hay nada que un CSRF pueda aprovechar (revisado para java:S4502).
+				.csrf(csrf -> csrf.disable()) // NOSONAR: API stateless con token en el header, sin cookies
 				// Sin sesiones en el servidor: la identidad viaja en el token de cada request.
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.headers(this::configurarHeaders)

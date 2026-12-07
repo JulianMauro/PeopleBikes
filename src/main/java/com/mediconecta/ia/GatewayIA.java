@@ -23,9 +23,14 @@ import com.mediconecta.integracion.CortaCircuito;
 public class GatewayIA {
 
 	private static final Logger log = LoggerFactory.getLogger(GatewayIA.class);
-	private static final Pattern EMAIL = Pattern.compile("[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+");
+	/*
+	 * Cuantificadores posesivos (++, {6,}+): matchean lo mismo, pero sin retroceder. Con un grupo
+	 * repetido comun, Java recorre la repeticion en forma recursiva y un texto muy largo puede
+	 * desbordar la pila (java:S5998).
+	 */
+	private static final Pattern EMAIL = Pattern.compile("[\\w.+-]++@[\\w-]++(?:\\.[\\w-]++)++");
 	/** DNI, telefono, tarjeta: 7 digitos o mas, aunque esten separados por puntos, espacios o guiones. */
-	private static final Pattern NUMERO_LARGO = Pattern.compile("\\+?\\d(?:[ .-]?\\d){6,}");
+	private static final Pattern NUMERO_LARGO = Pattern.compile("\\+?\\d(?:[ .-]?\\d){6,}+");
 
 	private final ProveedorIA proveedor;
 	private final CortaCircuito cortaCircuito = new CortaCircuito(3, Duration.ofMinutes(1));

@@ -1,5 +1,7 @@
 package com.mediconecta.mensajeria.config;
 
+import java.util.List;
+
 import org.apache.activemq.ActiveMQConnectionFactory;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,6 +27,13 @@ public class TopicoConfig implements DisposableBean {
 			@Value("${spring.activemq.user:}") String usuario,
 			@Value("${spring.activemq.password:}") String clave) {
 		ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory(usuario, clave, url);
+		// La app no manda ObjectMessage (JmsConfig usa JSON). Si llegara uno, solo se deserializan
+		// clases de los paquetes de mensajeria, nunca cualquier clase del classpath (java:S5301).
+		factory.setTrustAllPackages(false);
+		factory.setTrustedPackages(List.of(
+				"com.mediconecta.modulos.tickets.messaging",
+				"com.mediconecta.modulos.chatP2P.messaging",
+				"com.mediconecta.modulos.viaje.messaging"));
 		JmsConfig.aplicarLimites(factory);
 		// No es un @Bean: si lo fuera, Spring Boot dejaria de crear la conexion comun de la app.
 		this.conexion = new SingleConnectionFactory(factory);
