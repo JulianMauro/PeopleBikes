@@ -1,4 +1,4 @@
-Reproduccion de la alerta 40018 (SQL Injection, boolean) de ZAP - 2026-12-07T00:01:32Z
+Reproduccion de la alerta 40018 (SQL Injection, boolean) de ZAP - 2026-12-07T03:09:34Z
 Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, las respuestas serian distintas.
 
 /api/auth/register  dni   John Doe' AND '1'='1' --               -> el dni no puede superar los 20 caracteres [400]
@@ -7,14 +7,22 @@ Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, las resp
 /api/auth/register  email zaproxy@example.com' OR '1'='1' --     -> el email no tiene un formato valido [400]
 /api/auth/register  email zaproxy@example.com AND 1=1 --         -> el email no tiene un formato valido [400]
 /api/auth/register  email zaproxy@example.com AND 1=2 --         -> el email no tiene un formato valido [400]
+/api/auth/register  dni   John Doe" AND "1"="1" --               -> el dni no puede superar los 20 caracteres [400]
+/api/auth/register  dni   John Doe" AND "1"="2" --               -> el dni no puede superar los 20 caracteres [400]
+/api/auth/register  email zaproxy@example.com" AND "1"="1" --    -> el email no tiene un formato valido [400]
+/api/auth/register  email zaproxy@example.com" AND "1"="2" --    -> el email no tiene un formato valido [400]
 /api/usuarios       dni   John Doe' AND '1'='1' --               -> el dni no puede superar los 20 caracteres [400]
 /api/usuarios       dni   John Doe' AND '1'='2' --               -> el dni no puede superar los 20 caracteres [400]
 /api/usuarios       email zaproxy@example.com' AND '1'='1' --    -> el email no tiene un formato valido [400]
 /api/usuarios       email zaproxy@example.com' OR '1'='1' --     -> el email no tiene un formato valido [400]
 /api/usuarios       email zaproxy@example.com AND 1=1 --         -> el email no tiene un formato valido [400]
 /api/usuarios       email zaproxy@example.com AND 1=2 --         -> el email no tiene un formato valido [400]
+/api/usuarios       dni   John Doe" AND "1"="1" --               -> el dni no puede superar los 20 caracteres [400]
+/api/usuarios       dni   John Doe" AND "1"="2" --               -> el dni no puede superar los 20 caracteres [400]
+/api/usuarios       email zaproxy@example.com" AND "1"="1" --    -> el email no tiene un formato valido [400]
+/api/usuarios       email zaproxy@example.com" AND "1"="2" --    -> el email no tiene un formato valido [400]
 
-Usuarios con un email o dni con comillas, AND u OR (los valores de los ataques):
+Usuarios con un email o dni con comillas (simples o dobles), AND u OR (los valores de los ataques):
   filas: 0
 
 Registro y alta usan existsByEmail/existsByDni de Spring Data: consultas con parametros.

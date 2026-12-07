@@ -10,10 +10,12 @@ echo "Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, la
 echo
 probar() { # ruta campo valor
   local cuerpo
+  # Escapado JSON de las comillas dobles, como las manda ZAP en el cuerpo.
+  local v=${3//\"/\\\"}
   local -a auth=()
   [[ $1 == /api/usuarios ]] && auth=(-H "Authorization: Bearer $ADM")
-  if [[ $2 == dni ]]; then cuerpo="{\"nombre\":\"John Doe\",\"apellido\":\"John Doe\",\"email\":\"zap-sqli-$RANDOM$RANDOM@grupo3.test\",\"password\":\"ClaveSegura123\",\"dni\":\"$3\",\"telefono\":\"1\",\"rol\":\"CLIENTE\"}"
-  else cuerpo="{\"nombre\":\"John Doe\",\"apellido\":\"John Doe\",\"email\":\"$3\",\"password\":\"ClaveSegura123\",\"rol\":\"CLIENTE\"}"; fi
+  if [[ $2 == dni ]]; then cuerpo="{\"nombre\":\"John Doe\",\"apellido\":\"John Doe\",\"email\":\"zap-sqli-$RANDOM$RANDOM@grupo3.test\",\"password\":\"ClaveSegura123\",\"dni\":\"$v\",\"telefono\":\"1\",\"rol\":\"CLIENTE\"}"
+  else cuerpo="{\"nombre\":\"John Doe\",\"apellido\":\"John Doe\",\"email\":\"$v\",\"password\":\"ClaveSegura123\",\"rol\":\"CLIENTE\"}"; fi
   printf '%-19s %-5s %-38s -> ' "$1" "$2" "$3"
   curl -s -w ' [%{http_code}]\n' -H 'Content-Type: application/json' ${auth[@]+"${auth[@]}"} -d "$cuerpo" "http://localhost$1" | sed -E 's/.*"detail":"([^"]*)".*\[/\1 [/'
 }
@@ -24,10 +26,15 @@ for ruta in /api/auth/register /api/usuarios; do
   probar $ruta email "zaproxy@example.com' OR '1'='1' -- "
   probar $ruta email "zaproxy@example.com AND 1=1 -- "
   probar $ruta email "zaproxy@example.com AND 1=2 -- "
+  # Las variantes con comillas dobles, que usó la corrida final de ZAP.
+  probar $ruta dni 'John Doe" AND "1"="1" -- '
+  probar $ruta dni 'John Doe" AND "1"="2" -- '
+  probar $ruta email 'zaproxy@example.com" AND "1"="1" -- '
+  probar $ruta email 'zaproxy@example.com" AND "1"="2" -- '
 done
 echo
-echo "Usuarios con un email o dni con comillas, AND u OR (los valores de los ataques):"
-docker exec mediconecta-postgres psql -U mediconecta -d mediconecta_db -tAc "select count(*) from usuario where email ~ '[''=]| AND | OR ' or dni ~ '[''=]| AND | OR '" | sed 's/^/  filas: /'
+echo "Usuarios con un email o dni con comillas (simples o dobles), AND u OR (los valores de los ataques):"
+docker exec mediconecta-postgres psql -U mediconecta -d mediconecta_db -tAc "select count(*) from usuario where email ~ '[''\"=]| AND | OR ' or dni ~ '[''\"=]| AND | OR '" | sed 's/^/  filas: /'
 echo
 echo "Registro y alta usan existsByEmail/existsByDni de Spring Data: consultas con parametros."
 echo "El unico SQL armado con texto en src/main es de arranque (AmpliacionPasswordHash,"

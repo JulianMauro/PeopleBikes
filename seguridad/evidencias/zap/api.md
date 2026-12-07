@@ -21,7 +21,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | --- | --- | --- | --- | --- |
 | Medium | Exceeded High | http://frontend | Percentage of responses with status code 4xx | 99 % |
 | Info | Informational | http://frontend | Percentage of responses with status code 2xx | 1 % |
-| Info | Informational | http://frontend | Percentage of responses with status code 5xx | 2 % |
+| Info | Informational | http://frontend | Percentage of responses with status code 5xx | 1 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type application/json | 3 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type application/problem+json | 94 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type text/html | 1 % |
@@ -31,7 +31,6 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Info | Informational | http://frontend | Percentage of endpoints with method POST | 38 % |
 | Info | Informational | http://frontend | Percentage of endpoints with method PUT | 2 % |
 | Info | Informational | http://frontend | Count of total endpoints | 596    |
-| Info | Informational | http://frontend | Percentage of slow responses | 2 % |
 
 
 
@@ -43,7 +42,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Name | Risk Level | Number of Instances |
 | --- | --- | --- |
-| SQL Injection | High | 2 |
+| SQL Injection | High | 4 |
 | A Server Error response code was returned by the server | Low | 1 |
 | Timestamp Disclosure - Unix | Low | 1 |
 | Unexpected Content-Type was returned | Low | 12 |
@@ -72,25 +71,45 @@ SQL injection may be possible.
   * Node Name: `http://frontend/api/auth/register ()({nombre,apellido,email,password,dni,telefono})`
   * Method: `POST`
   * Parameter: `dni`
-  * Attack: `John Doe' OR '1'='1' -- `
+  * Attack: `John Doe" AND "1"="1" -- `
   * Evidence: ``
-  * Other Info: `The page results were successfully manipulated using the boolean conditions [John Doe' AND '1'='1' -- ] and [John Doe' OR '1'='1' -- ]
+  * Other Info: `The page results were successfully manipulated using the boolean conditions [John Doe" AND "1"="1" -- ] and [John Doe" AND "1"="2" -- ]
 The parameter value being modified was stripped from the HTML output for the purposes of the comparison.
-Data was NOT returned for the original parameter.
-The vulnerability was detected by successfully retrieving more data than originally returned, by manipulating the parameter.`
+Data was returned for the original parameter.
+The vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter.`
+* URL: http://frontend/api/auth/register
+  * Node Name: `http://frontend/api/auth/register ()({nombre,apellido,email,password,dni,telefono})`
+  * Method: `POST`
+  * Parameter: `email`
+  * Attack: `zaproxy@example.com" AND "1"="1" -- `
+  * Evidence: ``
+  * Other Info: `The page results were successfully manipulated using the boolean conditions [zaproxy@example.com" AND "1"="1" -- ] and [zaproxy@example.com" AND "1"="2" -- ]
+The parameter value being modified was stripped from the HTML output for the purposes of the comparison.
+Data was returned for the original parameter.
+The vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter.`
+* URL: http://frontend/api/usuarios
+  * Node Name: `http://frontend/api/usuarios ()({nombre,apellido,email,password,dni,telefono,rol})`
+  * Method: `POST`
+  * Parameter: `dni`
+  * Attack: `John Doe" AND "1"="1" -- `
+  * Evidence: ``
+  * Other Info: `The page results were successfully manipulated using the boolean conditions [John Doe" AND "1"="1" -- ] and [John Doe" AND "1"="2" -- ]
+The parameter value being modified was stripped from the HTML output for the purposes of the comparison.
+Data was returned for the original parameter.
+The vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter.`
 * URL: http://frontend/api/usuarios
   * Node Name: `http://frontend/api/usuarios ()({nombre,apellido,email,password,dni,telefono,rol})`
   * Method: `POST`
   * Parameter: `email`
-  * Attack: `zaproxy@example.com" OR "1"="1" -- `
+  * Attack: `zaproxy@example.com OR 1=1 -- `
   * Evidence: ``
-  * Other Info: `The page results were successfully manipulated using the boolean conditions [zaproxy@example.com" AND "1"="1" -- ] and [zaproxy@example.com" OR "1"="1" -- ]
+  * Other Info: `The page results were successfully manipulated using the boolean conditions [zaproxy@example.com AND 1=1 -- ] and [zaproxy@example.com OR 1=1 -- ]
 The parameter value being modified was stripped from the HTML output for the purposes of the comparison.
 Data was NOT returned for the original parameter.
 The vulnerability was detected by successfully retrieving more data than originally returned, by manipulating the parameter.`
 
 
-Instances: 2
+Instances: 4
 
 ### Solution
 
@@ -173,8 +192,8 @@ A timestamp was disclosed by the application/web server. - Unix
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1796601850`
-  * Other Info: `1796601850, which evaluates to: 2026-12-07 00:04:10.`
+  * Evidence: `1796612830`
+  * Other Info: `1796612830, which evaluates to: 2026-12-07 03:07:10.`
 
 
 Instances: 1
@@ -222,15 +241,15 @@ Raised by the 'Alert on Unexpected Content Types' script
   * Attack: ``
   * Evidence: `text/html`
   * Other Info: ``
-* URL: http://frontend/723498758324601528
-  * Node Name: `http://frontend/723498758324601528`
+* URL: http://frontend/183835524590342044
+  * Node Name: `http://frontend/183835524590342044`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `text/html`
   * Other Info: ``
-* URL: http://frontend/8658424322812530359
-  * Node Name: `http://frontend/8658424322812530359`
+* URL: http://frontend/7580801556337821273
+  * Node Name: `http://frontend/7580801556337821273`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -410,8 +429,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/7366161990413900607
-  * Node Name: `http://frontend/api/7366161990413900607`
+* URL: http://frontend/api/8386971277663286815
+  * Node Name: `http://frontend/api/8386971277663286815`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -431,8 +450,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/2657781831183417508
-  * Node Name: `http://frontend/api/admin/2657781831183417508`
+* URL: http://frontend/api/admin/3187608820725671102
+  * Node Name: `http://frontend/api/admin/3187608820725671102`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -452,8 +471,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/6453355570957212996
-  * Node Name: `http://frontend/api/admin/acciones/6453355570957212996`
+* URL: http://frontend/api/admin/acciones/6787188368515683997
+  * Node Name: `http://frontend/api/admin/acciones/6787188368515683997`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -487,8 +506,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/anclajes/10/5246468547506564076
-  * Node Name: `http://frontend/api/admin/acciones/anclajes/10/5246468547506564076`
+* URL: http://frontend/api/admin/acciones/anclajes/10/724864560316615046
+  * Node Name: `http://frontend/api/admin/acciones/anclajes/10/724864560316615046`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -501,8 +520,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/anclajes/4901408786102309075
-  * Node Name: `http://frontend/api/admin/acciones/anclajes/4901408786102309075`
+* URL: http://frontend/api/admin/acciones/anclajes/5902769141182172477
+  * Node Name: `http://frontend/api/admin/acciones/anclajes/5902769141182172477`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -536,15 +555,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/pagos/10/9155322202804636280
-  * Node Name: `http://frontend/api/admin/acciones/pagos/10/9155322202804636280`
+* URL: http://frontend/api/admin/acciones/pagos/10/8926389842270069117
+  * Node Name: `http://frontend/api/admin/acciones/pagos/10/8926389842270069117`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/pagos/6615388510043163502
-  * Node Name: `http://frontend/api/admin/acciones/pagos/6615388510043163502`
+* URL: http://frontend/api/admin/acciones/pagos/7904848041587039701
+  * Node Name: `http://frontend/api/admin/acciones/pagos/7904848041587039701`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -578,15 +597,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/strikes/10/1564498185071158252
-  * Node Name: `http://frontend/api/admin/acciones/strikes/10/1564498185071158252`
+* URL: http://frontend/api/admin/acciones/strikes/10/4142286063494266561
+  * Node Name: `http://frontend/api/admin/acciones/strikes/10/4142286063494266561`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/strikes/115646052007068935
-  * Node Name: `http://frontend/api/admin/acciones/strikes/115646052007068935`
+* URL: http://frontend/api/admin/acciones/strikes/8260070024184697456
+  * Node Name: `http://frontend/api/admin/acciones/strikes/8260070024184697456`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -620,15 +639,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/usuarios/10/8820121815170347646
-  * Node Name: `http://frontend/api/admin/acciones/usuarios/10/8820121815170347646`
+* URL: http://frontend/api/admin/acciones/usuarios/10/471103328417838765
+  * Node Name: `http://frontend/api/admin/acciones/usuarios/10/471103328417838765`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/usuarios/3898460841326952848
-  * Node Name: `http://frontend/api/admin/acciones/usuarios/3898460841326952848`
+* URL: http://frontend/api/admin/acciones/usuarios/8751572544548955537
+  * Node Name: `http://frontend/api/admin/acciones/usuarios/8751572544548955537`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -662,15 +681,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/viajes/10/8518568972375222010
-  * Node Name: `http://frontend/api/admin/acciones/viajes/10/8518568972375222010`
+* URL: http://frontend/api/admin/acciones/viajes/10/6661185923192992873
+  * Node Name: `http://frontend/api/admin/acciones/viajes/10/6661185923192992873`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/acciones/viajes/7237580227678007693
-  * Node Name: `http://frontend/api/admin/acciones/viajes/7237580227678007693`
+* URL: http://frontend/api/admin/acciones/viajes/4120639816494151146
+  * Node Name: `http://frontend/api/admin/acciones/viajes/4120639816494151146`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -739,15 +758,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/cupones/10/42570709034133089
-  * Node Name: `http://frontend/api/admin/cupones/10/42570709034133089`
+* URL: http://frontend/api/admin/cupones/10/4611373529977959795
+  * Node Name: `http://frontend/api/admin/cupones/10/4611373529977959795`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/cupones/5975311041019553733
-  * Node Name: `http://frontend/api/admin/cupones/5975311041019553733`
+* URL: http://frontend/api/admin/cupones/5907565106650543817
+  * Node Name: `http://frontend/api/admin/cupones/5907565106650543817`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -767,8 +786,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/datos/705352170279793520
-  * Node Name: `http://frontend/api/admin/datos/705352170279793520`
+* URL: http://frontend/api/admin/datos/1516423052098368960
+  * Node Name: `http://frontend/api/admin/datos/1516423052098368960`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -823,8 +842,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/fichas/3040814609408950082
-  * Node Name: `http://frontend/api/admin/fichas/3040814609408950082`
+* URL: http://frontend/api/admin/fichas/4965367204237569819
+  * Node Name: `http://frontend/api/admin/fichas/4965367204237569819`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -858,8 +877,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/fichas/bicicletas/3483228198400684812
-  * Node Name: `http://frontend/api/admin/fichas/bicicletas/3483228198400684812`
+* URL: http://frontend/api/admin/fichas/bicicletas/9154925269965004860
+  * Node Name: `http://frontend/api/admin/fichas/bicicletas/9154925269965004860`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -893,8 +912,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/fichas/usuarios/5905318517751428870
-  * Node Name: `http://frontend/api/admin/fichas/usuarios/5905318517751428870`
+* URL: http://frontend/api/admin/fichas/usuarios/7067972640639484591
+  * Node Name: `http://frontend/api/admin/fichas/usuarios/7067972640639484591`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -914,8 +933,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/4164323512986949856
-  * Node Name: `http://frontend/api/admin/flota/4164323512986949856`
+* URL: http://frontend/api/admin/flota/4092073687687089450
+  * Node Name: `http://frontend/api/admin/flota/4092073687687089450`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -935,8 +954,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/inconsistencias/7265038444829077671
-  * Node Name: `http://frontend/api/admin/flota/inconsistencias/7265038444829077671`
+* URL: http://frontend/api/admin/flota/inconsistencias/4019717724962772724
+  * Node Name: `http://frontend/api/admin/flota/inconsistencias/4019717724962772724`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -970,15 +989,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/inconsistencias/anclajes/10/7144476538973779348
-  * Node Name: `http://frontend/api/admin/flota/inconsistencias/anclajes/10/7144476538973779348`
+* URL: http://frontend/api/admin/flota/inconsistencias/anclajes/10/2322635735849080742
+  * Node Name: `http://frontend/api/admin/flota/inconsistencias/anclajes/10/2322635735849080742`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/inconsistencias/anclajes/3319146772301008169
-  * Node Name: `http://frontend/api/admin/flota/inconsistencias/anclajes/3319146772301008169`
+* URL: http://frontend/api/admin/flota/inconsistencias/anclajes/3873391014115986456
+  * Node Name: `http://frontend/api/admin/flota/inconsistencias/anclajes/3873391014115986456`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1012,15 +1031,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/inconsistencias/bicicletas/10/9091432545877095904
-  * Node Name: `http://frontend/api/admin/flota/inconsistencias/bicicletas/10/9091432545877095904`
+* URL: http://frontend/api/admin/flota/inconsistencias/bicicletas/10/4461082435197272315
+  * Node Name: `http://frontend/api/admin/flota/inconsistencias/bicicletas/10/4461082435197272315`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/inconsistencias/bicicletas/7132974218389359865
-  * Node Name: `http://frontend/api/admin/flota/inconsistencias/bicicletas/7132974218389359865`
+* URL: http://frontend/api/admin/flota/inconsistencias/bicicletas/4511352196676108317
+  * Node Name: `http://frontend/api/admin/flota/inconsistencias/bicicletas/4511352196676108317`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1054,8 +1073,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/flota/rebalanceo/1167754614581303007
-  * Node Name: `http://frontend/api/admin/flota/rebalanceo/1167754614581303007`
+* URL: http://frontend/api/admin/flota/rebalanceo/1949267985168635424
+  * Node Name: `http://frontend/api/admin/flota/rebalanceo/1949267985168635424`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1075,8 +1094,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mantenimiento/3909385061367619933
-  * Node Name: `http://frontend/api/admin/mantenimiento/3909385061367619933`
+* URL: http://frontend/api/admin/mantenimiento/1529855829896882952
+  * Node Name: `http://frontend/api/admin/mantenimiento/1529855829896882952`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1110,8 +1129,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mantenimiento/bicicletas/10/8624326490527992135
-  * Node Name: `http://frontend/api/admin/mantenimiento/bicicletas/10/8624326490527992135`
+* URL: http://frontend/api/admin/mantenimiento/bicicletas/10/5449191640869261266
+  * Node Name: `http://frontend/api/admin/mantenimiento/bicicletas/10/5449191640869261266`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1131,8 +1150,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mantenimiento/bicicletas/2093452795336014221
-  * Node Name: `http://frontend/api/admin/mantenimiento/bicicletas/2093452795336014221`
+* URL: http://frontend/api/admin/mantenimiento/bicicletas/3395576152592632588
+  * Node Name: `http://frontend/api/admin/mantenimiento/bicicletas/3395576152592632588`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1180,15 +1199,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mantenimiento/ordenes/10/371831017819689245
-  * Node Name: `http://frontend/api/admin/mantenimiento/ordenes/10/371831017819689245`
+* URL: http://frontend/api/admin/mantenimiento/ordenes/10/2101190972464090392
+  * Node Name: `http://frontend/api/admin/mantenimiento/ordenes/10/2101190972464090392`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mantenimiento/ordenes/8801236517184432066
-  * Node Name: `http://frontend/api/admin/mantenimiento/ordenes/8801236517184432066`
+* URL: http://frontend/api/admin/mantenimiento/ordenes/2001270212433670457
+  * Node Name: `http://frontend/api/admin/mantenimiento/ordenes/2001270212433670457`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1222,8 +1241,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/mensajes-muertos/7517561640201052651
-  * Node Name: `http://frontend/api/admin/mensajes-muertos/7517561640201052651`
+* URL: http://frontend/api/admin/mensajes-muertos/5316676901603630951
+  * Node Name: `http://frontend/api/admin/mensajes-muertos/5316676901603630951`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1264,15 +1283,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/pagos/10/745232049346530329
-  * Node Name: `http://frontend/api/admin/pagos/10/745232049346530329`
+* URL: http://frontend/api/admin/pagos/10/6714058625602403751
+  * Node Name: `http://frontend/api/admin/pagos/10/6714058625602403751`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/pagos/7221754477513210535
-  * Node Name: `http://frontend/api/admin/pagos/7221754477513210535`
+* URL: http://frontend/api/admin/pagos/4743314338314010156
+  * Node Name: `http://frontend/api/admin/pagos/4743314338314010156`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1334,15 +1353,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/pagos/webhooks/10/2703554596253806659
-  * Node Name: `http://frontend/api/admin/pagos/webhooks/10/2703554596253806659`
+* URL: http://frontend/api/admin/pagos/webhooks/10/2338122246163021041
+  * Node Name: `http://frontend/api/admin/pagos/webhooks/10/2338122246163021041`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/pagos/webhooks/7725324529479480987
-  * Node Name: `http://frontend/api/admin/pagos/webhooks/7725324529479480987`
+* URL: http://frontend/api/admin/pagos/webhooks/6868808997225628508
+  * Node Name: `http://frontend/api/admin/pagos/webhooks/6868808997225628508`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1376,8 +1395,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/suscripciones/2597952042834822850
-  * Node Name: `http://frontend/api/admin/suscripciones/2597952042834822850`
+* URL: http://frontend/api/admin/suscripciones/2358278539595409399
+  * Node Name: `http://frontend/api/admin/suscripciones/2358278539595409399`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1397,8 +1416,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/admin/suscripciones/vencimientos/5312821609781002247
-  * Node Name: `http://frontend/api/admin/suscripciones/vencimientos/5312821609781002247`
+* URL: http://frontend/api/admin/suscripciones/vencimientos/2519734666767468003
+  * Node Name: `http://frontend/api/admin/suscripciones/vencimientos/2519734666767468003`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1432,8 +1451,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/almacenes/5402290791246012253
-  * Node Name: `http://frontend/api/almacenes/5402290791246012253`
+* URL: http://frontend/api/almacenes/5028820860211817852
+  * Node Name: `http://frontend/api/almacenes/5028820860211817852`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1467,15 +1486,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/anclajes/10/8694450966274786632
-  * Node Name: `http://frontend/api/anclajes/10/8694450966274786632`
+* URL: http://frontend/api/anclajes/10/4441717244495541732
+  * Node Name: `http://frontend/api/anclajes/10/4441717244495541732`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/anclajes/4888350453598327136
-  * Node Name: `http://frontend/api/anclajes/4888350453598327136`
+* URL: http://frontend/api/anclajes/3786756710848810471
+  * Node Name: `http://frontend/api/anclajes/3786756710848810471`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1495,8 +1514,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/auth/6301565415442737275
-  * Node Name: `http://frontend/api/auth/6301565415442737275`
+* URL: http://frontend/api/auth/4609772920647132474
+  * Node Name: `http://frontend/api/auth/4609772920647132474`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1523,15 +1542,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/bicicletas/10/7000292690608836779
-  * Node Name: `http://frontend/api/bicicletas/10/7000292690608836779`
+* URL: http://frontend/api/bicicletas/10/5931741106537369786
+  * Node Name: `http://frontend/api/bicicletas/10/5931741106537369786`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/bicicletas/7248286994814273253
-  * Node Name: `http://frontend/api/bicicletas/7248286994814273253`
+* URL: http://frontend/api/bicicletas/313848849159443090
+  * Node Name: `http://frontend/api/bicicletas/313848849159443090`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1565,8 +1584,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/chat/10/2382946064169241208
-  * Node Name: `http://frontend/api/chat/10/2382946064169241208`
+* URL: http://frontend/api/chat/10/4485402617218412792
+  * Node Name: `http://frontend/api/chat/10/4485402617218412792`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1586,8 +1605,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/chat/10/mensajes/8966894366717593004
-  * Node Name: `http://frontend/api/chat/10/mensajes/8966894366717593004`
+* URL: http://frontend/api/chat/10/mensajes/2846718567505774948
+  * Node Name: `http://frontend/api/chat/10/mensajes/2846718567505774948`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1607,8 +1626,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/chat/560969163858425739
-  * Node Name: `http://frontend/api/chat/560969163858425739`
+* URL: http://frontend/api/chat/7728114723386617960
+  * Node Name: `http://frontend/api/chat/7728114723386617960`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1628,8 +1647,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/cupones/3897081713018695279
-  * Node Name: `http://frontend/api/cupones/3897081713018695279`
+* URL: http://frontend/api/cupones/480262508740940155
+  * Node Name: `http://frontend/api/cupones/480262508740940155`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1677,8 +1696,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/estaciones/10/8778440430258766063
-  * Node Name: `http://frontend/api/estaciones/10/8778440430258766063`
+* URL: http://frontend/api/estaciones/10/8278430982955915902
+  * Node Name: `http://frontend/api/estaciones/10/8278430982955915902`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1691,8 +1710,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/estaciones/7054989503082336907
-  * Node Name: `http://frontend/api/estaciones/7054989503082336907`
+* URL: http://frontend/api/estaciones/6733607043521054285
+  * Node Name: `http://frontend/api/estaciones/6733607043521054285`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1712,8 +1731,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/membresias/10/1255027116333118461
-  * Node Name: `http://frontend/api/membresias/10/1255027116333118461`
+* URL: http://frontend/api/membresias/10/1946301409438282883
+  * Node Name: `http://frontend/api/membresias/10/1946301409438282883`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1733,8 +1752,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/membresias/8356573416992145070
-  * Node Name: `http://frontend/api/membresias/8356573416992145070`
+* URL: http://frontend/api/membresias/3918469012620534478
+  * Node Name: `http://frontend/api/membresias/3918469012620534478`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1754,8 +1773,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/migraciones/1370888639050627360
-  * Node Name: `http://frontend/api/migraciones/1370888639050627360`
+* URL: http://frontend/api/migraciones/2450159840182742571
+  * Node Name: `http://frontend/api/migraciones/2450159840182742571`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1789,8 +1808,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/monitoreo/4425296049969989592
-  * Node Name: `http://frontend/api/monitoreo/4425296049969989592`
+* URL: http://frontend/api/monitoreo/6849297645052104963
+  * Node Name: `http://frontend/api/monitoreo/6849297645052104963`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1803,8 +1822,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/monitoreo/usuarios-activos/6951840863391487654
-  * Node Name: `http://frontend/api/monitoreo/usuarios-activos/6951840863391487654`
+* URL: http://frontend/api/monitoreo/usuarios-activos/5825176882695657485
+  * Node Name: `http://frontend/api/monitoreo/usuarios-activos/5825176882695657485`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1845,15 +1864,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/notificaciones/10/7652856564926913410
-  * Node Name: `http://frontend/api/notificaciones/10/7652856564926913410`
+* URL: http://frontend/api/notificaciones/10/9185355174967553618
+  * Node Name: `http://frontend/api/notificaciones/10/9185355174967553618`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/notificaciones/3148553601988339465
-  * Node Name: `http://frontend/api/notificaciones/3148553601988339465`
+* URL: http://frontend/api/notificaciones/148932393614084217
+  * Node Name: `http://frontend/api/notificaciones/148932393614084217`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1887,19 +1906,19 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/pagos/10/1676498442680699045
-  * Node Name: `http://frontend/api/pagos/10/1676498442680699045`
+* URL: http://frontend/api/pagos/10/597204086697881228
+  * Node Name: `http://frontend/api/pagos/10/597204086697881228`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/pagos/7941864718859212004
-  * Node Name: `http://frontend/api/pagos/7941864718859212004`
+* URL: http://frontend/api/pagos/8105036791906408917
+  * Node Name: `http://frontend/api/pagos/8105036791906408917`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `404`
+  * Evidence: `403`
   * Other Info: ``
 * URL: http://frontend/api/pagos/pasarela/
   * Node Name: `http://frontend/api/pagos/pasarela/`
@@ -1922,8 +1941,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/pagos/webhook/7671542286400884453
-  * Node Name: `http://frontend/api/pagos/webhook/7671542286400884453`
+* URL: http://frontend/api/pagos/webhook/8749480328431349157
+  * Node Name: `http://frontend/api/pagos/webhook/8749480328431349157`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1950,8 +1969,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/reportes/753419575338498368
-  * Node Name: `http://frontend/api/reportes/753419575338498368`
+* URL: http://frontend/api/reportes/1711470534777081245
+  * Node Name: `http://frontend/api/reportes/1711470534777081245`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1971,8 +1990,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/reportes/area/16667865281706447
-  * Node Name: `http://frontend/api/reportes/area/16667865281706447`
+* URL: http://frontend/api/reportes/area/5858021578125385663
+  * Node Name: `http://frontend/api/reportes/area/5858021578125385663`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2132,8 +2151,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/5144759206655255489
-  * Node Name: `http://frontend/api/soporte/5144759206655255489`
+* URL: http://frontend/api/soporte/3075071024943503059
+  * Node Name: `http://frontend/api/soporte/3075071024943503059`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2167,8 +2186,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/1918822508292053941
-  * Node Name: `http://frontend/api/soporte/tickets/10/1918822508292053941`
+* URL: http://frontend/api/soporte/tickets/10/3213993908016792162
+  * Node Name: `http://frontend/api/soporte/tickets/10/3213993908016792162`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2202,15 +2221,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/anclajes/10/6675387643280630340
-  * Node Name: `http://frontend/api/soporte/tickets/10/anclajes/10/6675387643280630340`
+* URL: http://frontend/api/soporte/tickets/10/anclajes/10/5844311461569011925
+  * Node Name: `http://frontend/api/soporte/tickets/10/anclajes/10/5844311461569011925`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/anclajes/654266592123519806
-  * Node Name: `http://frontend/api/soporte/tickets/10/anclajes/654266592123519806`
+* URL: http://frontend/api/soporte/tickets/10/anclajes/1126166601503866466
+  * Node Name: `http://frontend/api/soporte/tickets/10/anclajes/1126166601503866466`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2244,15 +2263,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/pagos/10/3583173281332893333
-  * Node Name: `http://frontend/api/soporte/tickets/10/pagos/10/3583173281332893333`
+* URL: http://frontend/api/soporte/tickets/10/pagos/10/4646374589447200201
+  * Node Name: `http://frontend/api/soporte/tickets/10/pagos/10/4646374589447200201`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/pagos/650330840740585000
-  * Node Name: `http://frontend/api/soporte/tickets/10/pagos/650330840740585000`
+* URL: http://frontend/api/soporte/tickets/10/pagos/2652182403316247776
+  * Node Name: `http://frontend/api/soporte/tickets/10/pagos/2652182403316247776`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2286,15 +2305,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/strikes/10/7346772170313783572
-  * Node Name: `http://frontend/api/soporte/tickets/10/strikes/10/7346772170313783572`
+* URL: http://frontend/api/soporte/tickets/10/strikes/10/5906907814513835213
+  * Node Name: `http://frontend/api/soporte/tickets/10/strikes/10/5906907814513835213`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/strikes/4938203784263110141
-  * Node Name: `http://frontend/api/soporte/tickets/10/strikes/4938203784263110141`
+* URL: http://frontend/api/soporte/tickets/10/strikes/2997948969363923504
+  * Node Name: `http://frontend/api/soporte/tickets/10/strikes/2997948969363923504`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2342,22 +2361,22 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/viajes/10/6794734839004018374
-  * Node Name: `http://frontend/api/soporte/tickets/10/viajes/10/6794734839004018374`
+* URL: http://frontend/api/soporte/tickets/10/viajes/10/5536687271273560931
+  * Node Name: `http://frontend/api/soporte/tickets/10/viajes/10/5536687271273560931`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/10/viajes/6056497266364381316
-  * Node Name: `http://frontend/api/soporte/tickets/10/viajes/6056497266364381316`
+* URL: http://frontend/api/soporte/tickets/10/viajes/7463917835632560533
+  * Node Name: `http://frontend/api/soporte/tickets/10/viajes/7463917835632560533`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/soporte/tickets/4646811143888343478
-  * Node Name: `http://frontend/api/soporte/tickets/4646811143888343478`
+* URL: http://frontend/api/soporte/tickets/513504631215881983
+  * Node Name: `http://frontend/api/soporte/tickets/513504631215881983`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2370,8 +2389,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/strikes/4633264303234516902
-  * Node Name: `http://frontend/api/strikes/4633264303234516902`
+* URL: http://frontend/api/strikes/9182843718231150072
+  * Node Name: `http://frontend/api/strikes/9182843718231150072`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2405,8 +2424,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/strikes/usuario/2013663354826478883
-  * Node Name: `http://frontend/api/strikes/usuario/2013663354826478883`
+* URL: http://frontend/api/strikes/usuario/1915294187114479658
+  * Node Name: `http://frontend/api/strikes/usuario/1915294187114479658`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2419,8 +2438,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/suscripciones/8943679942317991655
-  * Node Name: `http://frontend/api/suscripciones/8943679942317991655`
+* URL: http://frontend/api/suscripciones/814989690130496484
+  * Node Name: `http://frontend/api/suscripciones/814989690130496484`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2461,15 +2480,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/tickets/10/7969840915399273164
-  * Node Name: `http://frontend/api/tickets/10/7969840915399273164`
+* URL: http://frontend/api/tickets/10/1826732615080856692
+  * Node Name: `http://frontend/api/tickets/10/1826732615080856692`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/tickets/8186897272325085218
-  * Node Name: `http://frontend/api/tickets/8186897272325085218`
+* URL: http://frontend/api/tickets/2454640746601059621
+  * Node Name: `http://frontend/api/tickets/2454640746601059621`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2545,8 +2564,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/usuarios/10/5152229518374678818
-  * Node Name: `http://frontend/api/usuarios/10/5152229518374678818`
+* URL: http://frontend/api/usuarios/10/6881035247140981693
+  * Node Name: `http://frontend/api/usuarios/10/6881035247140981693`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2566,15 +2585,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/usuarios/10/bloqueo/6491127464282549615
-  * Node Name: `http://frontend/api/usuarios/10/bloqueo/6491127464282549615`
+* URL: http://frontend/api/usuarios/10/bloqueo/883759847140050041
+  * Node Name: `http://frontend/api/usuarios/10/bloqueo/883759847140050041`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/usuarios/4214693425002335274
-  * Node Name: `http://frontend/api/usuarios/4214693425002335274`
+* URL: http://frontend/api/usuarios/3789224379810662579
+  * Node Name: `http://frontend/api/usuarios/3789224379810662579`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -2587,8 +2606,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://frontend/api/viajes/163058460594400282
-  * Node Name: `http://frontend/api/viajes/163058460594400282`
+* URL: http://frontend/api/viajes/7261454652619267434
+  * Node Name: `http://frontend/api/viajes/7261454652619267434`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -3547,21 +3566,21 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("4864458824003076012.owasp.org")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("3420611622425837543.owasp.org")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("5;URL='https://4864458824003076012.owasp.org'")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("5;URL='https://3420611622425837543.owasp.org'")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("5;URL='https://4864458824003076012.owasp.org/?John Doe'")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("5;URL='https://3420611622425837543.owasp.org/?John Doe'")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -3862,21 +3881,21 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("Set-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("Set-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("UIeRIRQtlXnUkRJmMJoItpLjNDUCMplkrMtZTJVIntQhnvpdPbXeNrTcSrScFXtovEpOvRrnEuXbXfNGGmOnINAVEoyCLtKvjpyDwARlHTIDPpCjbjZbPsawAADXPpOedKwBMDFVnpBnfhOcrTLLAWOYgWYjJcUbDwmuvdgVgYgJykFowZtireacvLoSTNIRbapZVTAoJdvVBCELYkmcMvsjRVkgHmhcDaGjVceBrCcVolnEAuVtSSEOAmuaPUfdhFPYAYWXbHUXUpZuTHTsYMjGZtiMFhnvdVQuxmUmGPLDyKQAiUpQvHJRdTuymUsliXCovHdwASLqlFWFeHfOOXZeKAqCatoaybvWklyObgDkeQgivLcFOoPbrfIukyyhlRWDFyoUAhQKvifXicZEXixlalOdUtVABuWmlxCKPiucQRKPDKbytkPQOivvRdYEbCjfQlNkLRFDeyOOxUEfTfOgWfHnohOsIXTeJvfKBmGaThgTcRqcgTjGjiKqwbG)`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("URL='http://3420611622425837543.owasp.org'")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("URL='http://4864458824003076012.owasp.org'")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("XHRpLYstSGSNemXsPGXEFVZGRSkknPCIxpdXXNctpRCOggDkTmgMUxegLEicGKoTrjOXjmWdCJXPyCUnhrRDvxqvuPabYdfeZjAWXRUvilcJAHqojrlkpZtBxFVhNOnOoogmnBlgnrmEDPkqvykBuUndqTEhovltxPKEguuKBabmLvTbWDDIFBxUElBqVgwxJXxbApJMfxfMkwZDrJTnpQIqHKVRvlaJgcWikklwCGgukjFNECJmqDywNjAqhLlsmJmPefScLqsBPDvkgmPUApJHMOnNNCPYosYEwkMhCjHEDhNFRODNHCXUbwKtwnflAihWDBMTNeYMBdXbQnnHPawqpmpnOrgBSITWionlxEGBZUZoKvCKFcdHrvcSHtfnEAlRJWVsiCigiRMDMufhIqpxWBUZvNLtCZyUgobdClOGfWYAwiLyFnQxqSiqWyJsNQsohhZjrXSJIUAyEAEgFqpbZChhCaKPxrpWTJpHcRBdbnwsxVgGFoKMwfweXCU)`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -3918,7 +3937,7 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("\"+response.write(880,312*56,050)+\"")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("\"+response.write(152,717*596,374)+\"")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -3960,42 +3979,42 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\r\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\r\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\r\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c\r\n")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any?\r\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497\r\n")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\r\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\r\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\r\nSet-cookie: Tamper=9ebdedac-92a7-4dad-8108-f66389f0a49c\r\n")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("any\r\nSet-cookie: Tamper=f5ad07e4-2950-40fa-b65d-cf2608c93497\r\n")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -4016,7 +4035,7 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("http://\\4864458824003076012.owasp.org")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("http://\\3420611622425837543.owasp.org")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -4058,35 +4077,35 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://4864458824003076012%2eowasp%2eorg")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://3420611622425837543%2eowasp%2eorg")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://4864458824003076012.owasp.org")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://3420611622425837543.owasp.org")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://4864458824003076012.owasp.org/?John Doe")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://3420611622425837543.owasp.org/?John Doe")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://\\4864458824003076012.owasp.org")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("https://\\3420611622425837543.owasp.org")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("response.write(880,312*56,050)")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("response.write(152,717*596,374)")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -4142,98 +4161,98 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj 6572*8358 zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj 2763*4325 zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj#set($x=6173*9531)${x}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj#set($x=2912*9136)${x}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj#{2424*1655}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj#{6821*4169}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj${8182*6342}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj${3985*2925}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj<%=3713*9374%>zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj<%=6351*1466%>zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj<p th:text=\"${5898*3998}\"></p>zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj<p th:text=\"${5250*3613}\"></p>zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{#8034*1403}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{#2555*1688}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{5147*2451}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{1619*8325}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{@7247*6764}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{@8657*9652}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{@math key=\"5790\" method=\"multiply\" operand=\"9167\"/}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{@math key=\"5532\" method=\"multiply\" operand=\"9258\"/}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{1386*1294}}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{11900|add:24810}}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{30700|add:65540}}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{1743*7075}}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{=6543*7663}}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{=2802*3437}}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
 * URL: http://frontend/api/pagos/webhook/mercadopago%3Fquery=ZAP
-  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{print \"4151\" \"7050\"}}zj")`
+  * Node Name: `http://frontend/api/pagos/webhook/mercadopago (query)("zj{{print \"7516\" \"2313\"}}zj")`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -4803,15 +4822,22 @@ The response contents are not storable by caching components such as proxy serve
   * Attack: ``
   * Evidence: `DELETE `
   * Other Info: ``
-* URL: http://frontend/api/estaciones/10
-  * Node Name: `http://frontend/api/estaciones/10`
+* URL: http://frontend/api/usuarios/10
+  * Node Name: `http://frontend/api/usuarios/10`
+  * Method: `DELETE`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `DELETE `
+  * Other Info: ``
+* URL: http://frontend/api/docs
+  * Node Name: `http://frontend/api/docs`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `no-store`
   * Other Info: ``
-* URL: http://frontend/api/membresias/10
-  * Node Name: `http://frontend/api/membresias/10`
+* URL: http://frontend/api/estaciones/10
+  * Node Name: `http://frontend/api/estaciones/10`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -4823,13 +4849,6 @@ The response contents are not storable by caching components such as proxy serve
   * Parameter: ``
   * Attack: ``
   * Evidence: `no-store`
-  * Other Info: ``
-* URL: http://frontend/api/membresias/10
-  * Node Name: `http://frontend/api/membresias/10 ()({nombre,tipo,tiempoPermitidoMinutos,precio,tarifaMinutoExtra,viajesPorDia,tiempoEsperaMinutos,descripcion,promocional,promoHasta})`
-  * Method: `PUT`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `PUT `
   * Other Info: ``
 
 Instances: Systemic

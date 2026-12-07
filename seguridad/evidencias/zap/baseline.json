@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Mon, 7 Dec 2026 00:04:05",
-	"created": "2026-12-07T00:04:05.417032002Z",
+	"@generated": "Mon, 7 Dec 2026 03:07:05",
+	"created": "2026-12-07T03:07:05.465702667Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -18,7 +18,7 @@
 			"site": "http://frontend",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "73"
+			"statistic": "66"
 		},
 		{
 			"level": "Info",
@@ -26,7 +26,7 @@
 			"site": "http://frontend",
 			"key": "insight.code.3xx",
 			"description": "Percentage of responses with status code 3xx",
-			"statistic": "5"
+			"statistic": "4"
 		},
 		{
 			"level": "Info",
@@ -34,7 +34,7 @@
 			"site": "http://frontend",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "21"
+			"statistic": "28"
 		},
 		{
 			"level": "Info",
@@ -42,7 +42,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.application/javascript",
 			"description": "Percentage of endpoints with content type application/javascript",
-			"statistic": "10"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -50,7 +50,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.application/problem+json",
 			"description": "Percentage of endpoints with content type application/problem+json",
-			"statistic": "20"
+			"statistic": "27"
 		},
 		{
 			"level": "Info",
@@ -58,7 +58,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.font/woff2",
 			"description": "Percentage of endpoints with content type font/woff2",
-			"statistic": "10"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -66,7 +66,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.image/svg+xml",
 			"description": "Percentage of endpoints with content type image/svg+xml",
-			"statistic": "10"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -74,7 +74,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.text/css",
 			"description": "Percentage of endpoints with content type text/css",
-			"statistic": "10"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -82,7 +82,15 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.ctype.text/html",
 			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "40"
+			"statistic": "27"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://frontend",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -90,7 +98,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.method.GET",
 			"description": "Percentage of endpoints with method GET",
-			"statistic": "80"
+			"statistic": "81"
 		},
 		{
 			"level": "Info",
@@ -98,7 +106,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.method.POST",
 			"description": "Percentage of endpoints with method POST",
-			"statistic": "20"
+			"statistic": "18"
 		},
 		{
 			"level": "Info",
@@ -106,15 +114,7 @@
 			"site": "http://frontend",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "10"
-		},
-		{
-			"level": "Info",
-			"reason": "Informational",
-			"site": "http://frontend",
-			"key": "insight.response.slow",
-			"description": "Percentage of slow responses",
-			"statistic": "2"
+			"statistic": "11"
 		}
 	],
 	"site":[ 
@@ -145,7 +145,7 @@
 							"otherinfo": "style-src includes unsafe-inline."
 						},
 						{
-							"id": "24",
+							"id": "23",
 							"uri": "http://frontend/",
 							"nodeName": "http:\/\/frontend\/",
 							"method": "GET",
@@ -155,19 +155,9 @@
 							"otherinfo": "style-src includes unsafe-inline."
 						},
 						{
-							"id": "38",
+							"id": "29",
 							"uri": "http://frontend/login",
 							"nodeName": "http:\/\/frontend\/login",
-							"method": "GET",
-							"param": "Content-Security-Policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
-							"otherinfo": "style-src includes unsafe-inline."
-						},
-						{
-							"id": "13",
-							"uri": "http://frontend/robots.txt",
-							"nodeName": "http:\/\/frontend\/robots.txt",
 							"method": "GET",
 							"param": "Content-Security-Policy",
 							"attack": "",
@@ -185,14 +175,14 @@
 							"otherinfo": "style-src includes unsafe-inline."
 						}
 					],
-					"count": "5",
+					"count": "4",
 					"systemic": false,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
 					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
 					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "8"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90004",
@@ -205,7 +195,7 @@
 					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
 					"instances":[ 
 						{
-							"id": "5",
+							"id": "6",
 							"uri": "http://frontend",
 							"nodeName": "http:\/\/frontend",
 							"method": "GET",
@@ -215,7 +205,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "23",
+							"id": "20",
 							"uri": "http://frontend/",
 							"nodeName": "http:\/\/frontend\/",
 							"method": "GET",
@@ -225,19 +215,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "37",
+							"id": "28",
 							"uri": "http://frontend/login",
 							"nodeName": "http:\/\/frontend\/login",
-							"method": "GET",
-							"param": "Cross-Origin-Embedder-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "8",
-							"uri": "http://frontend/robots.txt",
-							"nodeName": "http:\/\/frontend\/robots.txt",
 							"method": "GET",
 							"param": "Cross-Origin-Embedder-Policy",
 							"attack": "",
@@ -255,14 +235,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "5",
+					"count": "4",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "1"
+					"sourceid": "8"
 				},
 				{
 					"pluginid": "120000",
@@ -275,27 +255,7 @@
 					"desc": "<p>Information was stored in browser localStorage.</p><p>This is not unusual or necessarily unsafe - this informational alert has been raised to help you get a better understanding of what this app is doing. For more details see the Client tabs - this information was set directly in the browser and will therefore not necessarily appear in this form in any HTTP(S) messages.</p>",
 					"instances":[ 
 						{
-							"id": "20",
-							"uri": "http://frontend/",
-							"nodeName": "http:\/\/frontend\/",
-							"method": "GET",
-							"param": "peoplebikes:fondo",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "The following data (key=value) was set: peoplebikes:fondo=rayas\nNote that this alert will only be raised once for each URL + key."
-						},
-						{
-							"id": "19",
-							"uri": "http://frontend/",
-							"nodeName": "http:\/\/frontend\/",
-							"method": "GET",
-							"param": "peoplebikes:tarjeta",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "The following data (key=value) was set: peoplebikes:tarjeta=ticket\nNote that this alert will only be raised once for each URL + key."
-						},
-						{
-							"id": "34",
+							"id": "26",
 							"uri": "http://frontend/login",
 							"nodeName": "http:\/\/frontend\/login",
 							"method": "GET",
@@ -305,7 +265,7 @@
 							"otherinfo": "The following data (key=value) was set: peoplebikes:fondo=rayas\nNote that this alert will only be raised once for each URL + key."
 						},
 						{
-							"id": "35",
+							"id": "25",
 							"uri": "http://frontend/login",
 							"nodeName": "http:\/\/frontend\/login",
 							"method": "GET",
@@ -315,14 +275,14 @@
 							"otherinfo": "The following data (key=value) was set: peoplebikes:tarjeta=ticket\nNote that this alert will only be raised once for each URL + key."
 						}
 					],
-					"count": "4",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>This is an informational alert and no action is necessary. </p>",
 					"otherinfo": "<p>The following data (key=value) was set: peoplebikes:fondo=rayas</p><p>Note that this alert will only be raised once for each URL + key.</p>",
 					"reference": "",
 					"cweid": "359",
 					"wascid": "13",
-					"sourceid": "16"
+					"sourceid": "24"
 				},
 				{
 					"pluginid": "10027",
@@ -335,9 +295,9 @@
 					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
 					"instances":[ 
 						{
-							"id": "21",
-							"uri": "http://frontend/assets/index-BhMax9Bn.js",
-							"nodeName": "http:\/\/frontend\/assets\/index-BhMax9Bn.js",
+							"id": "17",
+							"uri": "http://frontend/assets/index-C3IvgS75.js",
+							"nodeName": "http:\/\/frontend\/assets\/index-C3IvgS75.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -352,7 +312,7 @@
 					"reference": "",
 					"cweid": "615",
 					"wascid": "13",
-					"sourceid": "15"
+					"sourceid": "18"
 				},
 				{
 					"pluginid": "10109",
@@ -371,58 +331,78 @@
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-BhMax9Bn.js\"></script>",
+							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-C3IvgS75.js\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "25",
+							"id": "24",
 							"uri": "http://frontend/",
 							"nodeName": "http:\/\/frontend\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-BhMax9Bn.js\"></script>",
+							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-C3IvgS75.js\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "39",
+							"id": "30",
 							"uri": "http://frontend/login",
 							"nodeName": "http:\/\/frontend\/login",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-BhMax9Bn.js\"></script>",
+							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-C3IvgS75.js\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "16",
-							"uri": "http://frontend/robots.txt",
-							"nodeName": "http:\/\/frontend\/robots.txt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-BhMax9Bn.js\"></script>",
-							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
-						},
-						{
-							"id": "15",
+							"id": "13",
 							"uri": "http://frontend/sitemap.xml",
 							"nodeName": "http:\/\/frontend\/sitemap.xml",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-BhMax9Bn.js\"></script>",
+							"evidence": "<script type=\"module\" crossorigin src=\"/assets/index-C3IvgS75.js\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						}
 					],
-					"count": "5",
+					"count": "4",
 					"systemic": false,
 					"solution": "<p>This is an informational alert and so no changes are required.</p>",
 					"otherinfo": "<p>No links have been found while there are scripts, which is an indication that this is a modern web application.</p>",
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "8"
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "7",
+							"uri": "http://frontend/api/",
+							"nodeName": "http:\/\/frontend\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "10"
 				},
 				{
 					"pluginid": "10049",
@@ -435,9 +415,9 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "18",
-							"uri": "http://frontend/assets/index-BhMax9Bn.js",
-							"nodeName": "http:\/\/frontend\/assets\/index-BhMax9Bn.js",
+							"id": "16",
+							"uri": "http://frontend/assets/index-C3IvgS75.js",
+							"nodeName": "http:\/\/frontend\/assets\/index-C3IvgS75.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -445,9 +425,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6",
-							"uri": "http://frontend/assets/index-gndg_OhL.css",
-							"nodeName": "http:\/\/frontend\/assets\/index-gndg_OhL.css",
+							"id": "2",
+							"uri": "http://frontend/assets/index-CUweZR_V.css",
+							"nodeName": "http:\/\/frontend\/assets\/index-CUweZR_V.css",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -455,7 +435,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "27",
+							"id": "22",
 							"uri": "http://frontend/assets/righteous-latin-400-normal-DIzXvQUm.woff2",
 							"nodeName": "http:\/\/frontend\/assets\/righteous-latin-400-normal-DIzXvQUm.woff2",
 							"method": "GET",
@@ -465,7 +445,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "0",
+							"id": "1",
 							"uri": "http://frontend/favicon.svg",
 							"nodeName": "http:\/\/frontend\/favicon.svg",
 							"method": "GET",
@@ -473,16 +453,26 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "0",
+							"uri": "http://frontend/robots.txt",
+							"nodeName": "http:\/\/frontend\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "15"
+					"sourceid": "18"
 				},
 				{
 					"pluginid": "10049",
@@ -505,7 +495,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "22",
+							"id": "19",
 							"uri": "http://frontend/",
 							"nodeName": "http:\/\/frontend\/",
 							"method": "GET",
@@ -515,17 +505,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "1",
-							"uri": "http://frontend/robots.txt",
-							"nodeName": "http:\/\/frontend\/robots.txt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "no-cache",
-							"otherinfo": ""
-						},
-						{
-							"id": "2",
+							"id": "4",
 							"uri": "http://frontend/sitemap.xml",
 							"nodeName": "http:\/\/frontend\/sitemap.xml",
 							"method": "GET",
@@ -535,14 +515,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "3",
 					"systemic": false,
 					"solution": "",
 					"otherinfo": "",
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "8"
+					"sourceid": "1"
 				}
 			]
 		}
