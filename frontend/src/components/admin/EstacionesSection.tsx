@@ -29,9 +29,16 @@ export function EstacionesSection({ onCambio }: Props) {
 	const [modalAnclajeAbierto, setModalAnclajeAbierto] = useState(false);
 	const [numeroAnclaje, setNumeroAnclaje] = useState(1);
 	const [errorAnclaje, setErrorAnclaje] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 
 	function recargar() {
-		estacionesApi.listar().then((lista) => setEstaciones(lista as EstacionGestion[]));
+		estacionesApi
+			.listar()
+			.then((lista) => {
+				setEstaciones(lista as EstacionGestion[]);
+				setErrorCarga(null);
+			})
+			.catch(() => setErrorCarga('No se pudieron cargar las estaciones.'));
 	}
 
 	useEffect(recargar, []);
@@ -151,6 +158,12 @@ export function EstacionesSection({ onCambio }: Props) {
 				<button onClick={abrirCrear}>+ Nueva estación</button>
 			</div>
 
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
+
 			<ul className="lista-expandible">
 				{estaciones.map((est) => (
 					<li key={est.id}>
@@ -250,7 +263,7 @@ export function EstacionesSection({ onCambio }: Props) {
 					}
 				>
 					<Field label="Nombre" required helpText="Cómo se va a mostrar esta estación en toda la app.">
-						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} autoFocus />
+						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} data-autofocus />
 					</Field>
 					<Field label="Dirección" required helpText="Ubicación física de la estación.">
 						<input value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })} />
@@ -295,7 +308,7 @@ export function EstacionesSection({ onCambio }: Props) {
 							min={1}
 							value={numeroAnclaje}
 							onChange={(e) => setNumeroAnclaje(Number(e.target.value))}
-							autoFocus
+							data-autofocus
 						/>
 					</Field>
 					{errorAnclaje && <p className="error">{errorAnclaje}</p>}
