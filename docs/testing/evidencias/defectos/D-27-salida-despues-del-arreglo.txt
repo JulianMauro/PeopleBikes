@@ -1,0 +1,4 @@
+2026-12-07T01:04:49Z  contra http://localhost (backend reconstruido con el arreglo de D-27)
+alta admin2: 201
+registro cliente: 201
+resultado: los dos con 200 = 0, uno 200 y otro 409 = 25, otros = 0

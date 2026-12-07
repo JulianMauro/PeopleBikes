@@ -12,13 +12,13 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 | | Bloqueante | Crítica | Mayor | Menor | Total |
 |---|---|---|---|---|---|
 | Encontrados | 1 | 3 | 12 | 13 | 29 |
-| Cerrados | 1 | 3 | 11 | 10 | 25 |
-| **Abiertos** | **0** | **0** | **1** | **3** | **4** |
+| Cerrados | 1 | 3 | 12 | 11 | 27 |
+| **Abiertos** | **0** | **0** | **0** | **2** | **2** |
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
-Quedan abiertos D-20 (Menor, aceptado), y D-26, D-27 y D-28, de la Parte A: se registraron y se
-registraron sin tocar su código (regla 4 de la Parte B) y hay que avisarle a su responsable. D-27 es el único Mayor y tiene
-workaround (ver abajo).
+Quedan abiertos D-20 (Menor, aceptado) y D-26 (Menor, contrato OpenAPI de la Parte A: se registró
+sin tocar su código y hay que avisarle a su responsable). D-27 y D-28 también eran de la Parte A; el
+grupo decidió arreglarlos en esta entrega, en commits aparte (ver abajo).
 
 ## Tabla
 
@@ -50,13 +50,14 @@ workaround (ver abajo).
 | D-24 | | Mayor | Media | Flota y logística (B) | Un almacén recibe bicis por encima de su capacidad (alta y traslado) | Tests del módulo almacén | Cerrado | 6f14b12 |
 | D-25 | | Mayor | Media | Errores (A) | Un pedido mal armado (multipart roto, `?=` en la URL) da 500 en vez de 400 | ZAP, escaneo activo de la API | Cerrado | ea85998 |
 | D-26 | | Menor | Baja | Contrato OpenAPI (A) | `/api/docs` documenta 200 en las altas que responden 201, y no marca como opcionales los campos que vuelven en `null` | Postman + Newman, validación de contrato | **Abierto** (Parte A) | — |
-| D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | **Abierto** (Parte A) | — |
-| D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | **Abierto** (Parte A) | — |
+| D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | Cerrado (Parte A) | 3db8d42 |
+| D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | Cerrado (Parte A) | 95e343d |
 | D-29 | | Menor | Baja | Front (B) | En `/admin/reportes/operacion` la página entera se desplaza a lo ancho (a 360 px mide 563 px) | Chequeo responsive (punto 38) | Cerrado | 7d0ac08 |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
-la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`)
-hay que avisárselos al responsable de la Parte A, que puede aceptarlos o revertirlos.
+la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`,
+D-27 en `TicketService` y `TicketRepository`, D-28 en `PagoService`) hay que avisárselos al
+responsable de la Parte A, que puede aceptarlos o revertirlos. Cada uno está en su propio commit.
 
 ## Detalle de los defectos de esta entrega
 
@@ -175,24 +176,26 @@ Los D-01 a D-09 salieron del relevamiento previo a esta entrega y se cerraron en
 - **Workaround:** la colección acepta `null` en los campos opcionales y deja cada desvío en el log; todo valor presente se sigue validando contra su tipo.
 - **Arreglo propuesto (Parte A):** `@ApiResponse(responseCode = "201")` en las altas y un `OpenApiCustomizer` que marque como nullable los campos no requeridos.
 
-### D-27 · Dos admins toman el mismo ticket · Mayor · Abierto
+### D-27 · Dos admins toman el mismo ticket · Mayor · Cerrado
 
 - **Pasos:** un cliente abre un ticket; dos admins mandan `PATCH /api/tickets/{id}/tomar` al mismo tiempo. Script: `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh`.
 - **Esperado (HU-13.3):** uno lo toma y el otro recibe 409 "el ticket ya fue tomado".
 - **Obtenido:** en 19 de 20 intentos los dos recibieron 200, y cada respuesta decía que el ticket era suyo. El ticket queda asignado a uno solo (el último que escribe); el otro cree que lo tiene y después no puede usar el chat (403). Salida en `D-27-salida.txt`.
 - **Causa raíz:** `TicketService.tomar` lee el ticket, controla que esté ABIERTO y lo asigna, sin bloqueo ni versión (`Ticket` no tiene `@Version`). Las dos lecturas ven ABIERTO.
 - **Por qué no lo vieron los tests:** `TicketServiceTest` prueba la toma de a una; el caso "otro admin ya lo tomó" es secuencial.
-- **Workaround:** el admin que no quedó asignado no ve el ticket en "Asignados" y el chat le da 403; vuelve a la lista de abiertos.
-- **Arreglo propuesto (Parte A):** leer el ticket con bloqueo (`@Lock(PESSIMISTIC_WRITE)`, como `PagoRepository.findByIdParaActualizar`) o agregar `@Version` y responder 409 ante el conflicto. Test: dos hilos que toman el mismo ticket con una base real; uno tiene que recibir 409.
+- **Workaround (mientras estuvo abierto):** el admin que no quedó asignado no ve el ticket en "Asignados" y el chat le da 403; vuelve a la lista de abiertos.
+- **Arreglo (3db8d42, código de la Parte A):** `TicketService.tomar` lee el ticket con `SELECT ... FOR UPDATE` (`TicketRepository.findByIdParaActualizar`, el mismo patrón que pagos y usuarios). El segundo admin espera a que el primero termine, lo ve EN_CHAT y recibe 409. Se eligió el bloqueo y no `@Version` porque `@Version` necesita una columna nueva en la tabla.
+- **Test:** `TomarTicketConcurrenteTest`: dos transacciones reales contra H2; la de A queda abierta hasta que B termina. Antes del arreglo daba `[200, 200]` (`D-27-test-antes-del-arreglo.txt`); después, `[200, 409]` y el ticket queda solo en A. En `TicketServiceTest` (Parte A) los dos tests de tomar pasaron a stubbear `findByIdParaActualizar` en vez de `findById`, porque cambió el método que se llama; lo que comprueban no cambió.
 
-### D-28 · Se puede saber qué ids de pago existen · Menor · Abierto
+### D-28 · Se puede saber qué ids de pago existen · Menor · Cerrado
 
 - **Pasos:** el cliente B pide `GET /api/pagos/{id}` de un pago del cliente A, y de un id que no existe. Script: `docs/testing/evidencias/defectos/D-28-ids-de-pago-ajenos.sh`.
 - **Esperado (HU-05.3):** la misma respuesta en los dos casos, como ya hace `UsuarioService` con los usuarios (evalúa el permiso antes de buscar y da 403 en los dos).
 - **Obtenido:** 403 para el pago ajeno y 404 para el inexistente, en `GET /api/pagos/{id}` y en `POST /api/pagos/{id}/confirmar`. Salida en `D-28-salida.txt`.
 - **Causa raíz:** `PagoService.buscarConPermiso` busca el pago (404 si no está) y recién después controla de quién es (403).
 - **Impacto:** bajo: se sabe que un id existe, no de quién es ni su monto (SEC-04 confirma que no se ven datos ajenos). Los ids son correlativos.
-- **Arreglo propuesto (Parte A):** para un cliente, responder lo mismo cuando el pago no existe y cuando es de otro (403 en los dos, como usuarios); el admin sigue recibiendo 404 si no existe.
+- **Arreglo (95e343d, código de la Parte A):** a quien no es admin, `PagoService.buscarConPermiso` le responde a un id inexistente con el mismo 403 y el mismo motivo que a un pago ajeno, en ver, confirmar, rechazar e iniciar el checkout. El admin y la pasarela siguen recibiendo 404.
+- **Test:** `PagoServiceTest#aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno` (antes del arreglo: `expected 403 but was 404`, en `D-28-test-antes-del-arreglo.txt`), `#aUnAdminUnPagoInexistenteLeDa404` y `#laPasarelaConfirmandoUnPagoInexistenteRecibe404`. Reemplazan a `unPagoInexistenteDa404` (Parte A), que le pedía 404 a un cliente: lo contrario de HU-05.3.
 
 ### D-29 · La página de reportes se desborda a lo ancho · Menor
 

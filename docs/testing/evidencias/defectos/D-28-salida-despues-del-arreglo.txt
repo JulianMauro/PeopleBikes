@@ -1,0 +1,8 @@
+2026-12-07T01:04:52Z  contra http://localhost (backend reconstruido con el arreglo de D-28)
+plan 4
+pago del cliente A: 93
+GET /api/pagos/93                        cliente B -> 403
+GET /api/pagos/999999999                 cliente B -> 403
+POST /api/pagos/93/confirmar             cliente B -> 403
+POST /api/pagos/999999999/confirmar      cliente B -> 403
+admin GET /api/pagos/999999999 -> 404
