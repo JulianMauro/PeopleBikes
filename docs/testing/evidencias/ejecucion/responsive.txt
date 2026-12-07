@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › responsive/pantallas.spec.ts:48:3 › 360 px › pantallas públicas (1.5s)
+  ✓  2 [chromium] › responsive/pantallas.spec.ts:52:3 › 360 px › pantallas del cliente (4.7s)
+  ✓  3 [chromium] › responsive/pantallas.spec.ts:57:3 › 360 px › panel de administración (5.1s)
+  ✓  4 [chromium] › responsive/pantallas.spec.ts:48:3 › 768 px › pantallas públicas (1.3s)
+  ✓  5 [chromium] › responsive/pantallas.spec.ts:52:3 › 768 px › pantallas del cliente (4.3s)
+  ✓  6 [chromium] › responsive/pantallas.spec.ts:57:3 › 768 px › panel de administración (5.0s)
+  ✓  7 [chromium] › responsive/pantallas.spec.ts:48:3 › 1280 px › pantallas públicas (1.3s)
+  ✓  8 [chromium] › responsive/pantallas.spec.ts:52:3 › 1280 px › pantallas del cliente (4.3s)
+  ✓  9 [chromium] › responsive/pantallas.spec.ts:57:3 › 1280 px › panel de administración (5.0s)
+
+  9 passed (33.1s)

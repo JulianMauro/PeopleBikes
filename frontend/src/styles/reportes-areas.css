@@ -201,6 +201,12 @@
 
 .mapa-calor-scroll {
 	overflow-x: auto;
+	/*
+	 * Cada celda trae un .sr-only (position: absolute) con su valor para lectores de pantalla.
+	 * Sin un contenedor posicionado, esos textos se ubican respecto de un ancestro de afuera,
+	 * escapan del recorte del scroll y ensanchan toda la pagina (D-29).
+	 */
+	position: relative;
 }
 
 .mapa-calor {

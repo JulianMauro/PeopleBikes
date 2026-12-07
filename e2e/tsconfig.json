@@ -12,5 +12,5 @@
 		"noUnusedParameters": true,
 		"forceConsistentCasingInFileNames": true
 	},
-	"include": ["playwright.config.ts", "tests/**/*.ts"]
+	"include": ["playwright.config.ts", "responsive.config.ts", "tests/**/*.ts", "responsive/**/*.ts"]
 }

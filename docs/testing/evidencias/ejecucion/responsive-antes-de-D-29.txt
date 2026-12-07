@@ -1,0 +1,84 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › responsive/pantallas.spec.ts:48:3 › 360 px › pantallas públicas (1.5s)
+  ✓  2 [chromium] › responsive/pantallas.spec.ts:52:3 › 360 px › pantallas del cliente (4.2s)
+  ✘  3 [chromium] › responsive/pantallas.spec.ts:57:3 › 360 px › panel de administración (5.0s)
+  ✓  4 [chromium] › responsive/pantallas.spec.ts:48:3 › 768 px › pantallas públicas (1.3s)
+  ✓  5 [chromium] › responsive/pantallas.spec.ts:52:3 › 768 px › pantallas del cliente (4.2s)
+  ✓  6 [chromium] › responsive/pantallas.spec.ts:57:3 › 768 px › panel de administración (4.8s)
+  ✓  7 [chromium] › responsive/pantallas.spec.ts:48:3 › 1280 px › pantallas públicas (1.3s)
+  ✓  8 [chromium] › responsive/pantallas.spec.ts:52:3 › 1280 px › pantallas del cliente (4.1s)
+  ✘  9 [chromium] › responsive/pantallas.spec.ts:57:3 › 1280 px › panel de administración (5.0s)
+
+
+  1) [chromium] › responsive/pantallas.spec.ts:57:3 › 360 px › panel de administración ─────────────
+
+    Error: /admin/reportes/operacion a 360 px se desborda: span.sr-only | span.sr-only | span.sr-only
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 361
+    Received:    563
+
+      39 | 			.map((el) => `${el.tagName.toLowerCase()}.${String((el as HTMLElement).className)}`.slice(0, 80)),
+      40 | 	}));
+    > 41 | 	expect.soft(medidas.pagina, `${ruta} a ${ancho} px se desborda: ${medidas.culpables.join(' | ')}`).toBeLessThanOrEqual(medidas.ventana + 1);
+         | 	                                                                                                   ^
+      42 | }
+      43 |
+      44 | for (const ancho of ANCHOS) {
+        at sinDesbordeHorizontal (/Users/julianmauro/Desktop/PeopleBikes/e2e/responsive/pantallas.spec.ts:41:101)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/responsive/pantallas.spec.ts:59:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/pantallas-360-px-panel-de-administración-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-360-px-panel-de-administración-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/pantallas-360-px-panel-de-administración-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/pantallas-360-px-panel-de-administración-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › responsive/pantallas.spec.ts:57:3 › 1280 px › panel de administración ────────────
+
+    Error: /admin/reportes/operacion a 1280 px se desborda: span.sr-only | span.sr-only | span.sr-only
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1281
+    Received:    1288
+
+      39 | 			.map((el) => `${el.tagName.toLowerCase()}.${String((el as HTMLElement).className)}`.slice(0, 80)),
+      40 | 	}));
+    > 41 | 	expect.soft(medidas.pagina, `${ruta} a ${ancho} px se desborda: ${medidas.culpables.join(' | ')}`).toBeLessThanOrEqual(medidas.ventana + 1);
+         | 	                                                                                                   ^
+      42 | }
+      43 |
+      44 | for (const ancho of ANCHOS) {
+        at sinDesbordeHorizontal (/Users/julianmauro/Desktop/PeopleBikes/e2e/responsive/pantallas.spec.ts:41:101)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/responsive/pantallas.spec.ts:59:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/pantallas-1280-px-panel-de-administración-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-1280-px-panel-de-administración-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/pantallas-1280-px-panel-de-administración-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/pantallas-1280-px-panel-de-administración-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › responsive/pantallas.spec.ts:57:3 › 360 px › panel de administración ──────────────
+    [chromium] › responsive/pantallas.spec.ts:57:3 › 1280 px › panel de administración ─────────────
+  7 passed (32.8s)
