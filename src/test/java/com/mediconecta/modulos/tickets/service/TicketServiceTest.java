@@ -122,7 +122,7 @@ class TicketServiceTest {
 		Ticket ticket = new Ticket(cliente, null, CategoriaTicket.ANCLAJE, "motivo");
 		ReflectionTestUtils.setField(ticket, "id", 1L);
 
-		when(ticketRepository.findById(1L)).thenReturn(Optional.of(ticket));
+		when(ticketRepository.findByIdParaActualizar(1L)).thenReturn(Optional.of(ticket));
 		when(usuarioRepository.findById(99L)).thenReturn(Optional.of(admin));
 
 		TicketResponse response = ticketService.tomar(99L, 1L);
@@ -135,11 +135,21 @@ class TicketServiceTest {
 	void tomarUnTicketYaTomadoDevuelve409() {
 		Ticket ticket = new Ticket(cliente, null, CategoriaTicket.ANCLAJE, "motivo");
 		ticket.tomar(admin);
-		when(ticketRepository.findById(1L)).thenReturn(Optional.of(ticket));
+		when(ticketRepository.findByIdParaActualizar(1L)).thenReturn(Optional.of(ticket));
 
 		assertThatThrownBy(() -> ticketService.tomar(99L, 1L))
 				.isInstanceOf(ResponseStatusException.class)
 				.hasMessageContaining("ya fue tomado");
+	}
+
+	@Test
+	void tomarUnTicketQueNoExisteDevuelve404() {
+		when(ticketRepository.findByIdParaActualizar(1L)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> ticketService.tomar(99L, 1L))
+				.isInstanceOf(ResponseStatusException.class)
+				.hasMessageContaining("404")
+				.hasMessageContaining("ticket no encontrado");
 	}
 
 	@Test

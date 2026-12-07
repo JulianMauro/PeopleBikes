@@ -87,7 +87,9 @@ public class TicketService {
 
 	@Transactional
 	public TicketResponse tomar(Long adminId, Long ticketId) {
-		Ticket ticket = obtener(ticketId);
+		// Con la fila bloqueada: dos admins al mismo tiempo no pueden pasar los dos el chequeo de ABIERTO (D-27).
+		Ticket ticket = ticketRepository.findByIdParaActualizar(ticketId)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "ticket no encontrado"));
 		if (ticket.getEstado() != EstadoTicket.ABIERTO) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "el ticket ya fue tomado");
 		}
