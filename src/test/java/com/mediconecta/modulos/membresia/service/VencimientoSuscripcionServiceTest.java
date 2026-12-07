@@ -53,12 +53,15 @@ class VencimientoSuscripcionServiceTest {
 	private AuditoriaService auditoriaService;
 
 	private VencimientoSuscripcionService service;
+	/** El job de cada hora, sobre el mismo service: lo que corre el scheduler. */
+	private VencimientoSuscripcionJob job;
 	private Usuario cliente;
 	private Membresia plan;
 
 	@BeforeEach
 	void setUp() {
 		service = new VencimientoSuscripcionService(repository, notificacionService, auditoriaService, 3);
+		job = new VencimientoSuscripcionJob(service);
 		cliente = Datos.cliente(10L);
 		plan = Datos.membresia();
 	}
@@ -267,7 +270,7 @@ class VencimientoSuscripcionServiceTest {
 		when(repository.porVencerSinAviso(any(), any())).thenReturn(List.of());
 		when(repository.findByUsuarioId(10L)).thenReturn(List.of(vieja));
 
-		service.programado();
+		job.programado();
 
 		assertThat(vieja.getEstado()).isEqualTo(EstadoSuscripcion.VENCIDA);
 		assertThat(service.ultimaEjecucion().vencidas()).isEqualTo(1);
@@ -282,16 +285,16 @@ class VencimientoSuscripcionServiceTest {
 		when(repository.vencidasAl(any())).thenReturn(List.of(), List.of(vieja), List.of());
 		when(repository.porVencerSinAviso(any(), any())).thenReturn(List.of(), List.of(), List.of(porVencer));
 		when(repository.findByUsuarioId(10L)).thenReturn(List.of(vieja, porVencer));
-		Logger logger = (Logger) LoggerFactory.getLogger(VencimientoSuscripcionService.class);
+		Logger logger = (Logger) LoggerFactory.getLogger(VencimientoSuscripcionJob.class);
 		ListAppender<ILoggingEvent> log = new ListAppender<>();
 		log.start();
 		logger.addAppender(log);
 		try {
-			service.programado(); // nada que hacer
+			job.programado(); // nada que hacer
 			assertThat(log.list).isEmpty();
 
-			service.programado(); // una vencida
-			service.programado(); // un aviso previo
+			job.programado(); // una vencida
+			job.programado(); // un aviso previo
 			assertThat(log.list).extracting(ILoggingEvent::getFormattedMessage).containsExactly(
 					"vencimientos: 1 suscripciones vencidas, 0 avisos previos",
 					"vencimientos: 0 suscripciones vencidas, 1 avisos previos");
@@ -305,7 +308,7 @@ class VencimientoSuscripcionServiceTest {
 	void unErrorEnElJobProgramadoNoSePropaga() {
 		when(repository.vencidasAl(any())).thenThrow(new IllegalStateException("base caida"));
 
-		assertThatCode(() -> service.programado()).doesNotThrowAnyException();
+		assertThatCode(() -> job.programado()).doesNotThrowAnyException();
 		assertThat(service.ultimaEjecucion()).isNull();
 		verify(notificacionService, never()).crear(any(), any(), any(), any());
 	}

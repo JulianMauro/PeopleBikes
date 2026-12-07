@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 6.276 s <<< FAILURE! -- in com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest
+com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest.elJobGuardaQueYaAvisoQueElPlanEstaPorVencer -- Time elapsed: 0.375 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  [PLAN_POR_VENCER, PLAN_POR_VENCER]
+to contain exactly (and in same order):
+  [PLAN_POR_VENCER]
+but some elements were not expected:
+  [PLAN_POR_VENCER]
+
+	at com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest.elJobGuardaQueYaAvisoQueElPlanEstaPorVencer(VencimientoProgramadoTest.java:77)
+
+com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest.elJobGuardaElVencimientoYAvisaUnaSolaVez -- Time elapsed: 0.019 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  [PLAN_VENCIDO, PLAN_VENCIDO]
+to contain exactly (and in same order):
+  [PLAN_VENCIDO]
+but some elements were not expected:
+  [PLAN_VENCIDO]
+
+	at com.mediconecta.modulos.membresia.service.VencimientoProgramadoTest.elJobGuardaElVencimientoYAvisaUnaSolaVez(VencimientoProgramadoTest.java:62)
+
