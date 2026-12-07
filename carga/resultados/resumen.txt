@@ -1,15 +1,15 @@
 
 PeopleBikes - prueba de carga: 50 usuarios, 5m
-Fecha: 2026-12-07T00:44:19.625Z  Destino: http://frontend
+Fecha: 2026-12-07T03:28:18.006Z  Destino: http://frontend
 
 Tiempos de respuesta (meta p95 < 500 ms):
-  todos (carga)      p95   149.8 ms  mediana     5.0 ms  max   743.8 ms  OK
-  login              p95   206.5 ms  mediana   116.9 ms  max   743.8 ms  OK
-  estaciones         p95     6.5 ms  mediana     2.3 ms  max   328.2 ms  OK
-  iniciar viaje      p95     8.5 ms  mediana     4.8 ms  max   360.8 ms  OK
-  finalizar viaje    p95    12.1 ms  mediana     4.8 ms  max   164.0 ms  OK
+  todos (carga)      p95   130.1 ms  mediana     4.7 ms  max   633.7 ms  OK
+  login              p95   166.9 ms  mediana   108.5 ms  max   633.7 ms  OK
+  estaciones         p95     3.6 ms  mediana     2.1 ms  max   101.1 ms  OK
+  iniciar viaje      p95     8.1 ms  mediana     4.8 ms  max    14.6 ms  OK
+  finalizar viaje    p95    11.4 ms  mediana     4.5 ms  max    17.6 ms  OK
 
 Errores HTTP (meta < 1 %): 0.00 %  (0 de 19623 pedidos)
 Checks OK: 100.00 %
-Pedidos totales: 19623  (62.1 por segundo)
+Pedidos totales: 19623  (62.6 por segundo)
 Iteraciones (sesiones completas): 4800
