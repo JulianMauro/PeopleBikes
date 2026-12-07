@@ -9,7 +9,8 @@ import {
 } from '../../api/adminPagos';
 import { Field } from '../ui/Field';
 import { Modal } from '../ui/Modal';
-import { Estado, Pestanas, Tabla, exportarCsv, fechaHora, mensajeDe, pesos, useCarga, type Columna } from './comun';
+import { Estado, Pestanas, Tabla, type Columna } from './comun';
+import { exportarCsv, fechaHora, mensajeDe, pesos, useCarga } from './utilidades';
 
 type Vista = 'pagos' | 'conciliacion' | 'webhooks';
 

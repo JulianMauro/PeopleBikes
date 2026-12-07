@@ -3,7 +3,8 @@ import { cuponesApi, type Cupon, type TipoCupon } from '../../api/adminComercial
 import { membresiasApi } from '../../api/membresias';
 import { Field } from '../ui/Field';
 import { Modal } from '../ui/Modal';
-import { Estado, Tabla, fechaHora, mensajeDe, pesos, useCarga, type Columna } from './comun';
+import { Estado, Tabla, type Columna } from './comun';
+import { fechaHora, mensajeDe, pesos, useCarga } from './utilidades';
 
 const FORM_VACIO = {
 	codigo: '',

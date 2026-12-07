@@ -1,5 +1,6 @@
 import type { RegistroAuditoria } from '../../api/adminConsulta';
-import { fechaHora, type Columna } from './comun';
+import { type Columna } from './comun';
+import { fechaHora } from './utilidades';
 
 /**
  * Columnas de la tabla de auditoria. Viven aparte del componente porque las usan dos

@@ -1,9 +1,7 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { authApi } from '../api/auth';
-import { getAccessToken, guardarTokens, limpiarTokens } from '../api/client';
+import { createContext, useContext } from 'react';
 import type { LoginRequest, RegisterRequest, UsuarioResponse } from '../types/dto';
 
-interface AuthContextValue {
+export interface AuthContextValue {
 	usuario: UsuarioResponse | null;
 	cargando: boolean;
 	login: (req: LoginRequest) => Promise<UsuarioResponse>;
@@ -11,50 +9,11 @@ interface AuthContextValue {
 	logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextValue | null>(null);
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-	const [usuario, setUsuario] = useState<UsuarioResponse | null>(null);
-	const [cargando, setCargando] = useState(true);
-
-	// Al montar, si hay un access token guardado, valida la sesion contra /api/auth/me.
-	useEffect(() => {
-		if (!getAccessToken()) {
-			setCargando(false);
-			return;
-		}
-		authApi
-			.me()
-			.then(setUsuario)
-			.catch(() => limpiarTokens())
-			.finally(() => setCargando(false));
-	}, []);
-
-	async function login(req: LoginRequest) {
-		const auth = await authApi.login(req);
-		guardarTokens(auth);
-		setUsuario(auth.usuario);
-		return auth.usuario;
-	}
-
-	async function register(req: RegisterRequest) {
-		const auth = await authApi.register(req);
-		guardarTokens(auth);
-		setUsuario(auth.usuario);
-		return auth.usuario;
-	}
-
-	function logout() {
-		limpiarTokens();
-		setUsuario(null);
-	}
-
-	return (
-		<AuthContext.Provider value={{ usuario, cargando, login, register, logout }}>
-			{children}
-		</AuthContext.Provider>
-	);
-}
+/**
+ * Contexto de la sesion. El componente que lo llena es AuthProvider (AuthProvider.tsx): va en
+ * otro archivo para que este solo exporte el hook y Vite pueda recargar el componente en caliente.
+ */
+export const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function useAuth(): AuthContextValue {
 	const ctx = useContext(AuthContext);

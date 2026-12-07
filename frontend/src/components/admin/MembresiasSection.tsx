@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { membresiasApi, type HistorialPrecio } from '../../api/membresias';
-import { fechaHora, pesos } from './comun';
+import { fechaHora, pesos } from './utilidades';
 import { ApiError } from '../../api/client';
 import { Modal } from '../ui/Modal';
 import { Field } from '../ui/Field';

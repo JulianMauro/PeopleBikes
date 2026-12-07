@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { adminConsultaApi } from '../../api/adminConsulta';
 import { columnasAuditoria } from './columnasAuditoria';
 import { Field } from '../ui/Field';
-import { Estado, Tabla, exportarCsv, useCarga } from './comun';
+import { Estado, Tabla } from './comun';
+import { exportarCsv, useCarga } from './utilidades';
 import { Paginador } from './PagosAdminSection';
 
 const ENTIDADES = ['USUARIO', 'BICICLETA', 'VIAJE', 'PAGO', 'STRIKE', 'PLAN', 'CUPON', 'ALMACEN', 'ANCLAJE', 'ESTACION', 'WEBHOOK', 'SUSCRIPCION'];

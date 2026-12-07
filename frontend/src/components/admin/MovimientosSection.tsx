@@ -67,8 +67,19 @@ export function MovimientosSection({ onMovido, refrescarSenal }: Props) {
 			setBicicletasEnOrigen(bicicletas.filter((b) => b.anclajeId != null && idsAnclajes.has(b.anclajeId)));
 		}
 		calcular();
-		setSeleccionadas([]);
 	}, [origenTipo, origenId, bicicletas]);
+
+	// Cambiar el origen descarta lo elegido: se hace en el evento y no en el efecto de arriba,
+	// que asi no dispara un render extra (regla set-state-in-effect).
+	function cambiarOrigenTipo(tipo: TipoUbicacion) {
+		setOrigenTipo(tipo);
+		setSeleccionadas([]);
+	}
+
+	function cambiarOrigenId(id: number | '') {
+		setOrigenId(id);
+		setSeleccionadas([]);
+	}
 
 	function toggleSeleccion(id: number) {
 		setSeleccionadas((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -137,13 +148,13 @@ export function MovimientosSection({ onMovido, refrescarSenal }: Props) {
 				>
 					<div className="formulario-2col">
 						<Field label="Tipo de origen" required helpText="De dónde salen las bicis.">
-							<select value={origenTipo} onChange={(e) => setOrigenTipo(e.target.value as TipoUbicacion)}>
+							<select value={origenTipo} onChange={(e) => cambiarOrigenTipo(e.target.value as TipoUbicacion)}>
 								<option value="ALMACEN">Almacén</option>
 								<option value="ESTACION">Estación</option>
 							</select>
 						</Field>
 						<Field label={origenTipo === 'ESTACION' ? 'Estación de origen' : 'Almacén de origen'} required>
-							{selectorDe(origenTipo, origenId, setOrigenId)}
+							{selectorDe(origenTipo, origenId, cambiarOrigenId)}
 						</Field>
 					</div>
 					<div className="formulario-2col">

@@ -4,7 +4,8 @@ import { almacenesApi } from '../../api/almacenes';
 import { bicicletasApi } from '../../api/bicicletas';
 import { Field } from '../ui/Field';
 import { Modal } from '../ui/Modal';
-import { Estado, Pestanas, Tabla, fechaHora, mensajeDe, pesos, useCarga, type Columna } from './comun';
+import { Estado, Pestanas, Tabla, type Columna } from './comun';
+import { fechaHora, mensajeDe, pesos, useCarga } from './utilidades';
 
 type Vista = 'rebalanceo' | 'inventario' | 'inconsistencias' | 'taller';
 

@@ -32,51 +32,63 @@ export function PagoResultadoPage() {
 	const [params] = useSearchParams();
 	const navigate = useNavigate();
 	const pagoId = Number(params.get('pago'));
-	const [resultado, setResultado] = useState<Resultado>({ tipo: 'cargando' });
+	const pagoValido = Number.isInteger(pagoId) && pagoId > 0;
+	const [consultado, setResultado] = useState<Resultado>({ tipo: 'cargando' });
+	// Un enlace sin un pago valido no se consulta: el error sale del render, no de un efecto.
+	const resultado: Resultado = pagoValido
+		? consultado
+		: { tipo: 'error', mensaje: 'El enlace de retorno no trae un pago válido.' };
 	const [reintentando, setReintentando] = useState(false);
 	const montado = useRef(true);
 
-	const consultar = useCallback(async (intento: number) => {
-		try {
-			const datos = await pagosApi.sincronizar(pagoId);
-			if (!montado.current) return;
-			const estadoMp = datos.estadoMercadoPago;
-			if (datos.pago.estado === 'PAGADO') {
-				setResultado({ tipo: 'aprobado', datos });
-			} else if (estadoMp === 'pending' || estadoMp === 'in_process' || estadoMp === 'authorized') {
-				setResultado({ tipo: 'en-proceso', datos });
-				if (intento < REINTENTOS) {
-					setTimeout(() => montado.current && consultar(intento + 1), ESPERA_MS);
-				}
-			} else if (estadoMp === 'rejected' || estadoMp === 'cancelled') {
-				setResultado({ tipo: 'rechazado', datos });
-			} else if (estadoMp === 'approved') {
-				// Aprobado en MP pero el pago no quedo PAGADO: monto distinto o pago anulado.
-				// El backend lo dejo registrado para revisarlo a mano.
-				setResultado({ tipo: 'error', mensaje: 'Mercado Pago aprobó el pago pero no lo pudimos acreditar. Abrí un ticket de soporte.' });
-			} else {
-				setResultado({ tipo: 'sin-pagar', datos });
-			}
-		} catch (err) {
-			if (!montado.current) return;
-			setResultado({
-				tipo: 'error',
-				mensaje: err instanceof ApiError ? err.message : 'No pudimos consultar el estado del pago.',
-			});
-		}
-	}, [pagoId]);
+	// Funcion con nombre: el reintento se llama a si misma sin leer la constante "consultar"
+	// mientras todavia se esta inicializando (regla immutability del lint).
+	const consultar = useCallback(
+		function consultarPago(intento: number): Promise<void> {
+			// El estado cambia en los callbacks, cuando responde el backend: asi el efecto que la
+			// llama no dispara un render extra (regla set-state-in-effect).
+			return pagosApi.sincronizar(pagoId).then(
+				(datos) => {
+					if (!montado.current) return;
+					const estadoMp = datos.estadoMercadoPago;
+					if (datos.pago.estado === 'PAGADO') {
+						setResultado({ tipo: 'aprobado', datos });
+					} else if (estadoMp === 'pending' || estadoMp === 'in_process' || estadoMp === 'authorized') {
+						setResultado({ tipo: 'en-proceso', datos });
+						if (intento < REINTENTOS) {
+							setTimeout(() => montado.current && consultarPago(intento + 1), ESPERA_MS);
+						}
+					} else if (estadoMp === 'rejected' || estadoMp === 'cancelled') {
+						setResultado({ tipo: 'rechazado', datos });
+					} else if (estadoMp === 'approved') {
+						// Aprobado en MP pero el pago no quedo PAGADO: monto distinto o pago anulado.
+						// El backend lo dejo registrado para revisarlo a mano.
+						setResultado({ tipo: 'error', mensaje: 'Mercado Pago aprobó el pago pero no lo pudimos acreditar. Abrí un ticket de soporte.' });
+					} else {
+						setResultado({ tipo: 'sin-pagar', datos });
+					}
+				},
+				(err) => {
+					if (!montado.current) return;
+					setResultado({
+						tipo: 'error',
+						mensaje: err instanceof ApiError ? err.message : 'No pudimos consultar el estado del pago.',
+					});
+				},
+			);
+		},
+		[pagoId],
+	);
 
 	useEffect(() => {
 		montado.current = true;
-		if (!Number.isInteger(pagoId) || pagoId <= 0) {
-			setResultado({ tipo: 'error', mensaje: 'El enlace de retorno no trae un pago válido.' });
-		} else {
+		if (pagoValido) {
 			consultar(1);
 		}
 		return () => {
 			montado.current = false;
 		};
-	}, [pagoId, consultar]);
+	}, [pagoValido, consultar]);
 
 	const reintentar = async () => {
 		setReintentando(true);

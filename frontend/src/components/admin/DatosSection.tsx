@@ -7,7 +7,8 @@ import { useAuth } from '../../context/AuthContext';
 import { tieneRol } from '../../lib/roles';
 import { Field } from '../ui/Field';
 import { Modal } from '../ui/Modal';
-import { Estado, Pestanas, Tabla, exportarCsv, fechaHora, mensajeDe, useCarga, type Columna } from './comun';
+import { Estado, Pestanas, Tabla, type Columna } from './comun';
+import { exportarCsv, fechaHora, mensajeDe, useCarga } from './utilidades';
 import { Paginador, TablaPagos } from './PagosAdminSection';
 
 type Tab = 'viajes' | 'suscripciones' | 'pagos';

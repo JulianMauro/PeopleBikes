@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { adminConsultaApi } from '../../api/adminConsulta';
 import { useAuth } from '../../context/AuthContext';
 import { tieneRol } from '../../lib/roles';
-import { Estado, fechaHora, mensajeDe, useCarga } from './comun';
+import { Estado } from './comun';
+import { fechaHora, mensajeDe, useCarga } from './utilidades';
 
 function duracion(segundos: number): string {
 	const d = Math.floor(segundos / 86_400);
