@@ -1,0 +1,114 @@
+parte;tipo;regla;archivo;linea;mensaje
+B;BUG;css:S4656;frontend/src/index.css;1365;"Duplicate property ""background"""
+B;BUG;css:S4656;frontend/src/index.css;3016;"Duplicate property ""flex"""
+B;BUG;java:S2229;src/main/java/com/mediconecta/modulos/membresia/service/VencimientoSuscripcionService.java;65;"""procesar's"" @Transactional requirement is incompatible with the one for this method."
+A;BUG;java:S5998;src/main/java/com/mediconecta/ia/GatewayIA.java;26;Refactor this repetition that can lead to a stack overflow for large inputs.
+A;BUG;java:S5998;src/main/java/com/mediconecta/ia/GatewayIA.java;28;Refactor this repetition that can lead to a stack overflow for large inputs.
+B;BUG;java:S6218;src/main/java/com/mediconecta/modulos/reportes/dto/OperacionResponse.java;10;Override equals, hashCode and toString to consider array's content in the method
+B;BUG;typescript:S2871;frontend/src/components/reportes/GraficoSerie.tsx;42;"Provide a compare function that depends on ""String.localeCompare"", to reliably sort elements alphabetically."
+B;BUG;typescript:S9383;frontend/src/components/admin/AlmacenesSection.tsx;23;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/BicicletasSection.tsx;31;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/BicicletasSection.tsx;32;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/CuponesSection.tsx;73;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/CuponesSection.tsx;81;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/DatosSection.tsx;166;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+A;BUG;typescript:S9383;frontend/src/components/admin/EstacionesSection.tsx;34;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/MembresiasSection.tsx;38;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/MovimientosSection.tsx;36;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/MovimientosSection.tsx;37;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/MovimientosSection.tsx;38;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/MovimientosSection.tsx;69;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/OperacionFlota.tsx;278;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/OperacionFlota.tsx;279;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/PagosAdminSection.tsx;72;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/PagosAdminSection.tsx;83;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/PagosAdminSection.tsx;188;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/PagosAdminSection.tsx;344;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/PagosAdminSection.tsx;347;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/QrSection.tsx;22;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/SistemaSection.tsx;68;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/admin/utilidades.ts;32;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/cuenta/NotificacionesSection.tsx;17;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/components/cuenta/ViajesSection.tsx;9;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useEstaciones.ts;51;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/usePagos.ts;25;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useResumen.ts;27;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useResumen.ts;29;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useResumen.ts;32;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useStrikes.ts;18;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/hooks/useSuscripcion.ts;44;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/AdminPage.tsx;84;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/HomePage.tsx;32;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/LoginPage.tsx;21;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/MigracionesPage.tsx;77;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/PagoResultadoPage.tsx;86;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/RegisterPage.tsx;24;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;BUG;typescript:S9383;frontend/src/pages/admin/FichasPage.tsx;223;Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+B;CODE_SMELL;java:S2187;src/test/java/com/mediconecta/modulos/reportes/service/ReporteFlotaYAlertasTest.java;56;Add some tests to this class.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/BicicletasSection.tsx;109;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/BicicletasSection.tsx;110;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/BicicletasSection.tsx;113;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/BicicletasSection.tsx;114;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/BicicletasSection.tsx;128;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;140;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;146;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;147;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;148;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;149;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;150;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;151;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;152;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;153;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;154;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/MembresiasSection.tsx;175;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;190;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;193;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;194;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;197;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;198;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;199;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;211;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/admin/UsuariosSection.tsx;224;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;53;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;54;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;55;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;56;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;57;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/PagosSection.tsx;86;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/StrikesSection.tsx;29;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/StrikesSection.tsx;30;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/StrikesSection.tsx;33;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/StrikesSection.tsx;38;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/SuscripcionSection.tsx;137;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/SuscripcionSection.tsx;138;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/SuscripcionSection.tsx;139;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/SuscripcionSection.tsx;140;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/ViajesSection.tsx;44;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/ViajesSection.tsx;45;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/ViajesSection.tsx;46;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/ViajesSection.tsx;47;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/cuenta/ViajesSection.tsx;54;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;50;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;53;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;57;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;64;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;67;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/HistorialMigraciones.tsx;74;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/ReporteRevision.tsx;94;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6843;frontend/src/components/migracion/ReporteRevision.tsx;97;Interactive elements should not be assigned non-interactive roles.
+B;CODE_SMELL;typescript:S6848;frontend/src/components/ui/Modal.tsx;90;Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/AlmacenesSection.tsx;114;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/BicicletasSection.tsx;154;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/CuponesSection.tsx;153;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+A;CODE_SMELL;typescript:S9379;frontend/src/components/admin/EstacionesSection.tsx;253;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+A;CODE_SMELL;typescript:S9379;frontend/src/components/admin/EstacionesSection.tsx;298;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/MembresiasSection.tsx;201;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/PagosAdminSection.tsx;247;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/components/admin/UsuariosSection.tsx;251;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;CODE_SMELL;typescript:S9379;frontend/src/pages/admin/FichasPage.tsx;296;"Remove this ""autoFocus"" attribute, as it can reduce usability and accessibility for users."
+B;VULNERABILITY;java:S2077;src/main/java/com/mediconecta/modulos/reportes/repository/ReporteNegocioRepository.java;82;Make sure using a dynamically formatted SQL query is safe here.
+B;VULNERABILITY;java:S2077;src/main/java/com/mediconecta/modulos/reportes/repository/ReporteNegocioRepository.java;109;Make sure using a dynamically formatted SQL query is safe here.
+A;VULNERABILITY;java:S2077;src/main/java/com/mediconecta/persistencia/SincronizadorChecksDeEnums.java;88;Make sure using a dynamically formatted SQL query is safe here.
+A;VULNERABILITY;java:S2077;src/main/java/com/mediconecta/persistencia/SincronizadorChecksDeEnums.java;89;Make sure using a dynamically formatted SQL query is safe here.
+A;VULNERABILITY;java:S4502;src/main/java/com/mediconecta/seguridad/config/SecurityConfig.java;75;Make sure disabling Spring Security's CSRF protection is safe here.
+A;VULNERABILITY;java:S5301;src/main/java/com/mediconecta/mensajeria/config/TopicoConfig.java;27;"Secure this ""ActiveMQConnectionFactory"" by whitelisting the trusted packages using the ""setTrustedPackages"" method and make sure the ""setTrustAllPackages"" is not set to true."

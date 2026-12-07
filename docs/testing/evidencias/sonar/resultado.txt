@@ -1,0 +1,61 @@
+SonarQube local - analisis estatico antes de SonarCloud (punto 14)
+==================================================================
+
+Servidor: SonarQube Community 26.12 (imagen sonarqube:community), en Docker, en 127.0.0.1:9000.
+Scanner:  sonarsource/sonar-scanner-cli, con el mismo sonar-project.properties que usa el CI.
+Antes:    ./mvnw -B verify (compila, corre los tests y deja jacoco.xml y los reportes de surefire).
+
+  docker run --rm --network sonar-net -v "$PWD":/usr/src -v "$HOME/.m2":/m2:ro \
+    -e SONAR_HOST_URL=http://sonarqube-local:9000 -e SONAR_TOKEN=<token local> \
+    sonarsource/sonar-scanner-cli -Dsonar.organization= -Dsonar.qualitygate.wait=false \
+    -Dsonar.working.directory=/tmp/scannerwork "-Dsonar.java.libraries=/m2/repository/**/*.jar"
+
+Codigo analizado: 30.228 lineas (Java 15.184, TypeScript 10.795, CSS 4.249).
+
+                        Primera pasada     Ultima pasada (06/12/2026)
+  Bugs                  45                 0
+  Vulnerabilidades      6                  0
+  Code smells           62                 0
+  Security hotspots     0                  0
+  Confiabilidad         E                  A
+  Seguridad             D                  A
+  Mantenibilidad        A                  A
+  Cobertura (backend)   87,3 %             87,3 %
+  Duplicacion           0,2 %              0,2 %
+  Quality Gate (*)      Aprobado           Aprobado
+
+(*) El Quality Gate por defecto ("Sonar way") mira solo el codigo nuevo. En la primera pasada todo
+el codigo es "viejo", por eso aprobaba con 45 bugs. Por eso la meta fue 0 en el codigo completo y
+no solo pasar el gate. Los valores salen de /api/measures/search_history del servidor local.
+
+Detalle de la primera pasada: primera-pasada.csv (113 hallazgos: 104 en codigo de la Parte B, 9 en
+codigo de la Parte A).
+
+Que se hizo con cada regla
+--------------------------
+Regla                 Cant.  Parte  Resolucion
+java:S2229            1      B      Defecto real: D-30 (el job de vencimientos no guardaba nada). 9a912ee
+java:S6218            1      B      OperacionResponse: equals/hashCode/toString con el contenido de los arreglos. 25a6930
+java:S2187            1      B      ReporteFlotaYAlertasTest solo tenia @Nested: se separo en dos clases. 25a6930
+java:S2077            2      B      ReporteNegocioRepository: las consultas pasan a ser constantes fijas. 25a6930
+java:S2077            2      A      SincronizadorChecksDeEnums: falso positivo, NOSONAR justificado en el codigo
+                                    (el DDL se arma con nombres de enums del codigo, no con datos del usuario). a63d497
+java:S5998            2      A      GatewayIA: regex con cuantificadores posesivos. Un texto de 200.000
+                                    caracteres desbordaba la pila; test GatewayIATest#unTextoEnormeNoDesbordaLaPila. a63d497
+java:S5301            1      A      TopicoConfig: ActiveMQ deja de confiar en todos los paquetes; solo los de
+                                    los mensajes de la app. a63d497
+java:S4502            1      A      SecurityConfig: CSRF apagado. Falso positivo, NOSONAR justificado: API sin
+                                    estado, el token va en el header Authorization y no hay cookies de sesion. a63d497
+typescript:S9383      37+1   B+A    Promesas sin manejar: las cargas que fallaban en silencio muestran un aviso;
+                                    las que ya manejan su error se marcan con void. f6cd301, 2620716
+typescript:S2871      1      B      GraficoSerie: sort con localeCompare (mismo orden: fechas ISO). f6cd301
+css:S4656             2      B      index.css: dos declaraciones pisadas por la de abajo. f6cd301
+typescript:S6848      1      B      Modal: el fondo es role="presentation" (con teclado se cierra con Escape). f6cd301
+typescript:S9379      7+2    B+A    autoFocus en modales: el foco inicial lo pone el Modal (data-autofocus). f6cd301, 2620716
+typescript:S6843      51     B      Falso positivo documentado en sonar-project.properties: los <td role="cell">
+                                    devuelven la semantica de tabla que display:block le saca a las tablas
+                                    apiladas del celular. Se ignora esa regla solo en esos 10 archivos.
+
+En SonarCloud los NOSONAR y la exclusion de S6843 viajan con el codigo. Si SonarCloud muestra el
+CSRF de SecurityConfig como security hotspot, hay que revisarlo y marcarlo "Safe" con la misma
+justificacion.
