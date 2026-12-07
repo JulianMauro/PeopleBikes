@@ -138,7 +138,8 @@ public class MercadoPagoService {
 		}
 		Optional<PagoMercadoPago> pago = cliente.obtenerPago(paymentId);
 		if (pago.isEmpty()) {
-			log.warn("webhook de MP por el pago {}, que la API no reconoce: se ignora", paymentId);
+			// El id viene del webhook: sin saltos de linea, para que no pueda inventar otra linea en el log.
+			log.warn("webhook de MP por el pago {}, que la API no reconoce: se ignora", paymentId.replaceAll("[\n\r\t]", "_"));
 			return;
 		}
 		aplicar(pago.get());

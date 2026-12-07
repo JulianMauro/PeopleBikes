@@ -19,6 +19,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.server.ResponseStatusException;
@@ -35,7 +37,7 @@ import com.mediconecta.modulos.pago.service.PagoService;
 import com.mediconecta.modulos.usuario.entity.Usuario;
 import com.mediconecta.testutil.Datos;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith({ MockitoExtension.class, OutputCaptureExtension.class })
 class MercadoPagoServiceTest {
 
 	@Mock
@@ -159,6 +161,20 @@ class MercadoPagoServiceTest {
 		service.aplicar(new PagoMercadoPago("MP-55", "approved", "accredited", "otra", new BigDecimal("1000"), "ARS"));
 
 		verify(pagoService, never()).confirmarPorPasarela(anyLong(), any());
+	}
+
+	/** El id del pago viene del webhook: un salto de linea no puede inventar otra linea en el log. */
+	@Test
+	void unPagoQueMpNoReconoceSeIgnora_ySuIdNoParteLaLineaDelLog(CapturedOutput salida) {
+		when(cliente.habilitado()).thenReturn(true);
+		String id = "123\r\nINFO pago 123 confirmado";
+		when(cliente.obtenerPago(id)).thenReturn(Optional.empty());
+
+		service.procesarNotificacion(id);
+
+		verify(pagoService, never()).confirmarPorPasarela(anyLong(), any());
+		assertThat(salida.getOut()).contains("webhook de MP por el pago 123__INFO pago 123 confirmado, que la API no reconoce")
+				.doesNotContain("\nINFO pago 123 confirmado");
 	}
 
 	private PagoMercadoPago mp(String estado, String monto) {

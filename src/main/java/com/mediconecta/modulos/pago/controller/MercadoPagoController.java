@@ -97,7 +97,9 @@ public class MercadoPagoController {
 		}
 
 		if (!firmaWebhook.esValida(firma, requestId, dataIdQuery != null ? dataIdQuery : paymentId)) {
-			log.warn("webhook de MP con firma invalida para el pago {}: se rechaza", paymentId);
+			// El id viene de un pedido publico y sin firma valida: sin saltos de linea, para que no
+			// pueda inventar otra linea en el log (log injection).
+			log.warn("webhook de MP con firma invalida para el pago {}: se rechaza", paymentId.replaceAll("[\n\r\t]", "_"));
 			webhookLogService.resolver(registro, ResultadoWebhook.FIRMA_INVALIDA, "La firma x-signature no coincide");
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
 		}
