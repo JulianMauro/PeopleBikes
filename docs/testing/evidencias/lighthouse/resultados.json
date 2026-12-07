@@ -1,0 +1,525 @@
+[
+	{
+		"grupo": "publica",
+		"ruta": "/login",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/login",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/register",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/register",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 96,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console"
+			],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 96,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console"
+			],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/estaciones",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/estaciones",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/mapa",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/mapa",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/planes",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/planes",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/tickets",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/tickets",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/cuenta",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/cuenta",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/estaciones",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/estaciones",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/flota",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/flota",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 98,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/movimientos",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/movimientos",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/pagos",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/pagos",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/usuarios",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/usuarios",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/reportes/operacion",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 98,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [
+				"largest-contentful-paint: Largest Contentful Paint",
+				"total-blocking-time: Total Blocking Time"
+			],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/reportes/operacion",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 100,
+			"seo": 100
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [],
+			"seo": []
+		}
+	}
+]

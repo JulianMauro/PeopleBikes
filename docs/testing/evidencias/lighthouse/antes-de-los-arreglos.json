@@ -1,0 +1,761 @@
+[
+	{
+		"grupo": "publica",
+		"ruta": "/login",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"largest-contentful-paint: Largest Contentful Paint"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/login",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/register",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "publica",
+		"ruta": "/register",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/estaciones",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 98,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/estaciones",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/mapa",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/mapa",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/planes",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 82,
+			"accessibility": 98,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [
+				"heading-order: Heading elements are not in a sequentially-descending order"
+			],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/planes",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 95,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/tickets",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/tickets",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/cuenta",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 82,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "cliente",
+		"ruta": "/cuenta",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 92,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/estaciones",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/estaciones",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/flota",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 98,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/flota",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 96,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/movimientos",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/movimientos",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/pagos",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 99,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/pagos",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/usuarios",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 96,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/usuarios",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 100,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/reportes/operacion",
+		"formato": "celular",
+		"puntajes": {
+			"performance": 98,
+			"accessibility": 97,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"first-contentful-paint: First Contentful Paint",
+				"largest-contentful-paint: Largest Contentful Paint",
+				"total-blocking-time: Total Blocking Time"
+			],
+			"accessibility": [
+				"color-contrast: Background and foreground colors do not have a sufficient contrast ratio."
+			],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	},
+	{
+		"grupo": "panel",
+		"ruta": "/admin/reportes/operacion",
+		"formato": "escritorio",
+		"puntajes": {
+			"performance": 100,
+			"accessibility": 97,
+			"best-practices": 92,
+			"seo": 82
+		},
+		"fallas": {
+			"performance": [
+				"cumulative-layout-shift: Cumulative Layout Shift"
+			],
+			"accessibility": [
+				"color-contrast: Background and foreground colors do not have a sufficient contrast ratio."
+			],
+			"best-practices": [
+				"errors-in-console: Browser errors were logged to the console",
+				"inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools"
+			],
+			"seo": [
+				"meta-description: Document does not have a meta description",
+				"robots-txt: robots.txt is not valid"
+			]
+		}
+	}
+]

@@ -1,0 +1,792 @@
+Lighthouse (e2e/lighthouse/auditoria.spec.ts) contra el build ANTERIOR a los arreglos de D-31, D-32 y
+las mejoras de SEO y CLS. Debe fallar: violaciones de la CSP en todas las pantallas (D-31), contraste
+en /admin/reportes/operacion (D-32) y orden de titulos en /planes (celular).
+Comando: cd e2e && npx playwright test -c lighthouse.config.ts
+
+
+Running 3 tests using 1 worker
+
+  ✘  1 [chromium] › lighthouse/auditoria.spec.ts:138:1 › pantallas públicas (23.8s)
+  ✘  2 [chromium] › lighthouse/auditoria.spec.ts:147:1 › pantallas del cliente (1.2m)
+  ✘  3 [chromium] › lighthouse/auditoria.spec.ts:157:1 › panel de administración (1.4m)
+
+
+  1) [chromium] › lighthouse/auditoria.spec.ts:138:1 › pantallas públicas ──────────────────────────
+
+    Error: violaciones de la CSP en /login (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:141:3
+
+    Error: violaciones de la CSP en /login (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:141:3
+
+    Error: violaciones de la CSP en /register (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:141:3
+
+    Error: violaciones de la CSP en /register (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:141:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auditoria-pantallas-públicas-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auditoria-pantallas-públicas-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auditoria-pantallas-públicas-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auditoria-pantallas-públicas-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › lighthouse/auditoria.spec.ts:147:1 › pantallas del cliente ───────────────────────
+
+    Error: violaciones de la CSP en / (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en / (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /estaciones (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /estaciones (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /mapa (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /mapa (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: auditorías de accesibilidad falladas en /planes (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "heading-order: Heading elements are not in a sequentially-descending order",
+    + ]
+
+      119 | 				// el contraste de la leyenda de los graficos del panel (D-32) y el orden de los titulos
+      120 | 				// de /planes en el celular.
+    > 121 | 				expect.soft(fallas.accessibility, `auditorías de accesibilidad falladas en ${ruta} (${formato})`).toEqual([]);
+          | 				                                                                                                  ^
+      122 |
+      123 | 				// D-31: la CSP bloqueaba las fuentes del panel y lo anotaba en la consola de cada pantalla.
+      124 | 				// Solo las violaciones de la CSP: el 404 de /api/viajes/actual cuando no hay viaje en
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:121:103)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /planes (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /planes (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /tickets (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /tickets (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /cuenta (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    Error: violaciones de la CSP en /cuenta (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:151:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auditoria-pantallas-del-cliente-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auditoria-pantallas-del-cliente-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auditoria-pantallas-del-cliente-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auditoria-pantallas-del-cliente-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › lighthouse/auditoria.spec.ts:157:1 › panel de administración ─────────────────────
+
+    Error: violaciones de la CSP en /admin (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/estaciones (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/estaciones (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/flota (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/flota (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/movimientos (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/movimientos (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/pagos (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/pagos (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/usuarios (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/usuarios (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: auditorías de accesibilidad falladas en /admin/reportes/operacion (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+    + ]
+
+      119 | 				// el contraste de la leyenda de los graficos del panel (D-32) y el orden de los titulos
+      120 | 				// de /planes en el celular.
+    > 121 | 				expect.soft(fallas.accessibility, `auditorías de accesibilidad falladas en ${ruta} (${formato})`).toEqual([]);
+          | 				                                                                                                  ^
+      122 |
+      123 | 				// D-31: la CSP bloqueaba las fuentes del panel y lo anotaba en la consola de cada pantalla.
+      124 | 				// Solo las violaciones de la CSP: el 404 de /api/viajes/actual cuando no hay viaje en
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:121:103)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/reportes/operacion (celular)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: auditorías de accesibilidad falladas en /admin/reportes/operacion (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+    + ]
+
+      119 | 				// el contraste de la leyenda de los graficos del panel (D-32) y el orden de los titulos
+      120 | 				// de /planes en el celular.
+    > 121 | 				expect.soft(fallas.accessibility, `auditorías de accesibilidad falladas en ${ruta} (${formato})`).toEqual([]);
+          | 				                                                                                                  ^
+      122 |
+      123 | 				// D-31: la CSP bloqueaba las fuentes del panel y lo anotaba en la consola de cada pantalla.
+      124 | 				// Solo las violaciones de la CSP: el 404 de /api/viajes/actual cuando no hay viaje en
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:121:103)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    Error: violaciones de la CSP en /admin/reportes/operacion (escritorio)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    + ]
+
+      127 | 				expect
+      128 | 					.soft(consola.filter((e) => e.source === 'security').map((e) => e.description), `violaciones de la CSP en ${ruta} (${formato})`)
+    > 129 | 					.toEqual([]);
+          | 					 ^
+      130 | 			}
+      131 | 		}
+      132 | 	} finally {
+        at auditar (/Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:129:7)
+        at /Users/julianmauro/Desktop/PeopleBikes/e2e/lighthouse/auditoria.spec.ts:161:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auditoria-panel-de-administración-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auditoria-panel-de-administración-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auditoria-panel-de-administración-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auditoria-panel-de-administración-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › lighthouse/auditoria.spec.ts:138:1 › pantallas públicas ───────────────────────────
+    [chromium] › lighthouse/auditoria.spec.ts:147:1 › pantallas del cliente ────────────────────────
+    [chromium] › lighthouse/auditoria.spec.ts:157:1 › panel de administración ──────────────────────
+exit=1
