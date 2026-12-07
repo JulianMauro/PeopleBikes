@@ -49,11 +49,11 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 ### Cobertura y mutation (24, 25)
 
-- 865 tests, 3 corridas seguidas iguales (1 salteado: `SugerenciaEnVivoTest`, que necesita una clave de IA).
+- 869 tests, 3 corridas seguidas iguales (1 salteado: `SugerenciaEnVivoTest`, que necesita una clave de IA).
 - Capa de negocio (`modulos/*/service`): **96,3 % de líneas y 90,5 % de ramas** (al empezar: 67,0 % y
   55,4 %). Todo el backend: 90,1 % y 79,2 % (al empezar: 70,4 % y 54,7 %). Meta: 80 % y 70 %. El CI
   corta si baja de lo que fija el `pom.xml`.
-- Mutation (PIT): **87,7 %** de 1.494 mutantes detectados (meta 60 %); los módulos de la Parte B, 90,2 %.
+- Mutation (PIT): **87,7 %** de 1.497 mutantes detectados (meta 60 %); los módulos de la Parte B, 90,2 %.
   `auth` no tenía tests propios y daba 2 de 8: con `AuthServiceTest` da 8 de 8.
 - **Pregunta:** "¿Qué es el *test strength*?" → el porcentaje de mutantes detectados entre los que algún
   test ejecuta (92,5 %). El *mutation score* cuenta también los que ningún test toca.
@@ -114,17 +114,27 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 ### Historias, casos y matriz (40, 42, 43)
 
 - 18 historias, 76 criterios en Gherkin, 104 casos (74 % negativos o de borde). La matriz cruza cada
-  criterio con sus casos, sus tests y el resultado: 74 de 76 pasan.
-- Los 2 que fallan son de la Parte A: HU-13.6 (D-27, dos admins toman el mismo ticket a la vez y los dos
-  reciben 200) y HU-05.3 (D-28, un pago inexistente da 404 y uno ajeno 403). Se reprodujeron con un
-  script y se registraron sin tocar ese código, como pide la regla 4. Con ellos abiertos no se cumple
-  "ningún criterio Must fallado".
+  criterio con sus casos, sus tests y el resultado: pasan los 76.
+- Dos fallaban por defectos de la Parte A: HU-13.6 (D-27, dos admins toman el mismo ticket a la vez y
+  los dos reciben 200) y HU-05.3 (D-28, un pago inexistente daba 404 y uno ajeno 403). Primero se
+  registraron sin tocar ese código (regla 4); después el grupo decidió arreglarlos, cada uno en su
+  commit y con un test que falla sin el arreglo. Hay que avisarle al responsable de la Parte A.
 - **Pregunta:** "¿Cómo encontraron D-27 si los tests pasaban?" → al cruzar la historia con el código:
-  `TicketService.tomar` lee y escribe sin bloqueo. Los tests toman el ticket de a uno; el script manda
-  las dos tomas en paralelo.
+  `TicketService.tomar` leía y escribía sin bloqueo. Los tests tomaban el ticket de a uno; el script
+  manda las dos tomas en paralelo.
+- **Pregunta:** "¿Cómo se prueba una carrera sin que dependa de la suerte?" → `TomarTicketConcurrenteTest`
+  usa dos transacciones reales contra H2 y deja abierta la del admin A hasta que B termina. Sin el
+  arreglo, B lee ABIERTO antes del commit de A: `[200, 200]`. Con el arreglo, B queda esperando el
+  bloqueo de A y después ve el ticket tomado: `[200, 409]`.
+- **Pregunta:** "¿Por qué un bloqueo y no `@Version`?" → `@Version` necesita una columna nueva en la
+  tabla. El bloqueo (`SELECT ... FOR UPDATE`) es el mismo patrón que ya usan pagos y usuarios
+  (`findByIdParaActualizar`), y el que llega segundo recibe un 409 claro en vez de un error de versión.
+- **Pregunta:** "¿Por qué 403 y no 404 para un pago que no existe?" → HU-05.3 pide la misma respuesta
+  que para un pago ajeno, como ya hacen los usuarios. Si fueran distintas, un cliente podría ir probando
+  ids y saber cuáles existen. El admin sigue recibiendo 404, porque puede ver cualquier pago.
 - **Pregunta:** "¿Cambiaron historias para que pasen?" → se corrigió el texto de 19 criterios que decían
   algo que la app no hace (estados inexistentes, un 409 que es 403), siempre con el código y un test que
-  lo confirman. Los dos que la app no cumple se dejaron como están y figuran como fallados.
+  lo confirman. Los dos que la app no cumplía no se tocaron: se arregló la app.
 
 ## Por módulo (tests nuevos de la Parte B)
 

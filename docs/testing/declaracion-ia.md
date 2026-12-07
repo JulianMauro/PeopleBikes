@@ -27,7 +27,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 | CI, gitleaks, Sonar (11, 13, 14) | El workflow y las configuraciones | `actionlint` sin errores; gitleaks corrido sobre todo el historial |
 | Postman y contrato (35, 37) | La colección (generada por `postman/generar-coleccion.py`) y la validación contra `/api/docs` | Corrida con Newman contra la app levantada; resultado en `postman/resultados/` |
 | Documentos del QA (40 a 48) | Borradores de plan, historias, casos, matriz, informes | Todo número sale de una corrida guardada; la matriz se armó cruzando cada criterio con el test que lo prueba |
-| Bugs | Diagnóstico y arreglo de D-10 a D-25; diagnóstico de D-26 a D-28 (Parte A, se registraron sin tocar su código) | Test que reproduce el bug, falla antes y pasa después. D-27 y D-28 se reprodujeron con un script HTTP contra la app antes de registrarlos (`docs/testing/evidencias/defectos/`) |
+| Bugs | Diagnóstico y arreglo de D-10 a D-25 y de D-27 y D-28 (estos dos son de la Parte A: primero se registraron sin tocar su código y después el grupo pidió arreglarlos, en commits aparte); diagnóstico de D-26 (Parte A, sin tocar) | Test que reproduce el bug, falla antes y pasa después. D-27 y D-28 se reprodujeron además con un script HTTP contra la app, antes y después del arreglo (`docs/testing/evidencias/defectos/`) |
 
 ### Prompts representativos
 
@@ -47,7 +47,7 @@ con Claude Code. La sección de la Parte A la completa Agustín Pulido.
 ### Qué se aceptó, qué se corrigió y qué se descartó
 
 **Aceptado** (después de correrlo): los tests de los módulos, los scripts de carga, seguridad, ZAP,
-Trivy y Newman, el CI, y los arreglos de los defectos D-10 a D-25, cada uno con su test.
+Trivy y Newman, el CI, y los arreglos de los defectos D-10 a D-25, D-27 y D-28, cada uno con su test.
 
 **Lo que la IA encontró leyendo código y se confirmó antes de registrarlo:** al armar la matriz, un
 subagente marcó 4 sospechas. Dos se reprodujeron por HTTP y son defectos (D-27, D-28); una era una
