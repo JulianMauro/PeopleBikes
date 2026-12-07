@@ -1,0 +1,30 @@
+Deploy de produccion (DEPLOY.md)
+================================
+
+URL:       https://peoplebikes.autoplants.com.ar
+Servidor:  VPS 216.151.165.223, Ubuntu 26.04.1 LTS, Docker 29.1.3, Compose 2.40.3
+Firewall:  ufw activo, solo OpenSSH, 80/tcp y 443/tcp
+Compose:   docker-compose.prod.yml (Caddy con HTTPS automatico -> nginx del front -> backend ->
+           PostgreSQL y ActiveMQ; solo Caddy publica puertos)
+Config:    /opt/peoplebikes/.env en el servidor (claves propias, no esta en el repo; ver .env.example)
+
+Ultimo deploy, 07/12/2026 01:48 (hora de Argentina):
+  cd /opt/peoplebikes && git pull --ff-only origin julian-final \
+    && docker compose -f docker-compose.prod.yml up -d --build
+
+  commit    e0ff87c (el mismo que paso el CI y el Quality Gate de SonarCloud)
+  backend   imagen construida 07/12 01:48, healthy
+  frontend  imagen construida 07/12 01:47
+  postgres  postgres:17-alpine, healthy
+  activemq  apache/activemq-classic:6.1.6, healthy
+  caddy     caddy:2.8-alpine, certificado de Let's Encrypt
+
+Sin la funcionalidad de IA: el app.jar desplegado (769 entradas) no tiene la biblioteca de Anthropic
+ni los paquetes com.mediconecta.ia y modulos.tickets.ia; el front desplegado no tiene el boton
+"Sugerir respuesta con IA"; el .env del servidor no tiene ANTHROPIC_API_KEY.
+
+Verificacion desde afuera, sin iniciar sesion ni crear datos:
+  PYTHON=/opt/homebrew/bin/python3.11 bash seguridad/verificar-deploy.sh peoplebikes.autoplants.com.ar 216.151.165.223
+  -> 20 de 20 cumplen (verificacion.txt)
+
+El primer deploy (07/12 a la 01:12, commit 042aafe, con la IA todavia) tambien dio 20 de 20.

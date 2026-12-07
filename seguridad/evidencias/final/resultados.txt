@@ -1,6 +1,6 @@
 Tests de seguridad · PeopleBikes · Grupo 3
-Inicio: 2026-12-07T03:05:04.081Z · entrada web: http://localhost · API directa: http://127.0.0.1:8080
-Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
+Inicio: 2026-12-07T04:40:36.420Z · entrada web: http://localhost · API directa: http://127.0.0.1:8080
+Preparación: cliente A id=356, cliente B id=357, ticket de A id=132
 
 == SEC-01 · Autenticación: sin token válido no se accede a la API
   [OK ] GET /api/viajes sin token
@@ -42,14 +42,14 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
   [OK ] Control: el admin nuevo entra al listado de usuarios
         esperado: 200 | obtenido: 200
   [OK ] El alta del admin queda auditada en el log (quién creó a quién)
-        esperado: línea de auditoría | obtenido: auditoria: el admin 1 creo el usuario 207 con rol ADMIN
+        esperado: línea de auditoría | obtenido: auditoria: el admin 1 creo el usuario 359 con rol ADMIN
 
 == SEC-04 · Un usuario no accede a datos ni pagos de otro (BOLA)
   [OK ] A pide los datos de B (GET /api/usuarios/{idB})
         esperado: 403 | obtenido: 403
   [OK ] A pide un id que no existe
         esperado: 403 (igual que uno ajeno: no permite enumerar) | obtenido: 403
-  (B contrató "Plan k6 00034564": pago id=110, status 201)
+  (B contrató "Plan k6 00034564": pago id=228, status 201)
   [OK ] A pide el pago de B (GET /api/pagos/{id})
         esperado: 403 | obtenido: 403
   [OK ] A intenta rechazar el pago de B
@@ -100,7 +100,7 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
         esperado: application/problem+json con type/title/status/detail | obtenido: application/problem+json
 
 == SEC-07 · Chat P2P (mensajería): solo leen y escriben los participantes
-  (el admin del .env toma el ticket 122: 200, estado EN_CHAT)
+  (el admin del .env toma el ticket 132: 200, estado EN_CHAT)
   (A escribe en su chat: 201)
   [OK ] B lee el historial del chat de A
         esperado: 403 | obtenido: 403
@@ -116,26 +116,26 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
         esperado: 200 | obtenido: 200
 
 == SEC-08 · Mensajes JMS ajenos o malformados se descartan sin afectar al consumidor
-  (tickets.nuevos antes: {"size":0,"consumidores":1,"encolados":37,"desencolados":37}, ActiveMQ.DLQ: 9)
+  (tickets.nuevos antes: {"size":0,"consumidores":1,"encolados":53,"desencolados":53}, ActiveMQ.DLQ: 15)
   (publicado en tickets.nuevos: clase fuera de los paquetes confiables (_tipo=java.util.ArrayList) → HTTP 200)
   (publicado en tickets.nuevos: JSON mal formado con el _tipo correcto → HTTP 200)
   (publicado en tickets.nuevos: mensaje sin la propiedad _tipo → HTTP 200)
   [OK ] Los 3 mensajes inválidos terminan en la cola de errores (ActiveMQ.DLQ)
-        esperado: DLQ +3 | obtenido: DLQ 9 → 12
+        esperado: DLQ +3 | obtenido: DLQ 15 → 18
   [OK ] El consumidor de tickets.nuevos sigue conectado
         esperado: ≥ 1 consumidor | obtenido: 1
   [OK ] Control: un ticket legítimo posterior se procesa igual
         esperado: fecha_notificacion_admin cargada | obtenido: cargada
   (líneas del backend con MessageConversionException: 8; distintas:)
         The class 'java.util.ArrayList' is not in the trusted packages: [com.mediconecta.modulos.tickets.messaging, com.mediconecta.modulos.chatP2P.messaging, com.mediconecta.modulos.viaje.messaging]
-        Could not find type id property [_tipo] on message [ID:55473868435a-41445-1796604731250-4:6:1:1:1] from destination [queue://tickets.nuevos]
+        Could not find type id property [_tipo] on message [ID:55473868435a-41445-1796604731250-4:12:1:1:1] from destination [queue://tickets.nuevos]
   [NO ] La consola/API del broker no acepta las credenciales por defecto (admin/admin)
         esperado: rechaza admin/admin | obtenido: acepta admin/admin (expuesto solo en 127.0.0.1)
 
 == SEC-09 · Contraseñas con hash BCrypt y nunca en las respuestas
-  (hash de los usuarios de prueba, prefijo|largo|cantidad: {bcrypt}|68|28)
+  (hash de los usuarios de prueba, prefijo|largo|cantidad: {bcrypt}|68|44)
   [OK ] Las contraseñas de los usuarios de prueba están en BCrypt
-        esperado: {bcrypt} + $2a$ de 60 caracteres, 0 fuera de formato | obtenido: {bcrypt}|68|28 · fuera de formato: 0
+        esperado: {bcrypt} + $2a$ de 60 caracteres, 0 fuera de formato | obtenido: {bcrypt}|68|44 · fuera de formato: 0
   [OK ] Ningún usuario de la base tiene la contraseña sin hashear
         esperado: 0 | obtenido: 0
   [OK ] La contraseña de A no está en texto plano en la base
@@ -148,7 +148,7 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
         esperado: sin campo password/hash | obtenido: sin campo
 
 == SEC-11 · Funciones del panel solo para su rol (BFLA con OPERADOR, FINANZAS y AUDITOR)
-  (personal de prueba: OPERADOR id=208, FINANZAS id=209, AUDITOR id=210)
+  (personal de prueba: OPERADOR id=360, FINANZAS id=361, AUDITOR id=362)
   [OK ] Cliente: reportes del panel (GET /api/reportes/resumen)
         esperado: 403 | obtenido: 403
   [OK ] Cliente: exportar CSV de reportes (GET /api/reportes/comercial/csv)
@@ -161,7 +161,7 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
         esperado: 403 | obtenido: 403
   [OK ] Cliente: buscador de fichas (GET /api/admin/buscar)
         esperado: 403 | obtenido: 403
-  [OK ] Cliente: ficha 360 de otro usuario (GET /api/admin/fichas/usuarios/205)
+  [OK ] Cliente: ficha 360 de otro usuario (GET /api/admin/fichas/usuarios/357)
         esperado: 403 | obtenido: 403
   [OK ] Cliente: cola de mensajes muertos (GET /api/admin/mensajes-muertos)
         esperado: 403 | obtenido: 403
@@ -201,10 +201,10 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
   [OK ] Confirmar el pago mandando monto, estado y usuarioId de más
         esperado: 200, monto 5000, PAGADO | obtenido: 200, monto 5000, PAGADO
   [OK ] Registro mandando rol SUPERADMIN, activo=false e id=1
-        esperado: CLIENTE, activo, id nuevo | obtenido: CLIENTE, activo, id 211
+        esperado: CLIENTE, activo, id nuevo | obtenido: CLIENTE, activo, id 363
 
 == SEC-02 · Fuerza bruta: el login se bloquea tras N intentos fallidos por IP
-  [OK ] 5 logins fallidos desde 203.0.113.53 (LOGIN_MAX_INTENTOS=5)
+  [OK ] 5 logins fallidos desde 203.0.113.156 (LOGIN_MAX_INTENTOS=5)
         esperado: 5 × 401 | obtenido: 5 × 401
   [OK ] Intento 6 desde la misma IP
         esperado: 429 con Retry-After | obtenido: 429, Retry-After: 899
@@ -235,4 +235,4 @@ Preparación: cliente A id=204, cliente B id=205, ticket de A id=122
   SEC-10 CUMPLE         3/3 checks · Datos personales y contraseñas no quedan en los logs
   SEC-11 CUMPLE         22/22 checks · Funciones del panel solo para su rol (BFLA con OPERADOR, FINANZAS y AUDITOR)
   SEC-12 CUMPLE         3/3 checks · Mass assignment al contratar y pagar: campos de más se ignoran
-Fin: 2026-12-07T03:05:30.398Z
+Fin: 2026-12-07T04:41:02.606Z

@@ -1,4 +1,4 @@
-Reproduccion de la alerta 40018 (SQL Injection, boolean) de ZAP - 2026-12-07T03:09:34Z
+Reproduccion de la alerta 40018 (SQL Injection, boolean) de ZAP - 2026-12-07T04:53:21Z
 Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, las respuestas serian distintas.
 
 /api/auth/register  dni   John Doe' AND '1'='1' --               -> el dni no puede superar los 20 caracteres [400]
@@ -7,6 +7,8 @@ Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, las resp
 /api/auth/register  email zaproxy@example.com' OR '1'='1' --     -> el email no tiene un formato valido [400]
 /api/auth/register  email zaproxy@example.com AND 1=1 --         -> el email no tiene un formato valido [400]
 /api/auth/register  email zaproxy@example.com AND 1=2 --         -> el email no tiene un formato valido [400]
+/api/auth/register  email zaproxy@example.com OR 1=1 --          -> el email no tiene un formato valido [400]
+/api/auth/register  email zaproxy@example.com OR 1=2 --          -> el email no tiene un formato valido [400]
 /api/auth/register  dni   John Doe" AND "1"="1" --               -> el dni no puede superar los 20 caracteres [400]
 /api/auth/register  dni   John Doe" AND "1"="2" --               -> el dni no puede superar los 20 caracteres [400]
 /api/auth/register  email zaproxy@example.com" AND "1"="1" --    -> el email no tiene un formato valido [400]
@@ -17,6 +19,8 @@ Cada par manda la condicion verdadera y la falsa. Si hubiera inyeccion, las resp
 /api/usuarios       email zaproxy@example.com' OR '1'='1' --     -> el email no tiene un formato valido [400]
 /api/usuarios       email zaproxy@example.com AND 1=1 --         -> el email no tiene un formato valido [400]
 /api/usuarios       email zaproxy@example.com AND 1=2 --         -> el email no tiene un formato valido [400]
+/api/usuarios       email zaproxy@example.com OR 1=1 --          -> el email no tiene un formato valido [400]
+/api/usuarios       email zaproxy@example.com OR 1=2 --          -> el email no tiene un formato valido [400]
 /api/usuarios       dni   John Doe" AND "1"="1" --               -> el dni no puede superar los 20 caracteres [400]
 /api/usuarios       dni   John Doe" AND "1"="2" --               -> el dni no puede superar los 20 caracteres [400]
 /api/usuarios       email zaproxy@example.com" AND "1"="1" --    -> el email no tiene un formato valido [400]

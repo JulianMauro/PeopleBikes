@@ -26,6 +26,8 @@ for ruta in /api/auth/register /api/usuarios; do
   probar $ruta email "zaproxy@example.com' OR '1'='1' -- "
   probar $ruta email "zaproxy@example.com AND 1=1 -- "
   probar $ruta email "zaproxy@example.com AND 1=2 -- "
+  probar $ruta email "zaproxy@example.com OR 1=1 -- "
+  probar $ruta email "zaproxy@example.com OR 1=2 -- "
   # Las variantes con comillas dobles, que usó la corrida final de ZAP.
   probar $ruta dni 'John Doe" AND "1"="1" -- '
   probar $ruta dni 'John Doe" AND "1"="2" -- '

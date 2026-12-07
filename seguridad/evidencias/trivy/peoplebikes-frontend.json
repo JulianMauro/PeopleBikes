@@ -3,9 +3,9 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a24e76-0207-7be5-a796-00c999c060a9",
-  "CreatedAt": "2026-12-07T03:04:46.343782047Z",
-  "ArtifactID": "sha256:7e91c201c5fc327c01462e5b58e0b65d1119598ce4081c5989b0de2d33b29960",
+  "ReportID": "01a24ed5-db1a-7193-b9f6-c6d1b6f3cd05",
+  "CreatedAt": "2026-12-07T04:49:27.834104968Z",
+  "ArtifactID": "sha256:ef093afe750a340398bd5d05dae960a4c779eed8037e4ca9ddfabf35fcbe75b1",
   "ArtifactName": "peoplebikes-frontend",
   "ArtifactType": "container_image",
   "Metadata": {
@@ -14,7 +14,7 @@
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:cfe6ac35abf9617c51bd342f7ee5d6d824cdbfe9f99382ea94dc8ab58574aef0",
+    "ImageID": "sha256:a501a8ec505ea117c5dd94675c3b5e3a082a10a61ea9400d92ac5acbc4899b60",
     "DiffIDs": [
       "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
       "sha256:280ac48ffb23b2a6a514555160c4f0347c1711057102f1d5511eb85f687d444f",
@@ -27,18 +27,18 @@
       "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3",
       "sha256:68d8da73792987458daac8c0c0a904909edac4a79d4141bc2eabb6be82cf6892",
       "sha256:f6da4ce521b19846f82011bcdd50e63c3e43099dd436dd89f5d9f019a046ce70",
-      "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
+      "sha256:ebec23f8691a2a3146f678085b97b07edb6990f94add861eb2c18ef98b77fbf5"
     ],
     "RepoTags": [
       "peoplebikes-frontend:latest"
     ],
     "RepoDigests": [
-      "peoplebikes-frontend@sha256:cfe6ac35abf9617c51bd342f7ee5d6d824cdbfe9f99382ea94dc8ab58574aef0"
+      "peoplebikes-frontend@sha256:a501a8ec505ea117c5dd94675c3b5e3a082a10a61ea9400d92ac5acbc4899b60"
     ],
     "Reference": "peoplebikes-frontend:latest",
     "ImageConfig": {
       "architecture": "arm64",
-      "created": "2026-12-07T02:57:45.894268547Z",
+      "created": "2026-12-07T04:38:51.562859132Z",
       "history": [
         {
           "created": "2026-11-05T18:00:31Z",
@@ -174,12 +174,12 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T02:57:45Z",
+          "created": "2026-12-07T04:38:51Z",
           "created_by": "COPY /app/dist /usr/share/nginx/html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-07T02:57:45Z",
+          "created": "2026-12-07T04:38:51Z",
           "created_by": "EXPOSE [80/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -200,7 +200,7 @@
           "sha256:0620af6254ac0dcaf07de5e9a84abca1030e584850697314363848249945ccb3",
           "sha256:68d8da73792987458daac8c0c0a904909edac4a79d4141bc2eabb6be82cf6892",
           "sha256:f6da4ce521b19846f82011bcdd50e63c3e43099dd436dd89f5d9f019a046ce70",
-          "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
+          "sha256:ebec23f8691a2a3146f678085b97b07edb6990f94add861eb2c18ef98b77fbf5"
         ]
       },
       "config": {
@@ -292,8 +292,8 @@
       },
       {
         "Size": 2369024,
-        "Digest": "sha256:1cb7586c988561c4f7307ffb92ca9796d297be2e27c3d72935cae508bf3d1e99",
-        "DiffID": "sha256:2ebfa8eeffedd77eaf8d5d7a4defe5d271f01727edfbd96955dc83b67a3a1a34"
+        "Digest": "sha256:b76ae313ca5a5cd18c61dbdd965f4566be6ccb1be91ee8345842e65d322a2c41",
+        "DiffID": "sha256:ebec23f8691a2a3146f678085b97b07edb6990f94add861eb2c18ef98b77fbf5"
       }
     ]
   },

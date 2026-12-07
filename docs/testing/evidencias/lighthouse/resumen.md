@@ -1,6 +1,6 @@
 # Lighthouse
 
-Corrida del 7/12/2026, 00:02:35 contra http://localhost, con `npx playwright test -c lighthouse.config.ts` (Lighthouse 13.7.0).
+Corrida del 7/12/2026, 01:44:03 contra http://localhost, con `npx playwright test -c lighthouse.config.ts` (Lighthouse 13.7.0).
 Celular: la emulación por defecto de Lighthouse (pantalla de 412 px, red y CPU simuladas lentas). Escritorio: su configuración de escritorio.
 
 | Pantalla | Formato | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
@@ -26,16 +26,16 @@ Celular: la emulación por defecto de Lighthouse (pantalla de 412 px, red y CPU 
 | /admin/estaciones | celular | 100 | 100 | 100 | 100 |
 | /admin/estaciones | escritorio | 100 | 100 | 100 | 100 |
 | /admin/flota | celular | 100 | 100 | 100 | 100 |
-| /admin/flota | escritorio | 98 | 100 | 100 | 100 |
+| /admin/flota | escritorio | 97 | 100 | 100 | 100 |
 | /admin/movimientos | celular | 100 | 100 | 100 | 100 |
 | /admin/movimientos | escritorio | 100 | 100 | 100 | 100 |
-| /admin/pagos | celular | 99 | 100 | 100 | 100 |
+| /admin/pagos | celular | 100 | 100 | 100 | 100 |
 | /admin/pagos | escritorio | 100 | 100 | 100 | 100 |
 | /admin/usuarios | celular | 100 | 100 | 100 | 100 |
 | /admin/usuarios | escritorio | 100 | 100 | 100 | 100 |
 | /admin/reportes/operacion | celular | 98 | 100 | 100 | 100 |
 | /admin/reportes/operacion | escritorio | 100 | 100 | 100 | 100 |
-| **Mínimo** | | **98** | **100** | **96** | **100** |
+| **Mínimo** | | **97** | **100** | **96** | **100** |
 
 ## Auditorías de accesibilidad que no pasaron
 

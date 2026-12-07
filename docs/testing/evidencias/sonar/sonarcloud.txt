@@ -1,0 +1,73 @@
+SonarCloud - analisis del CI (punto 14)
+=======================================
+
+Proyecto:  JulianMauro_PeopleBikes (organizacion julianmauro), rama julian-final.
+           El plan gratuito solo analiza la rama principal del proyecto: en SonarCloud la rama
+           principal se renombro a julian-final.
+Analisis:  paso "Analisis estatico (SonarCloud)" del job Backend del CI (.github/workflows/ci.yml),
+           con sonar-project.properties y sonar.qualitygate.wait=true: si el Quality Gate falla,
+           falla el CI.
+Ultimo:    commit e0ff87c, 07/12/2026 01:45 (hora de Argentina),
+           https://github.com/JulianMauro/PeopleBikes/actions/runs/47751280751 (los 5 jobs en verde)
+
+Codigo analizado: 30.074 lineas (sin la funcionalidad de IA, que se quito el 07/12).
+
+                        SonarCloud (07/12/2026)   SonarQube local (06/12/2026)
+  Bugs                  0                         0
+  Vulnerabilidades      0                         0
+  Code smells           0                         0
+  Security hotspots     0                         0
+  Confiabilidad         A                         A
+  Seguridad             A                         A
+  Mantenibilidad        A                         A
+  Cobertura (backend)   87,8 %                    87,3 %
+  Duplicacion           0,2 %                     0,2 %
+  Tests                 852                       -
+  Quality Gate          Aprobado                  Aprobado
+
+Quality Gate "Sonar way" (codigo nuevo), ultimo analisis:
+  new_reliability_rating          A      (falla si es peor que A)
+  new_security_rating             A      (falla si es peor que A)
+  new_maintainability_rating      A      (falla si es peor que A)
+  new_coverage                    100 %  (falla si es menor a 80 %)
+  new_duplicated_lines_density    0 %    (falla si es mayor a 3 %)
+  new_security_hotspots_reviewed  100 %  (falla si es menor a 100 %)
+
+Lo que encontro SonarCloud y no SonarQube local
+-----------------------------------------------
+SonarCloud corre analisis de flujo de datos (taint analysis, reglas javasecurity y tssecurity), que la
+edicion Community de SonarQube no tiene. La primera corrida completa encontro 7 vulnerabilidades
+Menores; el ultimo analisis da 0:
+
+  Regla                  Donde                                     Que se hizo
+  javasecurity:S5145     MercadoPagoController (webhook) (A)       Arreglado (defecto D-33): el id del pago llega en un pedido
+  (log injection)        MercadoPagoService (webhook) (A)          publico y, con Mercado Pago configurado, se escribia tal cual;
+                                                                   con \r\n se podia inventar una linea del log. Se escribe sin
+                                                                   \r, \n ni \t. Tests que fallan sin el arreglo:
+                                                                   MercadoPagoControllerTest y MercadoPagoServiceTest.
+  javasecurity:S5145     ReporteController (exportacion CSV)       Area y tabla ya estaban validadas antes del log; igual se
+                                                                   escriben sin saltos de linea (test en ReporteControllerTest).
+                                                                   Quedaba principal.getId(): falso positivo, ver abajo.
+  javasecurity:S5145     UsuarioService (alta), MigracionService   Falso positivo: lo marcado es principal.getId(), el id numerico
+                         (ejecutar)                                del usuario autenticado, que el servidor saca del JWT validado.
+                                                                   SonarCloud toma como entrada del usuario todo parametro del
+                                                                   controller, incluido @AuthenticationPrincipal. NOSONAR con la
+                                                                   razon en el codigo (commit e0ff87c).
+  tssecurity:S8475       frontend/src/api/client.ts (A)            Arreglado: solo se guardan en localStorage tokens con forma de
+  (browser storage       x2 (access y refresh token)               JWT. Lo cubren los E2E, que inician sesion.
+  poisoning)
+
+(A) = codigo de la Parte A, cada arreglo en su commit (bc02388 y 006e9c8).
+
+Corridas del CI desde que SonarCloud quedo configurado
+------------------------------------------------------
+  47745869475  failure  gitleaks: el admin/admin de D-20 en el registro de defectos (se agrego la excepcion);
+                        SonarCloud: "non main branches" (la rama principal se renombro a julian-final)
+  47746635846  failure  Quality Gate: primer analisis completo, 7 vulnerabilidades (seguridad B)
+  47749440033  success  Quality Gate aprobado, pero solo porque el periodo de codigo nuevo empezo en el
+                        analisis anterior y las 7 quedaron como codigo "viejo": se arreglaron igual
+  47750685579  failure  Quality Gate: quedaban las 3 de principal.getId(), que pasaron a contar como nuevas
+  47751280751  success  0 vulnerabilidades, Quality Gate aprobado
+
+Los valores salen de la API de SonarCloud (api/measures/component, api/qualitygates/project_status,
+api/issues/search y api/hotspots/search).

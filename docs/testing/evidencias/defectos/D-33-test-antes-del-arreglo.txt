@@ -1,0 +1,38 @@
+D-33 · tests nuevos contra el codigo sin el arreglo (MercadoPagoController y MercadoPagoService de 4822404)
+bash ./mvnw -B -q test -Dtest='ReporteControllerTest,MercadoPagoServiceTest,MercadoPagoControllerTest' · 2026-12-07 01:35 (hora de Argentina)
+
+El log queda partido en dos lineas: la segunda, "INFO pago 123 confirmado...", la invento el id del pago.
+
+[ERROR] com.mediconecta.modulos.pago.mercadopago.MercadoPagoServiceTest.unPagoQueMpNoReconoceSeIgnora_ySuIdNoParteLaLineaDelLog(CapturedOutput) -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "2026-12-07T01:35:12.536-03:00  WARN 53394 --- [mediconecta] [           main] c.m.m.p.mercadopago.MercadoPagoService   : webhook de MP por el pago 123
+INFO pago 123 confirmado, que la API no reconoce: se ignora
+"
+to contain:
+  "webhook de MP por el pago 123__INFO pago 123 confirmado, que la API no reconoce" 
+	at com.mediconecta.modulos.pago.mercadopago.MercadoPagoServiceTest.unPagoQueMpNoReconoceSeIgnora_ySuIdNoParteLaLineaDelLog(MercadoPagoServiceTest.java:176)
+
+2026-12-07T01:35:12.776-03:00  WARN 53394 --- [mediconecta] [           main] c.m.m.p.c.MercadoPagoController          : webhook de MP con firma invalida para el pago 123
+INFO pago 123 confirmado: se rechaza
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.210 s <<< FAILURE! -- in com.mediconecta.modulos.pago.controller.MercadoPagoControllerTest
+[ERROR] com.mediconecta.modulos.pago.controller.MercadoPagoControllerTest.conFirmaInvalidaSeRechaza_yElIdNoParteLaLineaDelLog(CapturedOutput) -- Time elapsed: 0.209 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "2026-12-07T01:35:12.776-03:00  WARN 53394 --- [mediconecta] [           main] c.m.m.p.c.MercadoPagoController          : webhook de MP con firma invalida para el pago 123
+INFO pago 123 confirmado: se rechaza
+"
+to contain:
+  "webhook de MP con firma invalida para el pago 123__INFO pago 123 confirmado" 
+	at com.mediconecta.modulos.pago.controller.MercadoPagoControllerTest.conFirmaInvalidaSeRechaza_yElIdNoParteLaLineaDelLog(MercadoPagoControllerTest.java:55)
+
+[ERROR] Failures: 
+[ERROR]   MercadoPagoControllerTest.conFirmaInvalidaSeRechaza_yElIdNoParteLaLineaDelLog:55 
+Expecting actual:
+  "2026-12-07T01:35:12.776-03:00  WARN 53394 --- [mediconecta] [           main] c.m.m.p.c.MercadoPagoController          : webhook de MP con firma invalida para el pago 123
+INFO pago 123 confirmado: se rechaza
+[ERROR] Tests run: 21, Failures: 2, Errors: 0, Skipped: 0
+
+Con el arreglo (bc02388): los dos pasan; en la suite completa, 852 de 852.

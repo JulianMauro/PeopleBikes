@@ -20,9 +20,9 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
 | Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 2    |
-| Info | Informational | http://frontend | Percentage of responses with status code 2xx | 66 % |
-| Info | Informational | http://frontend | Percentage of responses with status code 3xx | 4 % |
-| Info | Informational | http://frontend | Percentage of responses with status code 4xx | 28 % |
+| Info | Informational | http://frontend | Percentage of responses with status code 2xx | 75 % |
+| Info | Informational | http://frontend | Percentage of responses with status code 3xx | 2 % |
+| Info | Informational | http://frontend | Percentage of responses with status code 4xx | 21 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type application/javascript | 9 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type application/problem+json | 27 % |
 | Info | Informational | http://frontend | Percentage of endpoints with content type font/woff2 | 9 % |
@@ -46,11 +46,11 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | --- | --- | --- |
 | CSP: style-src unsafe-inline | Medium | 4 |
 | Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | 4 |
-| Information Disclosure - Information in Browser localStorage | Informational | 2 |
+| Information Disclosure - Information in Browser localStorage | Informational | 3 |
 | Information Disclosure - Suspicious Comments | Informational | 1 |
 | Modern Web Application | Informational | 4 |
 | Non-Storable Content | Informational | 1 |
-| Storable and Cacheable Content | Informational | 5 |
+| Storable and Cacheable Content | Informational | Systemic |
 | Storable but Non-Cacheable Content | Informational | 3 |
 
 
@@ -194,13 +194,21 @@ If possible, ensure that the end user uses a standards-compliant and modern web 
 Information was stored in browser localStorage.
 This is not unusual or necessarily unsafe - this informational alert has been raised to help you get a better understanding of what this app is doing. For more details see the Client tabs - this information was set directly in the browser and will therefore not necessarily appear in this form in any HTTP(S) messages.
 
-* URL: http://frontend/login
-  * Node Name: `http://frontend/login`
+* URL: http://frontend/
+  * Node Name: `http://frontend/`
   * Method: `GET`
   * Parameter: `peoplebikes:fondo`
   * Attack: ``
   * Evidence: ``
   * Other Info: `The following data (key=value) was set: peoplebikes:fondo=rayas
+Note that this alert will only be raised once for each URL + key.`
+* URL: http://frontend/
+  * Node Name: `http://frontend/`
+  * Method: `GET`
+  * Parameter: `peoplebikes:tarjeta`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: `The following data (key=value) was set: peoplebikes:tarjeta=ticket
 Note that this alert will only be raised once for each URL + key.`
 * URL: http://frontend/login
   * Node Name: `http://frontend/login`
@@ -208,11 +216,11 @@ Note that this alert will only be raised once for each URL + key.`
   * Parameter: `peoplebikes:tarjeta`
   * Attack: ``
   * Evidence: ``
-  * Other Info: `The following data (key=value) was set: peoplebikes:tarjeta=ticket
+  * Other Info: `The following data (key=value) was set: peoplebikes:tarjeta=normal
 Note that this alert will only be raised once for each URL + key.`
 
 
-Instances: 2
+Instances: 3
 
 ### Solution
 
@@ -239,8 +247,8 @@ This is an informational alert and no action is necessary.
 
 The response appears to contain suspicious comments which may help an attacker.
 
-* URL: http://frontend/assets/index-C3IvgS75.js
-  * Node Name: `http://frontend/assets/index-C3IvgS75.js`
+* URL: http://frontend/assets/index-BjDzWYBZ.js
+  * Node Name: `http://frontend/assets/index-BjDzWYBZ.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -280,28 +288,28 @@ The application appears to be a modern web application. If you need to explore i
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-C3IvgS75.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-BjDzWYBZ.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 * URL: http://frontend/
   * Node Name: `http://frontend/`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-C3IvgS75.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-BjDzWYBZ.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 * URL: http://frontend/login
   * Node Name: `http://frontend/login`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-C3IvgS75.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-BjDzWYBZ.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 * URL: http://frontend/sitemap.xml
   * Node Name: `http://frontend/sitemap.xml`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-C3IvgS75.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-BjDzWYBZ.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 
 
@@ -379,8 +387,8 @@ It must have a status code that is defined as cacheable by default (200, 203, 20
 
 The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where "shared" caching servers such as "proxy" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.
 
-* URL: http://frontend/assets/index-C3IvgS75.js
-  * Node Name: `http://frontend/assets/index-C3IvgS75.js`
+* URL: http://frontend/assets/index-BjDzWYBZ.js
+  * Node Name: `http://frontend/assets/index-BjDzWYBZ.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -388,13 +396,6 @@ The response contents are storable by caching components such as proxy servers, 
   * Other Info: ``
 * URL: http://frontend/assets/index-CUweZR_V.css
   * Node Name: `http://frontend/assets/index-CUweZR_V.css`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `max-age=31536000`
-  * Other Info: ``
-* URL: http://frontend/assets/righteous-latin-400-normal-DIzXvQUm.woff2
-  * Node Name: `http://frontend/assets/righteous-latin-400-normal-DIzXvQUm.woff2`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -415,8 +416,8 @@ The response contents are storable by caching components such as proxy servers, 
   * Evidence: ``
   * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 
+Instances: Systemic
 
-Instances: 5
 
 ### Solution
 

@@ -3,7 +3,7 @@
 #
 #   1. baseline: arana sobre el front (http://frontend) y escaneo pasivo de lo que encuentra.
 #      Revisa cabeceras, cookies, CSP, comentarios, etc. No ataca.
-#   2. api: escaneo ACTIVO de los 114 endpoints del contrato OpenAPI (/api/docs), autenticado
+#   2. api: escaneo ACTIVO de los 113 endpoints del contrato OpenAPI (/api/docs), autenticado
 #      como un CLIENTE comun (no como admin: lo que importa es que un cliente no pueda romper nada).
 #      Manda inyecciones, rutas raras y cuerpos malformados. Crea datos basura en la base local.
 #

@@ -1,0 +1,31 @@
+Verificacion del deploy · https://peoplebikes.autoplants.com.ar · 2026-12-07T04:49:26Z
+
+DNS y HTTPS
+  CUMPLE     El dominio apunta al servidor · A peoplebikes.autoplants.com.ar = 216.151.165.223
+  CUMPLE     HTTP redirige a HTTPS · 308 https://peoplebikes.autoplants.com.ar/
+  CUMPLE     La app responde por HTTPS · GET / -> 200
+  CUMPLE     Certificado valido para el dominio · emisor Let's Encrypt, nombres peoplebikes.autoplants.com.ar
+  CUMPLE     Certificado con mas de 14 dias de vigencia · vence en 89 dias (Caddy lo renueva solo)
+  CUMPLE     TLS 1.3 · negociado: TLSv1.3
+
+Cabeceras de seguridad (GET /)
+  CUMPLE     HSTS de al menos 6 meses · max-age=31536000; includeSubDomains
+  CUMPLE     CSP sin scripts en linea ni eval · script-src 'self' https://maps.googleapis.com https://maps.gstatic.com
+  CUMPLE     X-Content-Type-Options: nosniff · nosniff
+  CUMPLE     No se puede embeber en otro sitio · X-Frame-Options DENY; frame-ancestors 'none'
+  CUMPLE     Referrer-Policy · strict-origin-when-cross-origin
+  CUMPLE     Permissions-Policy · camera=(self), geolocation=(self), microphone=()
+  CUMPLE     El servidor no dice su version · Server: Caddy
+
+API sin sesion
+  CUMPLE     Un endpoint privado pide token · GET /api/auth/me -> 401 application/problem+json;charset=UTF-8
+  CUMPLE     Un pedido mal armado da 400 sin stack trace · POST /api/auth/login con '{' -> 400 application/problem+json
+  CUMPLE     La API responde · GET /api/ping
+  CUMPLE     No se llega a /actuator/env · responde text/html (la app web, no el recurso)
+  CUMPLE     No se llega a /actuator/heapdump · responde text/html (la app web, no el recurso)
+  CUMPLE     No se llega a /h2-console · responde text/html (la app web, no el recurso)
+
+Puertos abiertos desde internet
+  CUMPLE     Solo 22, 80 y 443 · abiertos: 22 80 443 (se probaron 23 puertos: base, broker, backend, consolas, pgAdmin)
+
+Resultado: 20 cumplen, 0 no cumplen
