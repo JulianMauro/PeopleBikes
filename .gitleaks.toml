@@ -1,6 +1,6 @@
 # Configuracion de gitleaks (busca secretos en TODO el historial de git).
 #
-#   docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.28.0 git /repo --config /repo/.gitleaks.toml --redact -v
+#   docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --redact -v
 #
 # Usa las reglas que trae gitleaks y solo agrega excepciones. Cada una es un falso
 # positivo revisado a mano (06/12/2026, 52 commits); el detalle esta en
