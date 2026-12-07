@@ -132,8 +132,10 @@ public class ReporteController {
 			default -> throw new ResponseStatusException(HttpStatus.NOT_FOUND, "no existe el reporte '" + area + "'");
 		};
 		byte[] cuerpo = ExportadorCsv.tabla(reporte, tabla);
-		log.info("exportacion CSV: usuarioId={} area={} tabla={} rango={}..{} incluirPrueba={}", principal.getId(), area,
-				tabla, rango.desde(), rango.hasta(), incluirPrueba);
+		// area y tabla ya pasaron por el switch y por ExportadorCsv, pero vienen de la URL: van sin
+		// saltos de linea para que nunca puedan inventar otra linea en el log (log injection).
+		log.info("exportacion CSV: usuarioId={} area={} tabla={} rango={}..{} incluirPrueba={}", principal.getId(),
+				sinSaltosDeLinea(area), sinSaltosDeLinea(tabla), rango.desde(), rango.hasta(), incluirPrueba);
 
 		String archivo = "reporte-%s-%s-%s_%s.csv".formatted(area, tabla.replaceAll("[^A-Za-z0-9._-]", "_"),
 				rango.desde(), rango.hasta());
@@ -146,5 +148,10 @@ public class ReporteController {
 
 	private RangoFechas rango(String desde, String hasta, String agrupar) {
 		return RangoFechas.de(desde, hasta, agrupar, config.zona(), config.maxDias());
+	}
+
+	/** Lo que viene del pedido, sin saltos de linea ni tabs, para escribirlo en el log. */
+	private static String sinSaltosDeLinea(String valor) {
+		return valor.replaceAll("[\n\r\t]", "_");
 	}
 }

@@ -6,8 +6,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
@@ -28,6 +31,7 @@ import com.jayway.jsonpath.JsonPath;
 		"app.superadmin-inicial.password=SuperClaveSegura2026" })
 @AutoConfigureMockMvc
 @ActiveProfiles("h2")
+@ExtendWith(OutputCaptureExtension.class)
 class ReporteControllerTest {
 
 	@Autowired
@@ -127,6 +131,26 @@ class ReporteControllerTest {
 				.header("Authorization", "Bearer " + token)).andExpect(status().isBadRequest());
 		mockMvc.perform(get("/api/reportes/inventada/csv?" + RANGO + "&tabla=indicadores")
 				.header("Authorization", "Bearer " + token)).andExpect(status().isNotFound());
+	}
+
+	/**
+	 * Cada exportacion queda en el log (Ley 25.326), y la tabla que viene en la URL no puede
+	 * partir la linea: con un salto de linea se podria inventar otra entrada del log.
+	 */
+	@Test
+	void laExportacionQuedaEnElLog_yUnSaltoDeLineaEnLaTablaNoInventaOtraLinea(CapturedOutput salida) throws Exception {
+		String token = login("admin@mediconecta.com", "admin1234", "203.0.113.89");
+		mockMvc.perform(get("/api/reportes/operacion/csv?" + RANGO + "&tabla=indicadores")
+				.header("Authorization", "Bearer " + token)).andExpect(status().isOk());
+		org.assertj.core.api.Assertions.assertThat(salida.getOut())
+				.contains("exportacion CSV: usuarioId=")
+				.contains("area=operacion tabla=indicadores rango=2026-10-15..2026-11-14");
+
+		mockMvc.perform(get("/api/reportes/operacion/csv")
+				.param("desde", "2026-10-15").param("hasta", "2026-11-14")
+				.param("tabla", "indicadores\r\nINFO exportacion falsa")
+				.header("Authorization", "Bearer " + token)).andExpect(status().isBadRequest());
+		org.assertj.core.api.Assertions.assertThat(salida.getOut()).doesNotContain("\nINFO exportacion falsa");
 	}
 
 	@Test
