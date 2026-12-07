@@ -18,7 +18,7 @@ export function LoginPage() {
 		setEnviando(true);
 		try {
 			const usuario = await login({ email, password });
-			navigate(esPersonal(usuario.rol) ? '/admin' : '/');
+			void navigate(esPersonal(usuario.rol) ? '/admin' : '/');
 		} catch (err) {
 			setError(err instanceof ApiError ? err.message : 'no se pudo iniciar sesion');
 		} finally {

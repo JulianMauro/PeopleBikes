@@ -2,12 +2,18 @@ import type { StrikeResponse } from '../../types/dto';
 
 interface Props {
 	strikes: StrikeResponse[];
+	error?: string | null;
 }
 
-export function StrikesSection({ strikes }: Props) {
+export function StrikesSection({ strikes, error }: Props) {
 	return (
 		<section id="strikes" className="tarjeta">
 			<h2>Strikes</h2>
+			{error && (
+				<p className="error" role="alert">
+					{error}
+				</p>
+			)}
 			{/*
 			 * La tabla scrollea dentro de su caja: sin esto se desborda de la tarjeta.
 			 *

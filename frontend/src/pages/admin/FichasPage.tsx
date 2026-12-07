@@ -220,7 +220,7 @@ export function FichaUsuarioPage() {
 					onListo={(msg) => {
 						setAccion(null);
 						setAviso(msg);
-						recargar();
+						void recargar();
 					}}
 				/>
 			)}
@@ -293,7 +293,7 @@ function AccionConMotivo({
 				</Field>
 			)}
 			<Field label="Motivo" required>
-				<input value={motivo} maxLength={300} onChange={(e) => setMotivo(e.target.value)} autoFocus />
+				<input value={motivo} maxLength={300} onChange={(e) => setMotivo(e.target.value)} data-autofocus />
 			</Field>
 			{error && <p className="error">{error}</p>}
 		</Modal>

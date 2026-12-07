@@ -16,11 +16,18 @@ export function AlmacenesSection({ onCambio }: Props) {
 	const [modalAbierto, setModalAbierto] = useState(false);
 	const [form, setForm] = useState(FORM_VACIO);
 	const [error, setError] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 	const [guardando, setGuardando] = useState(false);
 	const [editandoId, setEditandoId] = useState<number | null>(null);
 
 	function recargar() {
-		almacenesApi.listar().then(setAlmacenes);
+		almacenesApi
+			.listar()
+			.then((lista) => {
+				setAlmacenes(lista);
+				setErrorCarga(null);
+			})
+			.catch(() => setErrorCarga('No se pudieron cargar los almacenes.'));
 	}
 
 	useEffect(recargar, []);
@@ -79,6 +86,12 @@ export function AlmacenesSection({ onCambio }: Props) {
 				<button onClick={abrirCrear}>+ Nuevo almacén</button>
 			</div>
 
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
+
 			<ul className="lista-simple">
 				{almacenes.map((a) => (
 					<li key={a.id}>
@@ -111,7 +124,7 @@ export function AlmacenesSection({ onCambio }: Props) {
 					}
 				>
 					<Field label="Nombre" required helpText="Cómo se va a identificar este almacén.">
-						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} autoFocus />
+						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} data-autofocus />
 					</Field>
 					<Field label="Dirección" required helpText="Ubicación física del depósito.">
 						<input value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })} />

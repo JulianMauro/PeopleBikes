@@ -248,7 +248,7 @@ export function UsuariosSection() {
 				>
 					<div className="formulario-2col">
 						<Field label="Nombre" required>
-							<input value={form.nombre} maxLength={100} onChange={(e) => setForm({ ...form, nombre: e.target.value })} autoFocus />
+							<input value={form.nombre} maxLength={100} onChange={(e) => setForm({ ...form, nombre: e.target.value })} data-autofocus />
 						</Field>
 						<Field label="Apellido" required>
 							<input value={form.apellido} maxLength={100} onChange={(e) => setForm({ ...form, apellido: e.target.value })} />

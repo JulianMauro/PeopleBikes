@@ -12,9 +12,16 @@ interface Props {
 
 export function NotificacionesSection({ strikes }: Props) {
 	const [notificaciones, setNotificaciones] = useState<NotificacionResponse[]>([]);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 
 	function recargar() {
-		notificacionesApi.listarPropias().then(setNotificaciones);
+		notificacionesApi
+			.listarPropias()
+			.then((lista) => {
+				setNotificaciones(lista);
+				setErrorCarga(null);
+			})
+			.catch(() => setErrorCarga('No se pudieron cargar tus notificaciones.'));
 	}
 
 	useEffect(recargar, []);
@@ -31,6 +38,11 @@ export function NotificacionesSection({ strikes }: Props) {
 	return (
 		<section id="notificaciones" className="tarjeta">
 			<h2>Notificaciones</h2>
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 			<div
 				className={`contador-strikes contador-strikes-${nivel}`}
 				role="status"

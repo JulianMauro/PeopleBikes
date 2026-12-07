@@ -70,7 +70,7 @@ export function CuponesSection() {
 				await cuponesApi.crear(req);
 			}
 			setAbierto(false);
-			cupones.recargar();
+			void cupones.recargar();
 		} catch (e) {
 			setError(mensajeDe(e, 'no se pudo guardar el cupón'));
 		}
@@ -78,7 +78,7 @@ export function CuponesSection() {
 
 	async function alternar(c: Cupon) {
 		await (c.activo ? cuponesApi.desactivar(c.id) : cuponesApi.activar(c.id));
-		cupones.recargar();
+		void cupones.recargar();
 	}
 
 	const columnas: Columna<Cupon>[] = [
@@ -150,7 +150,7 @@ export function CuponesSection() {
 					}
 				>
 					<Field label="Código" required helpText="Lo que escribe el cliente. Se guarda en mayúsculas, sin espacios.">
-						<input value={form.codigo} maxLength={40} onChange={(e) => setForm({ ...form, codigo: e.target.value })} autoFocus />
+						<input value={form.codigo} maxLength={40} onChange={(e) => setForm({ ...form, codigo: e.target.value })} data-autofocus />
 					</Field>
 					<Field label="Descripción" helpText="Para vos: de qué campaña es.">
 						<input value={form.descripcion} maxLength={200} onChange={(e) => setForm({ ...form, descripcion: e.target.value })} />

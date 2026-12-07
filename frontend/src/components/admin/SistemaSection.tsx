@@ -65,7 +65,7 @@ export function SistemaSection() {
 					? 'Revisé los planes: no había nada para vencer ni para avisar.'
 					: `Listo: ${r.vencidas} plan(es) pasaron a vencidos y se avisó a ${r.avisosPrevios} cliente(s) que su plan está por vencer.`,
 			);
-			recargar();
+			void recargar();
 		} catch (e) {
 			setFallo(mensajeDe(e));
 		}

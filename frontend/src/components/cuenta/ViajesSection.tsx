@@ -4,9 +4,13 @@ import type { ViajeResponse } from '../../types/dto';
 
 export function ViajesSection() {
 	const [viajes, setViajes] = useState<ViajeResponse[]>([]);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 
 	useEffect(() => {
-		viajesApi.listarPropios().then(setViajes);
+		viajesApi
+			.listarPropios()
+			.then(setViajes)
+			.catch(() => setErrorCarga('No se pudo cargar tu historial de viajes.'));
 	}, []);
 
 	/*
@@ -22,6 +26,11 @@ export function ViajesSection() {
 	return (
 		<section id="viajes" className="tarjeta">
 			<h2>Historial de viajes</h2>
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 			{/*
 			 * La tabla scrollea dentro de su caja: sin esto se desborda de la tarjeta.
 			 *

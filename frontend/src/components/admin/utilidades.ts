@@ -29,7 +29,7 @@ export function useCarga<T>(cargar: () => Promise<T>, dependencias: unknown[] = 
 	}, [memo]);
 
 	useEffect(() => {
-		recargar();
+		void recargar();
 	}, [recargar]);
 
 	return { datos, cargando, error, recargar, setDatos };

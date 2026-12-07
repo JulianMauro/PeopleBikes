@@ -30,12 +30,18 @@ export function MovimientosSection({ onMovido, refrescarSenal }: Props) {
 	const [bicicletasEnOrigen, setBicicletasEnOrigen] = useState<BicicletaResponse[]>([]);
 	const [seleccionadas, setSeleccionadas] = useState<number[]>([]);
 	const [error, setError] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 	const [guardando, setGuardando] = useState(false);
 
 	function cargarListas() {
-		estacionesApi.listar().then(setEstaciones);
-		almacenesApi.listar().then(setAlmacenes);
-		bicicletasApi.listar().then(setBicicletas);
+		// Cada lista se muestra apenas llega; el aviso se limpia solo si llegaron las tres.
+		Promise.all([
+			estacionesApi.listar().then(setEstaciones),
+			almacenesApi.listar().then(setAlmacenes),
+			bicicletasApi.listar().then(setBicicletas),
+		])
+			.then(() => setErrorCarga(null))
+			.catch(() => setErrorCarga('No se pudieron cargar las estaciones, los almacenes o las bicis.'));
 	}
 
 	useEffect(cargarListas, [refrescarSenal]);
@@ -62,11 +68,16 @@ export function MovimientosSection({ onMovido, refrescarSenal }: Props) {
 				setBicicletasEnOrigen(bicicletas.filter((b) => b.almacenId === origenId));
 				return;
 			}
-			const anclajesDeLaEstacion = await estacionesApi.listarAnclajes(origenId);
-			const idsAnclajes = new Set(anclajesDeLaEstacion.map((a) => a.id));
-			setBicicletasEnOrigen(bicicletas.filter((b) => b.anclajeId != null && idsAnclajes.has(b.anclajeId)));
+			try {
+				const anclajesDeLaEstacion = await estacionesApi.listarAnclajes(origenId);
+				const idsAnclajes = new Set(anclajesDeLaEstacion.map((a) => a.id));
+				setBicicletasEnOrigen(bicicletas.filter((b) => b.anclajeId != null && idsAnclajes.has(b.anclajeId)));
+			} catch {
+				setBicicletasEnOrigen([]);
+				setError('No se pudieron cargar los anclajes de esa estación.');
+			}
 		}
-		calcular();
+		void calcular();
 	}, [origenTipo, origenId, bicicletas]);
 
 	// Cambiar el origen descarta lo elegido: se hace en el evento y no en el efecto de arriba,
@@ -129,6 +140,12 @@ export function MovimientosSection({ onMovido, refrescarSenal }: Props) {
 				</div>
 				<button onClick={abrirModal}>+ Mover bicis</button>
 			</div>
+
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 
 			{modalAbierto && (
 				<Modal

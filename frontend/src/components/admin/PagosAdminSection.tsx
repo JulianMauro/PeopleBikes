@@ -69,7 +69,7 @@ export function TablaPagos() {
 		try {
 			const r = await adminPagosApi.reintentar(p.id);
 			setAviso(`Pago #${p.id}: ahora figura ${r.estado}${r.estadoPasarela ? ` (Mercado Pago: ${r.estadoPasarela})` : ''}.`);
-			recargar();
+			void recargar();
 		} catch (e) {
 			setFallo(mensajeDe(e));
 		}
@@ -80,7 +80,7 @@ export function TablaPagos() {
 		try {
 			const r = await adminPagosApi.reintentarPendientes();
 			setAviso(`${r.revisados} pendientes revisados: ${r.confirmados} confirmados, ${r.fallidos} con error.`);
-			recargar();
+			void recargar();
 		} catch (e) {
 			setFallo(mensajeDe(e));
 		}
@@ -185,7 +185,7 @@ export function TablaPagos() {
 					onListo={() => {
 						setReembolsando(null);
 						setAviso('Pago reembolsado.');
-						recargar();
+						void recargar();
 					}}
 				/>
 			)}
@@ -244,7 +244,7 @@ function Reembolso({ pago, onClose, onListo }: { pago: PagoAdmin; onClose: () =>
 			}
 		>
 			<Field label="Motivo" required helpText="Queda en el registro de auditoría.">
-				<input value={motivo} maxLength={300} onChange={(e) => setMotivo(e.target.value)} autoFocus />
+				<input value={motivo} maxLength={300} onChange={(e) => setMotivo(e.target.value)} data-autofocus />
 			</Field>
 			{error && <p className="error">{error}</p>}
 		</Modal>
@@ -341,10 +341,10 @@ function WebhooksVista() {
 		try {
 			await adminPagosApi.reprocesarWebhook(w.id);
 			setAviso(`Webhook #${w.id} reprocesado.`);
-			recargar();
+			void recargar();
 		} catch (e) {
 			setFallo(mensajeDe(e));
-			recargar();
+			void recargar();
 		}
 	}
 

@@ -19,6 +19,7 @@ function prefiereQuieto(): boolean {
 export function HomePage() {
 	const [viaje, setViaje] = useState<ViajeResponse | null>(null);
 	const [cargando, setCargando] = useState(true);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 	const [ultimoResultado, setUltimoResultado] = useState<ViajeResponse | null>(null);
 	/*
 	 * El viaje recien creado espera aca mientras el formulario se dispersa. Si se
@@ -32,6 +33,7 @@ export function HomePage() {
 		viajesApi
 			.obtenerActual()
 			.then(setViaje)
+			.catch(() => setErrorCarga('No pudimos ver si tenés un viaje en curso. Recargá la página.'))
 			.finally(() => setCargando(false));
 	}, []);
 
@@ -68,6 +70,12 @@ export function HomePage() {
 			<p className="solo-lectores" role="status" aria-live="polite">
 				{enTransito || viaje ? 'Bici desbloqueada. Empezó tu viaje.' : ''}
 			</p>
+
+			{errorCarga && (
+				<p className="aviso aviso-alerta" role="alert">
+					{errorCarga}
+				</p>
+			)}
 
 			{/* La onda vive fuera de la tarjeta: sale del centro de la pantalla, no de una caja. */}
 			{enTransito && <div className="desbloqueo-onda" aria-hidden="true" />}

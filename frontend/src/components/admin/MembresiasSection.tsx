@@ -30,12 +30,19 @@ export function MembresiasSection() {
 	const [modalAbierto, setModalAbierto] = useState(false);
 	const [form, setForm] = useState(FORM_VACIO);
 	const [error, setError] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 	const [guardando, setGuardando] = useState(false);
 	const [editandoId, setEditandoId] = useState<number | null>(null);
 	const [historial, setHistorial] = useState<{ nombre: string; filas: HistorialPrecio[] } | null>(null);
 
 	function recargar() {
-		membresiasApi.listar().then(setMembresias);
+		membresiasApi
+			.listar()
+			.then((lista) => {
+				setMembresias(lista);
+				setErrorCarga(null);
+			})
+			.catch(() => setErrorCarga('No se pudieron cargar las membresías.'));
 	}
 
 	useEffect(recargar, []);
@@ -114,6 +121,12 @@ export function MembresiasSection() {
 				</div>
 				<button onClick={abrirCrear}>+ Nueva membresía</button>
 			</div>
+
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 
 			{/* La tabla scrollea dentro de su caja: sin esto se desborda de la tarjeta.
 			    tabla-apilable: ver PagosSection. */}
@@ -198,7 +211,7 @@ export function MembresiasSection() {
 					}
 				>
 					<Field label="Nombre" required helpText="Cómo lo va a ver el cliente al elegir un plan.">
-						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} autoFocus />
+						<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} data-autofocus />
 					</Field>
 					<Field label="Duración del plan" required helpText={`Una vez contratado y pagado, el plan queda vigente ${DURACION_LABEL[form.tipo]} desde el momento del pago.`}>
 						<select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value as TipoMembresia })}>

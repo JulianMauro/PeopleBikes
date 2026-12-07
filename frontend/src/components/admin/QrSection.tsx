@@ -17,9 +17,13 @@ export function QrSection() {
 	const [seleccion, setSeleccion] = useState('');
 	const [preparando, setPreparando] = useState(false);
 	const [errorPlanilla, setErrorPlanilla] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 
 	useEffect(() => {
-		bicicletasApi.listar().then(setBicicletas);
+		bicicletasApi
+			.listar()
+			.then(setBicicletas)
+			.catch(() => setErrorCarga('No se pudieron cargar las bicicletas.'));
 	}, []);
 
 	// Lo tipeado a mano gana sobre lo elegido en el selector: sirve para fabricar
@@ -51,6 +55,12 @@ export function QrSection() {
 					</p>
 				</div>
 			</div>
+
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 
 			<div className="qr-generador">
 				<div className="qr-generador-controles">

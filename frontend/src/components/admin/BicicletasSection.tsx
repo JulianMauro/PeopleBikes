@@ -25,11 +25,14 @@ export function BicicletasSection({ refrescarSenal }: Props) {
 	const [codigo, setCodigo] = useState('');
 	const [almacenId, setAlmacenId] = useState<number | ''>('');
 	const [error, setError] = useState<string | null>(null);
+	const [errorCarga, setErrorCarga] = useState<string | null>(null);
 	const [guardando, setGuardando] = useState(false);
 
 	function recargar() {
-		bicicletasApi.listar().then(setBicicletas);
-		almacenesApi.listar().then(setAlmacenes);
+		// Cada lista se muestra apenas llega; el aviso se limpia solo si llegaron las dos.
+		Promise.all([bicicletasApi.listar().then(setBicicletas), almacenesApi.listar().then(setAlmacenes)])
+			.then(() => setErrorCarga(null))
+			.catch(() => setErrorCarga('No se pudieron cargar las bicicletas o los almacenes.'));
 	}
 
 	useEffect(recargar, [refrescarSenal]);
@@ -88,6 +91,12 @@ export function BicicletasSection({ refrescarSenal }: Props) {
 					+ Nueva bicicleta
 				</button>
 			</div>
+
+			{errorCarga && (
+				<p className="error" role="alert">
+					{errorCarga}
+				</p>
+			)}
 			{almacenes.length === 0 && <p className="ayuda">Creá un almacén primero: toda bici nueva necesita uno.</p>}
 
 			{/* La tabla scrollea dentro de su caja: sin esto se desborda de la tarjeta.
@@ -151,7 +160,7 @@ export function BicicletasSection({ refrescarSenal }: Props) {
 					}
 				>
 					<Field label="Código" required helpText="El identificador fijo que el cliente va a escanear o tipear para desbloquearla.">
-						<input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="ej: BICI-001" autoFocus />
+						<input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="ej: BICI-001" data-autofocus />
 					</Field>
 					<Field label="Almacén" required helpText="Dónde queda guardada la bici hasta que un admin la despliegue.">
 						<select value={almacenId} onChange={(e) => setAlmacenId(e.target.value ? Number(e.target.value) : '')}>

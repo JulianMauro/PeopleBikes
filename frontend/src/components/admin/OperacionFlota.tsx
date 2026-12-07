@@ -275,8 +275,8 @@ function Taller() {
 	const [historial, setHistorial] = useState<OrdenReparacion[] | null>(null);
 
 	function recargar() {
-		ordenes.recargar();
-		vencidos.recargar();
+		void ordenes.recargar();
+		void vencidos.recargar();
 	}
 
 	const columnas: Columna<OrdenReparacion>[] = [

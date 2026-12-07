@@ -163,7 +163,7 @@ function Viajes({ qInicial }: { qInicial: string }) {
 					onListo={(msg) => {
 						setCerrando(null);
 						setAviso(msg);
-						recargar();
+						void recargar();
 					}}
 				/>
 			)}

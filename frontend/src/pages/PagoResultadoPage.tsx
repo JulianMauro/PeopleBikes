@@ -83,7 +83,7 @@ export function PagoResultadoPage() {
 	useEffect(() => {
 		montado.current = true;
 		if (pagoValido) {
-			consultar(1);
+			void consultar(1);
 		}
 		return () => {
 			montado.current = false;

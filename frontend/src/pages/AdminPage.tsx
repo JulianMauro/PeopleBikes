@@ -81,7 +81,7 @@ function Buscador() {
 
 	function buscar(e: FormEvent) {
 		e.preventDefault();
-		if (q.trim().length >= 2) navigate(`/admin/buscar?q=${encodeURIComponent(q.trim())}`);
+		if (q.trim().length >= 2) void navigate(`/admin/buscar?q=${encodeURIComponent(q.trim())}`);
 	}
 
 	return (

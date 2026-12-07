@@ -74,7 +74,7 @@ export function MigracionesPage() {
 			return;
 		}
 		// Revisar no escribe nada: se hace solo, sin pedir un click de mas.
-		revisar(seleccionado);
+		void revisar(seleccionado);
 	}
 
 	async function ejecutar() {

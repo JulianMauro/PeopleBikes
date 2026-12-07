@@ -17,12 +17,16 @@ export function usePagos() {
 	// Mismo motivo que en useSuscripcion: el doble clic llega antes del re-render.
 	const enCurso = useRef(false);
 
+	// No rechaza nunca: si falla, deja el mensaje (una tabla vacia pareceria "no tenes pagos").
 	const recargar = useCallback(() => {
-		return pagosApi.listarPropios().then(setPagos);
+		return pagosApi
+			.listarPropios()
+			.then(setPagos)
+			.catch(() => setError('No se pudieron cargar tus pagos.'));
 	}, []);
 
 	useEffect(() => {
-		recargar();
+		void recargar();
 	}, [recargar]);
 
 	/**

@@ -29,8 +29,8 @@ export function Modal({ title, description, onClose, children, footer, ancho = f
 
 	/*
 	 * Quien abrio el modal, capturado en el primer render y no en el efecto:
-	 * si el contenido trae un campo con autoFocus, ese campo ya se llevo el foco
-	 * para cuando corren los efectos, y guardariamos un elemento que esta por desaparecer.
+	 * para cuando corren los efectos, un hijo pudo haberse llevado el foco,
+	 * y guardariamos un elemento que esta por desaparecer.
 	 */
 	const [disparador] = useState<HTMLElement | null>(() => document.activeElement as HTMLElement | null);
 
@@ -45,9 +45,13 @@ export function Modal({ title, description, onClose, children, footer, ancho = f
 	useEffect(() => {
 		const caja = cajaRef.current;
 
-		// Si el contenido ya se llevo el foco (autoFocus), se respeta.
-		// Si no, el foco va al contenedor: asi se lee el titulo antes que la primera accion.
-		if (caja && !caja.contains(document.activeElement)) caja.focus();
+		// Un formulario marca con data-autofocus el campo a completar primero, y el foco va ahi
+		// (el lector de pantalla igual anuncia el titulo del dialogo al entrar). Sin marca, va al
+		// contenedor: asi se lee el titulo antes que la primera accion. Lo hace el modal y no el
+		// atributo autoFocus porque el foco al abrir es parte de lo que el modal ya administra.
+		if (caja && !caja.contains(document.activeElement)) {
+			(caja.querySelector<HTMLElement>('[data-autofocus]') ?? caja).focus();
+		}
 
 		function onKeyDown(e: KeyboardEvent) {
 			if (e.key === 'Escape') {
@@ -86,8 +90,10 @@ export function Modal({ title, description, onClose, children, footer, ancho = f
 		};
 	}, [disparador]);
 
+	// role="presentation" en el fondo: no es un control. Cerrar con un clic afuera es un atajo
+	// del mouse; con el teclado se cierra con Escape (ver el keydown de arriba).
 	return createPortal(
-		<div className="modal-fondo" onClick={onClose}>
+		<div className="modal-fondo" role="presentation" onClick={onClose}>
 			<div
 				ref={cajaRef}
 				className={ancho ? 'modal-caja modal-caja-ancha' : 'modal-caja'}

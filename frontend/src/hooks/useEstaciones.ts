@@ -48,7 +48,7 @@ export function useEstaciones() {
 	);
 
 	useEffect(() => {
-		recargar();
+		void recargar();
 	}, [recargar]);
 
 	return { estaciones, cargando, error, recargar };

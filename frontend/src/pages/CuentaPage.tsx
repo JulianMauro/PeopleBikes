@@ -94,7 +94,7 @@ export function CuentaPage() {
 					pagar={pagarPago}
 					rechazar={rechazarPago}
 				/>
-				<StrikesSection strikes={strikes.strikes} />
+				<StrikesSection strikes={strikes.strikes} error={strikes.error} />
 				<NotificacionesSection strikes={strikes.strikes} />
 				<ViajesSection />
 				{/*

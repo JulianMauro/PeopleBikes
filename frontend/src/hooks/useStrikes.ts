@@ -9,14 +9,22 @@ import type { StrikeResponse } from '../types/dto';
  */
 export function useStrikes() {
 	const [strikes, setStrikes] = useState<StrikeResponse[]>([]);
+	const [error, setError] = useState<string | null>(null);
 
+	// No rechaza nunca: si falla, deja el mensaje (una tabla vacia pareceria "no tenes strikes").
 	const recargar = useCallback(() => {
-		return strikesApi.listarPropios().then(setStrikes);
+		return strikesApi
+			.listarPropios()
+			.then((lista) => {
+				setStrikes(lista);
+				setError(null);
+			})
+			.catch(() => setError('No se pudieron cargar tus strikes.'));
 	}, []);
 
 	useEffect(() => {
-		recargar();
+		void recargar();
 	}, [recargar]);
 
-	return { strikes, recargar };
+	return { strikes, error, recargar };
 }

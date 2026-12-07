@@ -39,7 +39,7 @@ const TICK = { fill: 'var(--texto-suave)', fontSize: 11 };
  * backend rellena con 0), salvo las "usuarios en viaje" que solo tienen los baldes con foto.
  */
 export function GraficoSerie({ series, modo, formato, agrupar, titulo }: Props) {
-	const periodos = [...new Set(series.flatMap((s) => s.puntos.map((p) => p.periodo)))].sort();
+	const periodos = [...new Set(series.flatMap((s) => s.puntos.map((p) => p.periodo)))].sort((a, b) => a.localeCompare(b));
 	const datos = periodos.map((periodo) => {
 		const fila: Record<string, string | number | null> = { periodo };
 		for (const s of series) {

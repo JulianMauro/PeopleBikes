@@ -24,12 +24,12 @@ export function useResumen() {
 	}, []);
 
 	useEffect(() => {
-		consultar();
+		void consultar();
 		const intervalo = setInterval(() => {
-			if (document.visibilityState === 'visible') consultar();
+			if (document.visibilityState === 'visible') void consultar();
 		}, INTERVALO_MS);
 		const alVolver = () => {
-			if (document.visibilityState === 'visible') consultar();
+			if (document.visibilityState === 'visible') void consultar();
 		};
 		document.addEventListener('visibilitychange', alVolver);
 		return () => {

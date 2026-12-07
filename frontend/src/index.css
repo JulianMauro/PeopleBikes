@@ -1371,7 +1371,6 @@ label {
 	 * ignorando la mascara, y se veria un rectangulo perfecto flotando detras de
 	 * un papel troquelado. drop-shadow sigue la silueta real.
 	 */
-	background: none;
 	/*
 	 * UNA sola drop-shadow (antes cuatro apiladas = ~20 pases de blur por frame
 	 * con varias tarjetas). Sigue la silueta troquelada, no el rectangulo.
@@ -3013,7 +3012,6 @@ label {
 }
 
 .qr-preview {
-	flex: 0 0 auto;
 	display: flex;
 	flex-direction: column;
 	align-items: center;

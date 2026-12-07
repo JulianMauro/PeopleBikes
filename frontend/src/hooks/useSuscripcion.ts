@@ -37,11 +37,13 @@ export function useSuscripcion() {
 				setAhora(Date.now());
 				setPagoPendiente(pagos.find((p) => p.concepto === 'MEMBRESIA' && p.estado === 'PENDIENTE') ?? null);
 			})
+			// No rechaza nunca: si falla, deja el mensaje en vez de una lista de planes vacia.
+			.catch(() => setError('No se pudieron cargar los planes y tu suscripción.'))
 			.finally(() => setCargando(false));
 	}, []);
 
 	useEffect(() => {
-		recargar();
+		void recargar();
 	}, [recargar]);
 
 	const planVigente =

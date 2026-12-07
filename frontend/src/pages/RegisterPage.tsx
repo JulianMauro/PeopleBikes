@@ -21,7 +21,7 @@ export function RegisterPage() {
 		try {
 			// El registro publico siempre crea rol CLIENTE: no hay forma de elegir rol desde el form.
 			await register(form);
-			navigate('/');
+			void navigate('/');
 		} catch (err) {
 			setError(err instanceof ApiError ? err.message : 'no se pudo registrar');
 		} finally {
