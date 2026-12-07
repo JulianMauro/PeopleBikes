@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: com.mediconecta.modulos.pago.service.PagoServiceTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.853 s <<< FAILURE! -- in com.mediconecta.modulos.pago.service.PagoServiceTest
+com.mediconecta.modulos.pago.service.PagoServiceTest.aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 403 FORBIDDEN
+ but was: 404 NOT_FOUND
+	at com.mediconecta.modulos.pago.service.PagoServiceTest.aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno(PagoServiceTest.java:198)
+

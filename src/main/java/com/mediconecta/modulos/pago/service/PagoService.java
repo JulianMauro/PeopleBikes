@@ -149,15 +149,28 @@ public class PagoService {
 		return buscarConPermiso(solicitante, id, false);
 	}
 
-	/** bloquear: para lo que cambia el estado del pago (ver PagoRepository.findByIdParaActualizar). */
+	/**
+	 * bloquear: para lo que cambia el estado del pago (ver PagoRepository.findByIdParaActualizar).
+	 *
+	 * A quien no es admin, un pago que no existe le responde lo mismo que uno de otro usuario (403).
+	 * Si no, con un 404 de un lado y un 403 del otro podria ir probando ids y saber cuales existen (D-28).
+	 */
 	private Pago buscarConPermiso(Usuario solicitante, Long id, boolean bloquear) {
-		Pago pago = (bloquear ? pagoRepository.findByIdParaActualizar(id) : pagoRepository.findById(id))
-				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "pago no encontrado"));
+		boolean esAdmin = solicitante.getRol().incluye(Rol.ADMIN);
+		Optional<Pago> encontrado = bloquear ? pagoRepository.findByIdParaActualizar(id) : pagoRepository.findById(id);
+		if (encontrado.isEmpty()) {
+			throw esAdmin ? new ResponseStatusException(HttpStatus.NOT_FOUND, "pago no encontrado") : pagoAjeno();
+		}
 
+		Pago pago = encontrado.get();
 		boolean esDueño = pago.getUsuario().getId().equals(solicitante.getId());
-		if (!esDueño && !solicitante.getRol().incluye(Rol.ADMIN)) {
-			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "no podes operar sobre el pago de otro usuario");
+		if (!esDueño && !esAdmin) {
+			throw pagoAjeno();
 		}
 		return pago;
+	}
+
+	private static ResponseStatusException pagoAjeno() {
+		return new ResponseStatusException(HttpStatus.FORBIDDEN, "no podes operar sobre el pago de otro usuario");
 	}
 }

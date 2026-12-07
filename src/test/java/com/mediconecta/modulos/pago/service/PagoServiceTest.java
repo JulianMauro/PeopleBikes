@@ -2,6 +2,7 @@ package com.mediconecta.modulos.pago.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
@@ -13,8 +14,10 @@ import static org.mockito.Mockito.when;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
+import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -172,13 +175,50 @@ class PagoServiceTest {
 		assertThat(pagoService.rechazar(Datos.admin(99L), 3L).estado()).isEqualTo(EstadoPago.RECHAZADO);
 	}
 
+	/**
+	 * D-28 (HU-05.3): si a un cliente el pago de otro le diera 403 y uno inexistente 404, podria
+	 * ir probando ids y saber cuales existen. Tiene que recibir exactamente la misma respuesta.
+	 */
 	@Test
-	void unPagoInexistenteDa404() {
+	void aUnClienteUnPagoInexistenteLeRespondeLoMismoQueUnoAjeno() {
+		Pago deOtro = Datos.conId(new Pago(cliente, null, null, ConceptoPago.TIEMPO_EXTRA, BigDecimal.TEN), 3L);
+		when(pagoRepository.findById(3L)).thenReturn(Optional.of(deOtro));
 		when(pagoRepository.findById(8L)).thenReturn(Optional.empty());
 		when(pagoRepository.findByIdParaActualizar(8L)).thenReturn(Optional.empty());
+		Usuario otro = Datos.cliente(11L);
 
-		assertThatThrownBy(() -> pagoService.obtener(cliente, 8L)).hasMessageContaining("404");
-		assertThatThrownBy(() -> pagoService.confirmarPorPasarela(8L, "MP")).hasMessageContaining("404");
+		ResponseStatusException ajeno = rechazo(() -> pagoService.obtener(otro, 3L));
+		assertThat(ajeno.getStatusCode().value()).isEqualTo(403);
+
+		for (ThrowingCallable inexistente : List.<ThrowingCallable>of(
+				() -> pagoService.obtener(otro, 8L),
+				() -> pagoService.confirmar(otro, 8L, "REF"),
+				() -> pagoService.rechazar(otro, 8L))) {
+			ResponseStatusException e = rechazo(inexistente);
+			assertThat(e.getStatusCode()).isEqualTo(ajeno.getStatusCode());
+			assertThat(e.getReason()).isEqualTo(ajeno.getReason());
+		}
+	}
+
+	/** El admin puede ver cualquier pago: no hay nada que ocultarle, y un 404 le dice que el id esta mal. */
+	@Test
+	void aUnAdminUnPagoInexistenteLeDa404() {
+		when(pagoRepository.findById(8L)).thenReturn(Optional.empty());
+
+		assertThat(rechazo(() -> pagoService.obtener(Datos.admin(99L), 8L)).getStatusCode().value()).isEqualTo(404);
+	}
+
+	@Test
+	void laPasarelaConfirmandoUnPagoInexistenteRecibe404() {
+		when(pagoRepository.findByIdParaActualizar(8L)).thenReturn(Optional.empty());
+
+		assertThat(rechazo(() -> pagoService.confirmarPorPasarela(8L, "MP")).getStatusCode().value()).isEqualTo(404);
+	}
+
+	private static ResponseStatusException rechazo(ThrowingCallable llamada) {
+		Throwable t = catchThrowable(llamada);
+		assertThat(t).isInstanceOf(ResponseStatusException.class);
+		return (ResponseStatusException) t;
 	}
 
 	private Pago pendiente() {
