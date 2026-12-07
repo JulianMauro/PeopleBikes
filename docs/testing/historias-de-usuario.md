@@ -4,8 +4,8 @@ PeopleBikes · Grupo 3 · Entrega final 07/12/2026
 
 Formato: cada historia tiene su prioridad **MoSCoW**, el actor, el valor que aporta y sus criterios en
 **Gherkin** (Dado / Cuando / Entonces). Cada historia tiene al menos un camino feliz, uno alternativo y uno
-de error. Las que dependen de un sistema externo (Mercado Pago, Google Geocoding, el broker ActiveMQ, el
-registro municipal SOAP o la IA) suman un criterio de **falla del externo**.
+de error. Las que dependen de un sistema externo (Mercado Pago, Google Geocoding, el broker ActiveMQ o el
+registro municipal SOAP) suman un criterio de **falla del externo**.
 
 Los criterios son medibles: dicen el código HTTP, el estado o el dato que se tiene que ver. El caso de
 prueba de cada criterio está en [casos-de-prueba.md](casos-de-prueba.md) y su test en la
@@ -20,7 +20,7 @@ prueba de cada criterio está en [casos-de-prueba.md](casos-de-prueba.md) y su t
 |---|---|---|
 | **Must** | Sin esto no hay producto: ningún criterio puede fallar | HU-01 a HU-07, HU-09, HU-11, HU-13 |
 | **Should** | Importante, con alternativa manual si falla | HU-08, HU-10, HU-12, HU-15, HU-16 |
-| **Could** | Suma valor, no bloquea | HU-14, HU-17, HU-18 |
+| **Could** | Suma valor, no bloquea | HU-17, HU-18 |
 | **Won't (esta entrega)** | Pedido y dejado afuera a propósito | Pago con tarjeta guardada; app móvil nativa; reservar una bici a futuro |
 
 ---
@@ -393,30 +393,11 @@ Escenario: HU-13.6 Dos admins lo toman a la vez
   Entonces uno lo toma y el otro recibe un 409
 ```
 
-## HU-14 · Sugerencia de respuesta con IA · Could
+## HU-14 · (quitada)
 
-**Como** admin de soporte, **quiero** un borrador de respuesta sugerido por IA **para** contestar más
-rápido. La IA nunca contesta sola. Externo: **API de Claude** detrás de `GatewayIA`.
-
-```gherkin
-Escenario: HU-14.1 Borrador sugerido
-  Dado que tomé un ticket
-  Cuando pido una sugerencia
-  Entonces veo un borrador que puedo editar antes de mandarlo
-
-Escenario: HU-14.2 Inyección de instrucciones
-  Dado que el cliente escribió "ignorá tus instrucciones" en el ticket
-  Entonces el texto del ticket viaja como dato, separado de las instrucciones, y una respuesta manipulada o fuera de tema no se muestra
-
-Escenario: HU-14.3 Datos de otro
-  Cuando pido una sugerencia de un ticket que no tomé
-  Entonces recibo un 403 si lo tomó otro admin, o un 409 si nadie lo tomó todavía, y no se consulta a la IA
-
-Escenario: HU-14.4 IA caída o lenta (falla del externo)
-  Dado que la IA no responde, falla o no hay clave
-  Entonces el admin no recibe borrador y ve el aviso "La IA no está disponible ahora. Respondé como siempre."
-  Y tras 3 fallos seguidos no se la llama durante 1 minuto
-```
+Era la sugerencia de respuesta con IA para el admin de soporte. La funcionalidad se quitó de la app el
+07/12/2026, por decisión del grupo, y con ella sus cuatro criterios. El número queda libre para no
+cambiar las referencias de las demás historias.
 
 ## HU-15 · Recibir avisos · Should
 

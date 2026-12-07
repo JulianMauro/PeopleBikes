@@ -15,15 +15,14 @@ o en el CI.
 
 | Área | Qué se prueba |
 |---|---|
-| API REST (backend Spring Boot) | Las 18 historias: cuentas, roles, planes, pagos, viajes, penalizaciones, estaciones, flota, logística, tickets, IA, notificaciones, reportes, cupones y operación de flota |
+| API REST (backend Spring Boot) | Las 17 historias: cuentas, roles, planes, pagos, viajes, penalizaciones, estaciones, flota, logística, tickets, notificaciones, reportes, cupones y operación de flota |
 | Front (React) | Los 5 flujos críticos de punta a punta (E2E), lint y build |
-| Integraciones | Mercado Pago (modo simulado y cliente con timeout), Geocoding, ActiveMQ (cola, tópico, DLQ, outbox), SOAP municipal (mock con WSDL), IA (gateway) |
+| Integraciones | Mercado Pago (modo simulado y cliente con timeout), Geocoding, ActiveMQ (cola, tópico, DLQ, outbox), SOAP municipal (mock con WSDL) |
 | No funcional | Carga (50 usuarios, 5 min), seguridad (OWASP API Top 10, ZAP, dependencias, secretos), análisis estático |
 
 **Fuera** (y por qué):
 
 - Mercado Pago real: se usa el modo simulado y un cliente probado con respuestas simuladas; el checkout real necesita cuentas de prueba de MP y una URL pública.
-- La IA real: los tests usan un servidor que imita a la API de Claude. Hay un test en vivo (`SugerenciaEnVivoTest`) que solo corre con clave (queda salteado en el CI).
 - Navegadores distintos de Chromium y dispositivos físicos: los E2E corren en Chromium.
 - El Migration Manager (SUPERADMIN): ya tenía su propia suite y no cambió en esta entrega.
 
@@ -34,7 +33,7 @@ o en el CI.
 | Unitario | JUnit 5, Mockito, AssertJ | Reglas de negocio de cada service, entidades y máquina de estados | `src/test/java/.../modulos/*/service`, `entity` | Sí |
 | Integración | Spring Boot Test, MockMvc, H2, ActiveMQ embebido | Controllers + seguridad + JPA + mensajería real; Problem Details; Idempotency-Key; ETag | `web/`, `seguridad/`, `mensajeria/`, `*ControllerTest` | Sí |
 | Contrato | OpenAPI publicada en `/api/docs`; validación contra el WSDL | Que las respuestas cumplan el contrato publicado; mensajes SOAP contra el WSDL | `RegistroMunicipalClienteTest`, `postman/` | Sí |
-| Resiliencia | ActiveMQ embebido que se apaga y prende; servidores HTTP falsos lentos | Broker caído, duplicados, DLQ, timeouts de 5 s, circuit breaker | `ResilienciaMensajeriaTest`, `MercadoPagoServiceTest`, `RegistroMunicipalClienteTest`, `GatewayIATest` | Sí |
+| Resiliencia | ActiveMQ embebido que se apaga y prende; servidores HTTP falsos lentos | Broker caído, duplicados, DLQ, timeouts de 5 s, circuit breaker | `ResilienciaMensajeriaTest`, `MercadoPagoServiceTest`, `RegistroMunicipalClienteTest` | Sí |
 | Mutation | PIT | Que los tests fallen si se rompe la lógica | `mvnw ... pitest:mutationCoverage` | No (tarda); se corre por módulo |
 | E2E | Playwright (Chromium) | 5 flujos de usuario por la UI, contra la app levantada con Docker | `e2e/` | Sí |
 | Carga | k6 | 50 usuarios, 5 min: login, estaciones, sacar y devolver bici | `carga/` | No (dura 5 min); se corre local |
@@ -97,14 +96,14 @@ Probabilidad e impacto de 1 (bajo) a 3 (alto). Nivel = P × I. Primero se prueba
 | R-03 | Un rol entra a funciones de otro rol (BFLA), escalada a ADMIN | 2 | 3 | **6** | `RolSuperadminTest`, `AltaDeAdminsTest`, `ReporteControllerTest`; SEC-03, SEC-11 |
 | R-04 | Una bici queda en un estado imposible (dos viajes con la misma bici, bici en viaje y anclada) | 2 | 3 | **6** | Test parametrizado de transiciones (HU-11.4), `ViajeServiceTest` |
 | R-05 | Se cobra mal: pago confirmado dos veces, monto manipulado, webhook falso | 2 | 3 | **6** | `PagoServiceTest`, `MercadoPagoServiceTest`, `FirmaWebhookMercadoPagoTest`; SEC-12 |
-| R-06 | Mercado Pago, Geocoding, SOAP o la IA no responden y la app se cuelga | 3 | 2 | **6** | Timeouts de 5 s y circuit breaker: `MercadoPagoServiceTest`, `RegistroMunicipalClienteTest`, `GatewayIATest`, `EstacionServiceTest` |
+| R-06 | Mercado Pago, Geocoding o SOAP no responden y la app se cuelga | 3 | 2 | **6** | Timeouts de 5 s y circuit breaker: `MercadoPagoServiceTest`, `RegistroMunicipalClienteTest`, `EstacionServiceTest` |
 | R-07 | La app no levanta en la PC del docente (G1) | 2 | 3 | **6** | Job E2E del CI con el mismo `docker compose up --build`; prueba desde clon limpio |
 | R-08 | Secreto o clave real en el historial (G6) | 1 | 3 | 3 | gitleaks en el CI sobre todo el historial |
 | R-09 | Dependencia con CVE crítica explotable | 2 | 2 | 4 | Trivy en el CI (jar y npm) y sobre las imágenes |
 | R-10 | Token manipulado, vencido o de otro sistema aceptado | 1 | 3 | 3 | `ProblemDetailsTest`; SEC-01 |
 | R-11 | Fuerza bruta sobre el login | 2 | 2 | 4 | `SeguridadEndurecimientoTest`; SEC-02 |
 | R-12 | La app no aguanta 50 usuarios a la vez | 2 | 2 | 4 | k6 (`carga/`) |
-| R-13 | Inyección de instrucciones en la IA o fuga de datos de otro usuario | 2 | 2 | 4 | `SugerenciaServiceTest`, `ClaudeProveedorTest` |
+| R-13 | (Quitado: era la inyección de instrucciones en la IA, que ya no está en la app) | — | — | — | — |
 | R-14 | XXE en la respuesta SOAP | 1 | 3 | 3 | `RegistroMunicipalClienteTest.unaRespuestaConEntidadesExternasSeRechaza` |
 | R-15 | Errores que filtran stack traces o datos internos | 2 | 2 | 4 | `ProblemDetailsTest`; SEC-06, SEC-10 |
 | R-16 | Tests que pasan aunque se rompa el código | 2 | 2 | 4 | PIT (mutation score), revisión de tests |

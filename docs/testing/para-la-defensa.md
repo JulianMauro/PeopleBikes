@@ -136,8 +136,8 @@ porcentaje de mutantes que algún test detecta. Comando por módulo:
 
 ### Historias, casos y matriz (40, 42, 43)
 
-- 18 historias, 76 criterios en Gherkin, 104 casos (74 % negativos o de borde). La matriz cruza cada
-  criterio con sus casos, sus tests y el resultado: pasan los 76.
+- 17 historias, 72 criterios en Gherkin, 100 casos (74 % negativos o de borde). La matriz cruza cada
+  criterio con sus casos, sus tests y el resultado: pasan los 72.
 - Dos fallaban por defectos de la Parte A: HU-13.6 (D-27, dos admins toman el mismo ticket a la vez y
   los dos reciben 200) y HU-05.3 (D-28, un pago inexistente daba 404 y uno ajeno 403). Primero se
   registraron sin tocar ese código (regla 4); después el grupo decidió arreglarlos, cada uno en su

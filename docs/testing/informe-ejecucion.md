@@ -11,7 +11,7 @@ la columna **Evidencia** dice dónde.
 | Criterio de salida (plan §6) | Umbral | Resultado | ¿Cumple? |
 |---|---|---|---|
 | Defectos abiertos | 0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround | 0 Bloqueantes, 0 Críticos, 0 Mayores, 2 Menores (D-20 aceptado, D-26) | **Sí** |
-| Historias | 100 % ejecutadas; 95 % o más de los criterios pasados; ningún Must fallado | 76 de 76 ejecutados y pasan (100 %). HU-05.3 y HU-13.6 fallaban por D-28 y D-27 (Parte A); se arreglaron | **Sí** |
+| Historias | 100 % ejecutadas; 95 % o más de los criterios pasados; ningún Must fallado | 72 de 72 ejecutados y pasan (100 %). HU-05.3 y HU-13.6 fallaban por D-28 y D-27 (Parte A); se arreglaron | **Sí** |
 | Tests automatizados | 100 % en verde, sin inestables (3 corridas iguales) | Backend 874 de 874 (1 salteado a propósito), 3 corridas iguales; E2E 5 de 5, 3 corridas iguales | **Sí** (falta la corrida del CI en GitHub, ver §9) |
 | Cobertura de la capa de negocio | 80 % de líneas y 70 % de ramas | 96,3 % y 90,5 % | **Sí** |
 | Mutation score | 60 % o más | 87,7 % | **Sí** |

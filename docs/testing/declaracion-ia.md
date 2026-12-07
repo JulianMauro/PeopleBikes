@@ -97,12 +97,9 @@ En los tres casos, lo que genere la IA entra solo después de correr y con un in
 
 ## 3. Funcionalidad de IA en el sistema
 
-La app tiene un asistente para soporte: sugiere un borrador de respuesta al admin que atiende un ticket,
-detrás de `GatewayIA` (timeout, filtro de datos personales y "sin sugerencia" si el proveedor no
-responde). Lo hizo la Parte A; sus pruebas son `GatewayIATest`, `ClaudeProveedorTest` y
-`SugerenciaServiceTest` (inyección de instrucciones, datos de otro usuario, proveedor caído o lento), y
-la historia HU-14 en [historias-de-usuario.md](historias-de-usuario.md). `SugerenciaEnVivoTest` prueba
-contra la API real y solo corre con una clave cargada (en el CI queda salteado).
+La app no tiene funcionalidad de IA. Hasta el 07/12/2026 tenía un asistente de soporte que sugería un
+borrador de respuesta al admin (la historia HU-14); por decisión del grupo se quitó entero: backend,
+front, configuración y sus tests. Este documento trata solo del uso de IA para desarrollar y testear.
 
 ## 4. Parte A (completa Agustín Pulido)
 

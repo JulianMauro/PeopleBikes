@@ -11,8 +11,8 @@ de los tests) y corrió en las corridas finales del [informe de ejecución](info
 
 | | Criterios | % |
 |---|---|---|
-| Con al menos un test automatizado | 76 de 76 | 100 % |
-| Pasan | 76 | 100 % |
+| Con al menos un test automatizado | 72 de 72 | 100 % |
+| Pasan | 72 | 100 % |
 | Fallan | 0 | 0 % |
 
 Dos criterios **Must** fallaban por defectos de la Parte A: D-27 (dos admins toman el mismo ticket a
@@ -23,6 +23,9 @@ criterio de salida "ningún criterio Must fallado" del [plan de pruebas](plan-de
 HU-15.1 (Should) también fallaba, en el proceso que corre solo cada hora: D-30, que encontró
 SonarQube. La parte "una sola vez" figuraba en esta matriz como sin test; el test que la cubre,
 `VencimientoProgramadoTest`, falló antes del arreglo y pasa después.
+
+HU-14 (sugerencia de respuesta con IA) ya no está: la funcionalidad se quitó de la app el 07/12/2026 y
+sus cuatro criterios, sus casos y sus tests se fueron con ella.
 
 ## Cómo leer las columnas
 
@@ -111,10 +114,6 @@ Los tests E2E (uno por archivo):
 | HU-13.4 | negativo | CP-076 | `ResilienciaMensajeriaTest#conElBrokerApagadoElTicketSeCreaYElAvisoLlegaCuandoVuelve` | integración | Sí | Pasa | D-01 |
 | HU-13.5 | borde | CP-077, CP-078 | `IdempotenciaYETagTest#repetirElPedidoConLaMismaClaveCreaUnSoloTicketYDaLaMismaRespuesta` | integración | Sí | Pasa | — |
 | HU-13.6 | borde | CP-103 | `TomarTicketConcurrenteTest#siDosAdminsLoTomanALaVezUnoRecibe200YElOtro409` (dos transacciones reales contra H2); `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh` (dos `PATCH /tomar` en paralelo, 25 veces) | integración, seguridad (HTTP contra la app) | **Nuevo**: separado de HU-13.3 | Pasa (antes del arreglo de D-27, los dos admins recibían 200 en 19 de 20 intentos) | D-27 |
-| HU-14.1 | positivo | CP-079 | `SugerenciaServiceTest#devuelveElBorradorDeLaIA`; `SugerenciaEnVivoTest#respondeSoloSobreElServicio` (corre solo con `PROBAR_IA=si`) | unitario, integración | Sí. Que el borrador se pueda editar es del front y no tiene test | Pasa | — |
-| HU-14.2 | negativo | CP-080 | `SugerenciaServiceTest#elTextoDelTicketNoSeMezclaConLasInstrucciones`; `SugerenciaServiceTest#unaRespuestaManipuladaOVaciaNoSeMuestra`; `SugerenciaServiceTest#fueraDeTemaAvisaAlAdminAunqueLaIAHayaEscritoAlgo` | unitario | Sí | Pasa | — |
-| HU-14.3 | negativo | CP-081 | `SugerenciaServiceTest#unAdminNoPuedePedirSugerenciasDelTicketDeOtro`; `SugerenciaServiceTest#unTicketSinTomarNoTieneSugerencias` | unitario | **Precisado**: 403 si lo tomó otro admin, 409 si nadie lo tomó | Pasa | — |
-| HU-14.4 | negativo | CP-082 | `SugerenciaServiceTest#conLaIACaidaElAdminPuedeSeguir`; `GatewayIATest#despuesDeTresFallosSeguidosNoLoLlamaMas`; `GatewayIATest#sinApiKeyNiLoIntenta` | unitario | **Precisado**: el aviso real y la pausa de 1 minuto | Pasa | — |
 | HU-15.1 | positivo | CP-083 | `VencimientoSuscripcionServiceTest#unaSuscripcionVencidaPasaAVencidaYAvisaAlUsuario`; `VencimientoProgramadoTest#elJobGuardaElVencimientoYAvisaUnaSolaVez`; `VencimientoProgramadoTest#elJobGuardaQueYaAvisoQueElPlanEstaPorVencer` | unitario, integración | Sí | Pasa (fallaba por D-30: el proceso automático avisaba cada hora) | D-30 |
 | HU-15.2 | positivo | CP-084, CP-085 | `NotificacionServiceTest#soloElDuenoLaMarcaComoLeida` | unitario | **Precisado**: la ajena da 403 | Pasa | — |
 | HU-15.3 | negativo | CP-086 | `NotificacionServiceTest#unaInexistenteDa404` | unitario | Sí | Pasa | — |
@@ -140,7 +139,7 @@ hace. En todos los casos la app estaba bien y se corrigió la historia:
   cupón inválido hace fallar la contratación), HU-18.1 (al salir del taller la bici queda DESACTIVADA) y
   HU-18.3 (qué inconsistencias se detectan).
 - **Precisados** (no estaban mal, pero no decían el código o el dato a mirar): HU-10.4, HU-11.3, HU-12.3,
-  HU-14.3, HU-14.4, HU-15.2, HU-16.3 y HU-17.2.
+  HU-15.2, HU-16.3 y HU-17.2.
 - **Separado**: HU-13.3 decía "a la vez" en el título y describía un caso de uno después del otro. El caso
   secuencial quedó en HU-13.3 y el simultáneo pasó a HU-13.6, que fallaba (D-27, ya arreglado).
 - **Ampliado**: HU-05.3 ahora pide la misma respuesta para un pago ajeno y uno inexistente, como ya hace
@@ -161,7 +160,6 @@ Todos los criterios tienen un test. Lo que sigue son las partes que no, y dónde
 | HU-08.3 | Que con 2 penalizaciones activas se pueda sacar una bici (hoy se prueba que no se bloquee) | `ViajeServiceTest` |
 | HU-09.4 | Timeout real y error de red de `GeocodingService` | Test con `HttpServer` local, como `RegistroMunicipalClienteTest` |
 | HU-12.2 | Que, si el destino es una estación, el lote quede sin mover ninguna bici cuando una no entra (rollback contra una base) | `@SpringBootTest` con H2, como `IdempotenciaYETagTest` |
-| HU-14.1 | Que el borrador se pueda editar antes de mandarlo (front) | E2E con la IA simulada, o prueba manual |
 
 ## Observaciones
 

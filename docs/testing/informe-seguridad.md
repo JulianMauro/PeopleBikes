@@ -118,7 +118,7 @@ primeros; el cuarto y el quinto entraron después, y el quinto lo encontró el C
 
 Con la configuración, 0 hallazgos (`historial-con-config.json`). Las excepciones son lo más angostas
 posible: la tercera y la cuarta exigen las dos condiciones (ruta **y** valor exacto). Ninguna clave real
-(Mercado Pago, Google, Anthropic) estuvo nunca en el repo: se cargan desde el `.env`, que está en
+(Mercado Pago, Google) estuvo nunca en el repo: se cargan desde el `.env`, que está en
 `.gitignore`. El CI corre gitleaks sobre todo el historial en cada push.
 
 ## 6. Cabeceras y configuración
@@ -148,7 +148,7 @@ SonarCloud. La primera pasada marcó 6 vulnerabilidades; la última, ninguna, y 
 |---|---|---|
 | `java:S2077` (SQL armado con texto) ×2 | `ReporteNegocioRepository` (B) | Las consultas pasan a ser constantes fijas; los valores siguen yendo como parámetros |
 | `java:S5301` (ActiveMQ confía en cualquier paquete) | `TopicoConfig` (A) | Deserializa solo los paquetes de los mensajes de la app: un mensaje con otra clase se rechaza |
-| `java:S5998` (regex con recursión) ×2 | `GatewayIA` (A) | Cuantificadores posesivos. Un texto de 200.000 caracteres desbordaba la pila (test `GatewayIATest#unTextoEnormeNoDesbordaLaPila`). No se registró como defecto: no se mostró que un usuario pudiera mandar un texto así |
+| `java:S5998` (regex con recursión) ×2 | `GatewayIA` (A) | Cuantificadores posesivos. Un texto de 200.000 caracteres desbordaba la pila (test `GatewayIATest#unTextoEnormeNoDesbordaLaPila`). No se registró como defecto: no se mostró que un usuario pudiera mandar un texto así. Ese código ya no está: se quitó con la funcionalidad de IA |
 | `java:S2077` ×2 | `SincronizadorChecksDeEnums` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: el DDL se arma con los nombres de los enums del código, nunca con datos de un pedido |
 | `java:S4502` (CSRF apagado) | `SecurityConfig` (A) | **Falso positivo**, `NOSONAR` con la razón en el código: la API no usa cookies de sesión; el token va en el header `Authorization`, que otro sitio no puede poner |
 

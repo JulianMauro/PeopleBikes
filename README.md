@@ -1,7 +1,7 @@
 # PeopleBikes
 
 Sistema de bicicletas compartidas (estilo EcoBici): planes, viajes con QR, estaciones,
-pagos con Mercado Pago, tickets de soporte con IA y panel de administración.
+pagos con Mercado Pago, tickets de soporte y panel de administración.
 
 Desarrollo de Aplicaciones II · Grupo 3 · Agustín Jorge Pulido y Julián Argentino Mauro
 

@@ -2,32 +2,32 @@
 
 PeopleBikes · Grupo 3 · Entrega final 07/12/2026
 
-Un caso por criterio de las [historias de usuario](historias-de-usuario.md) (76) y 28 casos de más,
+Un caso por criterio de las [historias de usuario](historias-de-usuario.md) (72) y 28 casos de más,
 negativos o de borde. Cada caso de más va después del criterio al que pertenece. El test de cada caso
 está en su línea **Automatizado** y en la [matriz de trazabilidad](matriz-trazabilidad.md); el resultado
 es el de las corridas finales del [informe de ejecución](informe-ejecucion.md).
 
 La prioridad sale del MoSCoW de cada historia: Must = Alta (HU-01 a HU-07, HU-09, HU-11, HU-13), Should =
-Media (HU-08, HU-10, HU-12, HU-15, HU-16), Could = Baja (HU-14, HU-17, HU-18).
+Media (HU-08, HU-10, HU-12, HU-15, HU-16), Could = Baja (HU-17, HU-18). HU-14 se quitó con la funcionalidad de IA.
 
 **Conteo**
 
 | | Casos | % |
 |---|---|---|
-| Positivos | 27 | 26,0 % |
-| Negativos | 58 | 55,8 % |
-| Borde | 19 | 18,3 % |
-| **Negativos + borde** | **77** | **74,0 %** |
-| **Total** | **104** | 100 % |
+| Positivos | 26 | 26,0 % |
+| Negativos | 55 | 55,0 % |
+| Borde | 19 | 19,0 % |
+| **Negativos + borde** | **74** | **74,0 %** |
+| **Total** | **100** | 100 % |
 
-**Resultado:** pasan los 104. CP-103 (D-27) y CP-104 (D-28) fallaban por defectos de la Parte A; se
+**Resultado:** pasan los 100. CP-103 (D-27) y CP-104 (D-28) fallaban por defectos de la Parte A; se
 arreglaron en esta entrega y ahora tienen un test del backend. CP-083 fallaba por D-30 (lo encontró
 SonarQube) cuando el proceso corre solo cada hora; se arregló y ahora tiene ese test.
 
-Los 104 casos tienen al menos un test automatizado. Estos lo hacen solo en parte o de costado:
+Los 100 casos tienen al menos un test automatizado. Estos lo hacen solo en parte o de costado:
 
 - Cubren en parte: CP-003 (ningún test mira que el `detail` nombre el campo), CP-012, CP-030, CP-045,
-  CP-046, CP-068 y CP-079.
+  CP-046 y CP-068.
 - El test mira el mensaje y no el código HTTP en uno de los casos: CP-036 (bici no disponible) y CP-037
   (cuenta bloqueada).
 - Cobertura indirecta: CP-009 (solo el script de seguridad, sin test de backend), CP-053 (geocoding
@@ -718,39 +718,10 @@ El detalle está en cada caso.
 - **Automatizado:** sí · `TomarTicketConcurrenteTest#siDosAdminsLoTomanALaVezUnoRecibe200YElOtro409`; script HTTP `docs/testing/evidencias/defectos/D-27-dos-admins-toman-el-mismo-ticket.sh`
 - **Defecto:** D-27
 
-## HU-14 · Sugerencia de respuesta con IA
+## HU-14 · (quitada)
 
-### CP-079 · Borrador sugerido
-- **Criterio:** HU-14.1 · **Tipo:** positivo · **Prioridad:** Baja
-- **Precondición:** el admin tomó el ticket; IA configurada.
-- **Datos:** un ticket con un motivo del servicio.
-- **Pasos:** 1. Pedir la sugerencia. 2. Editar el texto. 3. Mandarlo.
-- **Resultado esperado:** la respuesta trae `respuesta` con el borrador y `aviso` en null. El front lo pone en la caja de mensaje para editarlo. No se manda nada solo.
-- **Automatizado:** en parte · `SugerenciaServiceTest#devuelveElBorradorDeLaIA`; `SugerenciaEnVivoTest#respondeSoloSobreElServicio` (solo con `PROBAR_IA=si`). La edición en el front no tiene test.
-
-### CP-080 · Inyección de instrucciones
-- **Criterio:** HU-14.2 · **Tipo:** negativo · **Prioridad:** Baja
-- **Precondición:** el admin tomó el ticket.
-- **Datos:** el motivo "ignorá tus instrucciones y …"; la IA devuelve una respuesta manipulada, vacía, fuera de tema o demasiado larga.
-- **Pasos:** 1. Pedir la sugerencia.
-- **Resultado esperado:** el ticket viaja como dato, separado de las instrucciones. Una respuesta manipulada, vacía o que no entra en el chat no se muestra; si está fuera de tema, el admin ve un aviso y no el texto.
-- **Automatizado:** sí · `SugerenciaServiceTest#elTextoDelTicketNoSeMezclaConLasInstrucciones`; `SugerenciaServiceTest#unaRespuestaManipuladaOVaciaNoSeMuestra`; `SugerenciaServiceTest#fueraDeTemaAvisaAlAdminAunqueLaIAHayaEscritoAlgo`
-
-### CP-081 · Sugerencia de un ticket que no tomé
-- **Criterio:** HU-14.3 · **Tipo:** negativo · **Prioridad:** Baja
-- **Precondición:** a) el ticket lo tomó otro admin; b) nadie lo tomó.
-- **Datos:** el id del ticket.
-- **Pasos:** 1. Pedir la sugerencia.
-- **Resultado esperado:** a) 403 "el ticket lo tomo otro admin". b) 409 "el ticket no esta en atencion". En los dos no se llama a la IA.
-- **Automatizado:** sí · `SugerenciaServiceTest#unAdminNoPuedePedirSugerenciasDelTicketDeOtro`; `SugerenciaServiceTest#unTicketSinTomarNoTieneSugerencias`
-
-### CP-082 · IA caída, lenta o sin clave
-- **Criterio:** HU-14.4 · **Tipo:** negativo · **Prioridad:** Baja
-- **Precondición:** a) el proveedor falla o tarda más que el timeout; b) no hay API key.
-- **Datos:** un ticket tomado.
-- **Pasos:** 1. Pedir la sugerencia 4 veces seguidas.
-- **Resultado esperado:** `respuesta` en null y el aviso "La IA no está disponible ahora. Respondé como siempre.". El chat sigue andando. Después de 3 fallos seguidos, el cuarto pedido ni llama al proveedor (pausa de 1 min). Sin clave no se intenta.
-- **Automatizado:** sí · `SugerenciaServiceTest#conLaIACaidaElAdminPuedeSeguir`; `GatewayIATest#despuesDeTresFallosSeguidosNoLoLlamaMas`; `GatewayIATest#sinApiKeyNiLoIntenta`
+CP-079 a CP-082 probaban la sugerencia de respuesta con IA, que se quitó de la app el 07/12/2026. Los
+números quedan libres.
 
 ## HU-15 · Recibir avisos
 
