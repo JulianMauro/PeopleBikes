@@ -55,7 +55,7 @@ public class UsuarioService {
 		Usuario usuario = crearInterno(request.nombre(), request.apellido(), request.email(), request.password(),
 				request.dni(), request.telefono(), request.rol());
 
-		log.info("auditoria: el admin {} creo el usuario {} con rol {}", creador.getId(), usuario.getId(),
+		log.info("auditoria: el admin {} creo el usuario {} con rol {}", creador.getId(), usuario.getId(), // NOSONAR: javasecurity:S5145 falso positivo, son ids numericos (el del usuario autenticado sale del JWT validado)
 				usuario.getRol());
 		return UsuarioResponse.desde(usuario);
 	}

@@ -134,7 +134,7 @@ public class ReporteController {
 		byte[] cuerpo = ExportadorCsv.tabla(reporte, tabla);
 		// area y tabla ya pasaron por el switch y por ExportadorCsv, pero vienen de la URL: van sin
 		// saltos de linea para que nunca puedan inventar otra linea en el log (log injection).
-		log.info("exportacion CSV: usuarioId={} area={} tabla={} rango={}..{} incluirPrueba={}", principal.getId(),
+		log.info("exportacion CSV: usuarioId={} area={} tabla={} rango={}..{} incluirPrueba={}", principal.getId(), // NOSONAR: javasecurity:S5145 falso positivo, son ids numericos (el del usuario autenticado sale del JWT validado)
 				sinSaltosDeLinea(area), sinSaltosDeLinea(tabla), rango.desde(), rango.hasta(), incluirPrueba);
 
 		String archivo = "reporte-%s-%s-%s_%s.csv".formatted(area, tabla.replaceAll("[^A-Za-z0-9._-]", "_"),

@@ -137,7 +137,7 @@ public class MigracionService {
 			}
 
 			// Ids y conteos, nunca datos del archivo (Ley 25.326).
-			log.info("auditoria: el superadmin {} ejecuto la migracion {}: {}", superadmin.getId(), migracion.getId(),
+			log.info("auditoria: el superadmin {} ejecuto la migracion {}: {}", superadmin.getId(), migracion.getId(), // NOSONAR: javasecurity:S5145 falso positivo, son ids numericos (el del usuario autenticado sale del JWT validado)
 					contexto.creados());
 			return new ResultadoMigracion(MigracionResponse.desde(migracion),
 					contexto.advertenciasDesde(advertenciasDeLaRevision));
