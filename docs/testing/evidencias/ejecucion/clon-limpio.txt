@@ -1,0 +1,31 @@
+Prueba del README desde un clon limpio (punto 12)
+Fecha: 2026-12-07 00:33 UTC (06/12 21:33 en Argentina) · Mac con Apple Silicon (arm64), macOS 26.5, Docker 29.4.0
+
+Pasos (los del README, sin archivo .env):
+  git clone --branch julian-final <repo> PeopleBikes-limpio      commit f0d8f71
+  cd PeopleBikes-limpio && ls .env                                 -> No such file or directory
+  docker compose build --no-cache && docker compose up -d          (equivale a docker compose up --build, sin cache de build)
+
+Tiempos:
+  00:33:36  inicio
+  00:34:25  build terminado (49 s, sin cache de build; imagenes base ya descargadas)
+  00:34:31  contenedores arrancados
+  00:34:38  backend: "Started MediconectaApplication in 6.713 seconds"
+  00:34:42  front (nginx) arrancado
+  => la app responde en http://localhost a poco mas de 1 minuto del inicio.
+  En una PC sin las imagenes base hay que sumar su descarga (depende de la conexion).
+
+Build del front dentro de la imagen (tsc -b && vite build):
+  ✓ 933 modules transformed.
+  ✓ built in 409ms
+
+Estado de los contenedores:
+mediconecta-activemq  Up 5 minutes (healthy)
+mediconecta-backend  Up 5 minutes (healthy)
+mediconecta-frontend  Up 4 minutes
+mediconecta-legado  Up 5 minutes
+mediconecta-pgadmin  Up 5 minutes
+mediconecta-postgres  Up 5 minutes (healthy)
+
+Despues, sobre esta misma app: E2E 3 veces (e2e-corrida-1..3.txt), Postman (postman/resultados/),
+k6 (carga/resultados/) y pruebas SEC (seguridad/evidencias/final/).
