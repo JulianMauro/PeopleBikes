@@ -17,7 +17,7 @@ evidencia. Los ids de Jira se completan al cargar cada defecto en el tablero del
 
 **Criterio de salida** (0 Bloqueantes, 0 Críticos, 3 Mayores o menos con workaround): **se cumple**.
 Quedan abiertos D-20 (Menor, aceptado), y D-26, D-27 y D-28, de la Parte A: se registraron y se
-avisaron al responsable sin tocar su código (regla 4 de la Parte B). D-27 es el único Mayor y tiene
+registraron sin tocar su código (regla 4 de la Parte B) y hay que avisarle a su responsable. D-27 es el único Mayor y tiene
 workaround (ver abajo).
 
 ## Tabla
@@ -49,13 +49,13 @@ workaround (ver abajo).
 | D-23 | | Mayor | Media | Flota (B) | Una bici con orden de taller abierta se puede pasar a DESACTIVADA a mano y la orden queda abierta para siempre | Tests del módulo | Cerrado | 6f14b12 |
 | D-24 | | Mayor | Media | Flota y logística (B) | Un almacén recibe bicis por encima de su capacidad (alta y traslado) | Tests del módulo almacén | Cerrado | 6f14b12 |
 | D-25 | | Mayor | Media | Errores (A) | Un pedido mal armado (multipart roto, `?=` en la URL) da 500 en vez de 400 | ZAP, escaneo activo de la API | Cerrado | ea85998 |
-| D-26 | | Menor | Baja | Contrato OpenAPI (A) | `/api/docs` documenta 200 en las altas que responden 201, y no marca como opcionales los campos que vuelven en `null` | Postman + Newman, validación de contrato | **Abierto** (avisado) | — |
-| D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | **Abierto** (avisado) | — |
-| D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | **Abierto** (avisado) | — |
+| D-26 | | Menor | Baja | Contrato OpenAPI (A) | `/api/docs` documenta 200 en las altas que responden 201, y no marca como opcionales los campos que vuelven en `null` | Postman + Newman, validación de contrato | **Abierto** (Parte A) | — |
+| D-27 | | Mayor | Media | Tickets (A) | Dos admins que toman el mismo ticket a la vez reciben 200 los dos; el ticket queda asignado a uno solo | Matriz de trazabilidad (HU-13.3), reproducido por HTTP | **Abierto** (Parte A) | — |
+| D-28 | | Menor | Baja | Pagos (A) | Un cliente puede saber qué ids de pago existen: el pago de otro da 403 y uno inexistente da 404 | Matriz de trazabilidad (HU-05.3), reproducido por HTTP | **Abierto** (Parte A) | — |
 
 (A) y (B): parte del trabajo a la que pertenece el código. Los de la Parte A que se arreglaron en
 la Parte B (D-18, D-25 en `GlobalExceptionHandler`, D-11 en el `Dockerfile`, D-12 en el `pom.xml`)
-se avisaron al responsable de la Parte A.
+hay que avisárselos al responsable de la Parte A, que puede aceptarlos o revertirlos.
 
 ## Detalle de los defectos de esta entrega
 

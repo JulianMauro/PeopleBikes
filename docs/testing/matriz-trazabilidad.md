@@ -17,7 +17,7 @@ de los tests) y corrió en las corridas finales del [informe de ejecución](info
 
 Los dos que fallan son de historias **Must** y de módulos de la Parte A: D-27 (dos admins toman el mismo
 ticket a la vez) y D-28 (un pago inexistente responde distinto que uno ajeno). Están registrados,
-reproducidos con un script y avisados al responsable de la Parte A. Con ellos abiertos **no se cumple** el
+reproducidos con un script, y falta avisarle al responsable de la Parte A. Con ellos abiertos **no se cumple** el
 criterio de salida "ningún criterio Must fallado" del [plan de pruebas](plan-de-pruebas.md).
 
 ## Cómo leer las columnas
