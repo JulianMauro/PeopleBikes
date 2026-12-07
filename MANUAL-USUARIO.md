@@ -416,8 +416,7 @@ En **Tickets**, el administrador ve tres listas (con filtro por categoría):
 
 1. **Tomar** un ticket abre el chat con el usuario. Solo vos (el admin que lo tomó) podés
    leerlo y escribir.
-2. Conversá con el usuario para entender el problema. **Sugerir respuesta con IA** te deja un borrador en el
-   campo de texto: leelo, corregilo y mandalo vos. Nunca se envía solo.
+2. Conversá con el usuario para entender el problema.
 3. Tocá **Gestionar usuario** para ver su estado y actuar (ver abajo).
 4. Al terminar, **Marcar como resuelto**. El chat se cierra para los dos.
 
@@ -453,5 +452,4 @@ y como notificación.
 | "ya tenes un pago pendiente por el plan…" | Pagá o rechazá ese pago en **Mi cuenta → Pagos** antes de contratar otro plan. |
 | Mi cuenta está bloqueada | Pagá los cargos de tiempo extra pendientes y abrí un ticket **Cuenta o plan** pidiendo el desbloqueo. |
 | No puedo ingresar después de varios intentos | Esperá 15 minutos. |
-| "La IA no está disponible ahora" | Respondé el ticket a mano: el resto funciona igual. |
 | "el registro municipal no responde" | La estación funciona igual. Probá verificarla más tarde. |

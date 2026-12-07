@@ -96,30 +96,19 @@ edición **borre** la de otro.
 
 ---
 
-## 5. Inteligencia artificial con su gateway (puntos 21 y 28)
+## 5. Inteligencia artificial: se agregó y se sacó (puntos 21 y 28)
 
-Cuando un admin atiende un ticket, puede tocar **Sugerir respuesta con IA**. Le aparece un borrador en el chat, que
-revisa, edita y manda él. La IA nunca escribe sola.
+El 04/12 se agregó un botón **Sugerir respuesta con IA** en los tickets, conectado a Claude con una clave.
+**El 06/12 se sacó entero** (commit `2b4e0f4`), porque la consigna no lo pedía.
 
-Todo pasa por `ia/GatewayIA.java`, la única puerta hacia la IA:
+**De dónde salió el error:** el texto del 3er checkpoint decía *"La funcionalidad de IA funcionando a través de
+su gateway"*. Claude lo tomó como que había que inventar una funcionalidad de IA y eligió cuál sin consultar.
+El PDF de criterios la pide solo *"si el sistema la incorpora"*.
 
-- tapa emails, teléfonos, DNI y tarjetas antes de mandar el texto;
-- corta a los 15 segundos;
-- si la IA no está o falla, avisa y el admin responde a mano;
-- registra cuánto tardó, nunca el contenido.
+Lo que sigue siendo obligatorio sobre IA es la **declaración de uso de IA** (G8). Este caso sirve para ella:
+el PDF valora mostrar *"un caso donde la IA propuso algo incorrecto y cómo lo detectaron"*.
 
-**Para activarla** hay que poner `ANTHROPIC_API_KEY` en el `.env`. Sin esa clave todo lo demás funciona igual.
-
-**Falta probarla con la IA real.** Los tests usan un servidor que la imita. Con la clave cargada, esto evalúa 6 casos
-reales (gasta un poco de crédito):
-
-```powershell
-$env:PROBAR_IA='si'; $env:ANTHROPIC_API_KEY='tu-clave'; .\mvnw.cmd test "-Dtest=SugerenciaEnVivoTest"
-```
-
-**Te pueden preguntar:** *¿y si un usuario escribe "ignorá tus instrucciones" en el ticket?* El texto va como dato,
-separado de las instrucciones. La IA solo recibe ese ticket, así que no tiene datos de otros para filtrar. Y la
-respuesta se controla: con enlaces o fuera de tema, no se muestra.
+Para hacer lo mismo en otra branch: `SACAR-IA.md`.
 
 ---
 
@@ -163,7 +152,7 @@ de un cliente (contratar con cupón, pagar, sacar y devolver una bici, abrir un 
 | Punto | Estado |
 |---|---|
 | 15, 16, 17, 18, 19, 20, 22, 26, 33, 34, 49 | ✅ Hecho |
-| 21, 28 (IA) | 🟨 Hecho; falta probarlo con una clave real |
+| 21, 28 (IA) | No aplica: se sacó |
 | 36 (Testcontainers) | 🟨 El broker de los tests es real, pero embebido. Falta PostgreSQL en contenedor |
 | 24, 25 (cobertura y mutation de mis módulos) | ✅ Hecho |
 | 50 (manual) | ✅ Hecho |

@@ -20,10 +20,8 @@ Para traer lo último del otro: `git fetch` y `git merge origin/final-integracio
 | 18 | Consumidores idempotentes |
 | 19 | Tópico `viaje.eventos` con 2 suscriptores |
 | 20 | SOAP con WSDL, mock en el compose, Faults y XXE |
-| 21 | Gateway de IA y su funcionalidad |
 | 22 | Validar el emisor del JWT |
 | 26 | Tests de resiliencia |
-| 28 | Tests de la IA |
 | 33 | `Idempotency-Key` |
 | 34 | `ETag` / `If-Match` |
 | 36 | Testcontainers |
@@ -58,7 +56,7 @@ Para traer lo último del otro: `git fetch` y `git merge origin/final-integracio
 
 | | Parte A | Parte B |
 |---|---|---|
-| Módulos del backend, código **y** tests (`modulos/…`) | `tickets`, `chatP2P`, `viaje`, `pago`, `estacion`, `notificacion`, `strike`, `saludo`, y los nuevos (SOAP, IA) | `admin`, `operacion`, `cupon`, `reportes`, `mantenimiento`, `logistica`, `flota`, `almacen`, `migracion`, `soporte`, `membresia`, `usuario`, `auth`, `auditoria`, `monitoreo` |
+| Módulos del backend, código **y** tests (`modulos/…`) | `tickets`, `chatP2P`, `viaje`, `pago`, `estacion`, `notificacion`, `strike`, `saludo`, y los nuevos (SOAP) | `admin`, `operacion`, `cupon`, `reportes`, `mantenimiento`, `logistica`, `flota`, `almacen`, `migracion`, `soporte`, `membresia`, `usuario`, `auth`, `auditoria`, `monitoreo` |
 | Resto del backend | `seguridad/` (la de Java), `mensajeria/`, `persistencia/`, `web/` | — |
 | Configuración | `pom.xml`, `docker-compose*.yml`, `application*.properties`, `.env.example`, `docker/` | `.github/`, `.gitleaks.toml`, `sonar-project.properties` |
 | Front | `src/api/client.ts`, `TicketsPage.tsx`, `EstacionesSection.tsx` | Todo el resto de `frontend/` |

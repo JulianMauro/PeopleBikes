@@ -1,7 +1,7 @@
 # Parte B — Calidad: instrucciones
 
 Guía para quien hace la Parte B y para la IA que lo ayude (Claude Code u otra). La Parte A
-(integración: broker, SOAP, IA) la hace la otra persona del equipo, al mismo tiempo, en otro branch.
+(integración: broker y SOAP) la hace la otra persona del equipo, al mismo tiempo, en otro branch.
 
 **Objetivo:** probar y medir PeopleBikes, y armar los documentos del QA para la entrega final
 (lunes 07/12, antes de las 13:30; falta confirmar la fecha por Teams).
@@ -27,7 +27,7 @@ docker compose up -d --build
 ```
 
 - La app queda en `http://localhost`. Admin de desarrollo: `admin@mediconecta.com` / `admin1234`.
-- Tests del backend, sin Docker: `./mvnw verify` (en Windows, `.\mvnw.cmd verify`). Tienen que pasar todos (292, con 1 salteado que necesita una clave de IA).
+- Tests del backend, sin Docker: `./mvnw verify` (en Windows, `.\mvnw.cmd verify`). Tienen que pasar todos (268).
 - Los commits van con **tu** usuario de Git. Revisarlo con `git config user.name` y `git config user.email`.
 
 ## 2. Reglas

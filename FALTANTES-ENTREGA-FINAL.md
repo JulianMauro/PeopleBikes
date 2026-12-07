@@ -180,17 +180,9 @@ aceptó, qué se corrigió o descartó y cómo se verificó.
 
 **8.2 IA por usar (plan):** qué herramientas suman, con objetivo medible y riesgo que controlan.
 
-**8.3 Funcionalidad de IA en el sistema:** el PDF la pide "si el sistema la incorpora", pero el
-texto del checkpoint pide **la funcionalidad de IA funcionando a través de su gateway**, así que
-hay que tenerla. Hoy **no existe**. Además de construirla, testear:
-- casos propios con salida esperada y criterio de evaluación;
-- inyección de prompt directa e indirecta (no ejecuta instrucciones ajenas ni revela el prompt);
-- pedidos fuera de dominio o peligrosos → respuesta acotada;
-- no expone datos de otro usuario;
-- proveedor caído o lento → fallback sin romper el flujo (OWASP Top 10 para LLM).
-
-Idea acotada: asistente en tickets que sugiere categoría y una respuesta borrador al admin,
-detrás de un `GatewayIA` con timeout, filtro de datos personales y fallback "sin sugerencia".
+**8.3 Funcionalidad de IA en el sistema:** no aplica. El PDF la pide "si el sistema la incorpora", y
+PeopleBikes no la incorpora. Se había agregado una sugerencia de respuestas con IA en los tickets, pero
+se sacó el 06/12 porque no la pedía la consigna (ver `SACAR-IA.md`).
 
 ---
 
@@ -241,7 +233,7 @@ Ya hay 4 Mayores: **hay que cerrar al menos uno** además del crítico.
 | 30/11 (checkpoint) | Asignar QA en Jira. Mostrar este documento como plan y el ensayo de G1–G9. PR `panel-admin-completo` → `main`. |
 | 01/12 | CI con JaCoCo, Sonar, gitleaks, build del front. Problem Details. Headers del front. Timeout 5 s de MP. |
 | 02/12 | Outbox + volumen ActiveMQ + DLQ + consumidor idempotente. Idempotency-Key y ETag. Testcontainers. |
-| 03/12 | SOAP con WSDL + mock en el compose (Fault y XXE). Tópico `viaje.eventos`. Gateway de IA. |
+| 03/12 | SOAP con WSDL + mock en el compose (Fault y XXE). Tópico `viaje.eventos`. |
 | 04/12 | Tests hasta 80/70 + PIT ≥ 60 %. State parametrizado. Colección Postman + Newman. OpenAPI + Schemathesis. |
 | 05/12 | 5 E2E en Playwright. k6, ZAP, Dependency-Check, Lighthouse. Re-correr seguridad. |
 | 06/12 | HU en Gherkin + matriz + casos + informe + defectos + declaración IA + lecciones. Manual actualizado. Ensayo desde clon limpio. |
@@ -283,14 +275,14 @@ Estado: ⬜ pendiente · 🟨 en curso · ✅ hecho.
 | 18 | Consumidores idempotentes | Eje C | 🟠 | M | Ambos | ⬜ |
 | 19 | Tópico `viaje.eventos` con 2 suscriptores | Consigna §6 / D-09 | 🔴 | M | Ambos | ⬜ |
 | 20 | SOAP con WSDL + mock en el compose + Faults + XXE | Consigna §6 / G1 / Eje C | 🔴 | L | Ambos | ⬜ |
-| 21 | Gateway de IA y su funcionalidad | Checkpoint / Eje E | 🔴 | L | Ambos (+ API key del equipo) | ⬜ |
+| 21 | ~~Gateway de IA~~: no aplica, se sacó | — | — | — | — | — |
 | 22 | Validar emisor del JWT + tests de vencido y firma alterada | Eje D | 🟠 | S | Claude | ⬜ |
 | 23 | Test parametrizado de transiciones inválidas → 409 | Eje B | 🟠 | M | Ambos | ⬜ |
 | 24 | Subir cobertura a 80 % líneas / 70 % ramas | Eje B | 🟠 | L | Ambos | ⬜ |
 | 25 | Mutation score ≥ 60 % | Eje B | 🟠 | L | Ambos | ⬜ |
 | 26 | Tests de resiliencia (broker caído, duplicado, DLQ, timeout) | Eje C | 🟠 | M | Ambos | ⬜ |
 | 27 | 5 escenarios E2E (Playwright) en el CI | Eje A | 🟠 | M | Ambos | ⬜ |
-| 28 | Tests de la funcionalidad de IA | Eje E | 🟠 | M | Ambos | ⬜ |
+| 28 | ~~Tests de la funcionalidad de IA~~: no aplica | — | — | — | — | — |
 | 29 | Prueba de carga k6 (50 usuarios, 5 min, p95 < 500 ms) | Eje C | 🟠 | M | Claude | ⬜ |
 | 30 | Escaneo ZAP (0 High) | Eje D | 🟠 | M | Claude | ⬜ |
 | 31 | Escaneo de dependencias (Dependency-Check / Trivy) | Eje D | 🟠 | S | Claude | ⬜ |
