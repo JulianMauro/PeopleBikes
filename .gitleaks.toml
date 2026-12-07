@@ -3,7 +3,7 @@
 #   docker run --rm -v "$PWD":/repo zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --redact -v
 #
 # Usa las reglas que trae gitleaks y solo agrega excepciones. Cada una es un falso
-# positivo revisado a mano (06/12/2026, 52 commits); el detalle esta en
+# positivo revisado a mano (06/12/2026, 52 commits; el cuarto, 07/12/2026); el detalle esta en
 # docs/testing/informe-seguridad.md. Si aparece un hallazgo nuevo NO se agrega aca sin
 # revisarlo: si es un secreto real, hay que cambiar esa clave y avisar al equipo.
 
@@ -28,3 +28,10 @@ condition = "AND"
 paths = ['''(^|/)src/test/java/''']
 regexTarget = "secret"
 regexes = ['''^ClaveSegura\d+$''']
+
+[[allowlists]]
+description = "D-20 del registro de defectos: documenta que la consola de ActiveMQ de desarrollo acepta la clave por defecto de la imagen (admin/admin), que es publica"
+condition = "AND"
+paths = ['''^docs/testing/registro-defectos\.md$''']
+regexTarget = "secret"
+regexes = ['''^admin:admin$''']

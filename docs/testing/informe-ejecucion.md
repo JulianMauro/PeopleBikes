@@ -18,7 +18,7 @@ la columna **Evidencia** dice dónde.
 | Carga | p95 < 500 ms y < 1 % de errores, 50 usuarios, 5 min | p95 130,1 ms, 0,00 % de errores | **Sí** |
 | ZAP | 0 High; cada Medium justificada | 0 High reales (1 falso positivo reproducido); 1 Medium justificada | **Sí** |
 | Dependencias | 0 CVE críticas o altas sin mitigar | 0 | **Sí** |
-| Secretos | 0 hallazgos de gitleaks sin justificar | 0 (3 falsos positivos revisados y exceptuados) | **Sí** |
+| Secretos | 0 hallazgos de gitleaks sin justificar | 0 (5 falsos positivos revisados y exceptuados) | **Sí** |
 | Sonar | Quality Gate aprobado, 0 bugs Blocker/Critical, 0 vulnerabilidades, duplicación de 3 % o menos | SonarQube local: Quality Gate aprobado, 0 bugs, 0 vulnerabilidades, 0 code smells, duplicación 0,2 %. SonarCloud todavía no corrió: falta la cuenta y el token (§9) | **Sí** en local |
 | Accesibilidad | Lighthouse 90 o más en accesibilidad en todas las pantallas auditadas | 100 en las 30 auditorías (15 pantallas, celular y escritorio) | **Sí** |
 
@@ -152,7 +152,7 @@ Detalle en el [informe de seguridad](informe-seguridad.md).
 | ZAP baseline (front) | 0 High · 1 Medium · 1 Low, justificadas | `seguridad/evidencias/zap/baseline.*` |
 | ZAP API scan (activo, como cliente) | 0 vulnerabilidades reales; 1 High falso positivo, reproducido | `seguridad/evidencias/zap/api.*` |
 | Trivy (imágenes y npm) | 0 CVE críticas o altas (antes: 104) | `seguridad/evidencias/trivy/` |
-| gitleaks (todo el historial) | 0 hallazgos (3 falsos positivos exceptuados) | `docs/testing/evidencias/gitleaks/` |
+| gitleaks (todo el historial) | 0 hallazgos (5 falsos positivos exceptuados) | `docs/testing/evidencias/gitleaks/` |
 
 SEC, ZAP y Trivy corrieron sobre el build final (§2), el 07/12 entre las 00:04 y las 00:09. ZAP dio
 las mismas alertas que en la corrida anterior (sobre el build de las 21:02 del 06/12). El High de SQL

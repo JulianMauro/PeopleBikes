@@ -103,17 +103,21 @@ lockfile en cada push y corta el build con una crítica o alta nueva.
 
 ## 5. Secretos (gitleaks)
 
-gitleaks revisa los 52 commits del historial con sus reglas por defecto. Sin excepciones encontró 3
-hallazgos; los 3 se revisaron a mano y son falsos positivos (`historial-sin-excepciones.json`):
+gitleaks revisa los 126 commits del historial de `julian-final` con sus reglas por defecto. Sin
+excepciones encontró 5 hallazgos; los 5 se revisaron a mano y son falsos positivos
+(`historial-sin-excepciones.json`). La primera revisión, con 52 commits, había encontrado los 3
+primeros; el cuarto y el quinto entraron después, y el quinto lo encontró el CI en el primer push:
 
 | Regla | Dónde | Qué es | Excepción en `.gitleaks.toml` |
 |---|---|---|---|
 | `generic-api-key` | `.env.example`, línea 15 | `JWT_SECRET=cambiar-por-una-clave...`: el valor de ejemplo que hay que reemplazar | Valores que empiezan con `cambiar-` |
 | `curl-auth-user` | `docker-compose.prod.yml`, línea 61 | `curl -u admin:$${ACTIVEMQ_WEB_PASSWORD}`: referencia a una variable de entorno, el valor no está en el repo | Referencias `${VAR}` / `$${VAR}` |
 | `generic-api-key` | `RolSuperadminTest.java`, línea 73 | `ClaveSegura12345`: contraseña de un usuario de prueba en una base H2 en memoria | Solo en `src/test/java/` y solo con la forma `ClaveSegura<números>` |
+| `generic-api-key` | `AdminSeguridadTest.java`, línea 84 | Contraseña `ClaveSegura<números>` de un usuario de prueba, igual que la anterior | La misma excepción |
+| `curl-auth-user` | `docs/testing/registro-defectos.md`, línea 122 (hoy 133) | `curl -u admin:admin`: los pasos de D-20, que documenta que la consola de ActiveMQ de desarrollo acepta la clave por defecto de la imagen, que es pública | Solo en ese archivo y solo el valor `admin:admin` |
 
 Con la configuración, 0 hallazgos (`historial-con-config.json`). Las excepciones son lo más angostas
-posible: la tercera exige las dos condiciones (ruta de test **y** valor exacto). Ninguna clave real
+posible: la tercera y la cuarta exigen las dos condiciones (ruta **y** valor exacto). Ninguna clave real
 (Mercado Pago, Google, Anthropic) estuvo nunca en el repo: se cargan desde el `.env`, que está en
 `.gitignore`. El CI corre gitleaks sobre todo el historial en cada push.
 
