@@ -170,5 +170,6 @@ Todos los criterios tienen un test. Lo que sigue son las partes que no, y dónde
    no aparece en `inconsistencias()`. No se reprodujo una bici en ese estado, por eso no se registró
    como defecto; queda como mejora: si apareciera (por ejemplo, por una migración de datos), no se vería.
 3. **Defectos sin escenario.** D-19 (un pago repetido en el buscador del panel), D-25 (500 con pedidos mal
-   armados; quedó colgado de HU-01.3 en los casos, CP-004) y D-26 (el contrato publicado no coincide con
-   las respuestas) no corresponden a un criterio de las historias.
+   armados; quedó colgado de HU-01.3 en los casos, CP-004), D-26 (el contrato publicado no coincide con
+   las respuestas) y D-29 (el mapa de calor del panel ensanchaba la página en pantallas chicas) no
+   corresponden a un criterio de las historias.
