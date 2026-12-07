@@ -2,6 +2,7 @@ package com.mediconecta.web;
 
 import java.net.URI;
 
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -94,6 +96,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	}
 
 	/** Los resuelve Spring Security (401 o 403, ver SecurityConfig): sin esto caerian en el 500 de abajo. */
+	/**
+	 * Pedidos que el servidor no puede leer: un multipart roto o parametros de la URL invalidos
+	 * (por ejemplo "?="). Son errores del cliente, 400 y no 500 (los encontro el escaneo de ZAP).
+	 * El archivo demasiado grande (MaxUploadSizeExceededException) sigue saliendo 413.
+	 */
+	@ExceptionHandler({ MultipartException.class, InvalidParameterException.class })
+	public ResponseEntity<Object> manejarPedidoIlegible(RuntimeException ex, WebRequest request) {
+		log.warn("pedido mal armado: {}", ex.getClass().getSimpleName());
+		return responder(ex, new HttpHeaders(), HttpStatus.BAD_REQUEST, "el pedido esta mal armado y no se pudo leer",
+				request);
+	}
+
 	@ExceptionHandler({ AccessDeniedException.class, AuthenticationException.class })
 	public void dejarPasarSeguridad(RuntimeException ex) {
 		throw ex;
